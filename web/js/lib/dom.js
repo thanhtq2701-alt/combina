@@ -34,6 +34,13 @@ export const h = (tag, attrs = {}, ...kids) => apply(document.createElement(tag)
 export const s = (tag, attrs = {}, ...kids) =>
   apply(/** @type {SVGElement} */ (document.createElementNS('http://www.w3.org/2000/svg', tag)), attrs, kids);
 
+/**
+ * SVG có kích thước tự nhiên (px) theo viewBox nhân hệ số; CSS chỉ cho co lại khi khung hẹp.
+ * @param {string} tag @param {number} w @param {number} hgt @param {number} scale @param {Attrs} [attrs] @param {...Kid} kids
+ */
+export const svgBox = (tag, w, hgt, scale, attrs = {}, ...kids) =>
+  s(tag, { viewBox: `0 0 ${w} ${hgt}`, width: Math.round(w * scale), height: Math.round(hgt * scale), ...attrs }, ...kids);
+
 /** @template {Element} E @param {E} el @param {...Kid} kids @returns {E} */
 export function clear(el, ...kids) {
   el.replaceChildren();

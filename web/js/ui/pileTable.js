@@ -1,5 +1,5 @@
 import { findPeriod, pileTable } from '../games/pile.js';
-import { h, numberInput, s } from '../lib/dom.js';
+import { h, numberInput, s, svgBox } from '../lib/dom.js';
 
 /** @typedef {import('../games/pile.js').PileRule} PileRule */
 
@@ -14,8 +14,7 @@ export function pileTableView(rule, opt = {}) {
   const W = 30;
   const perRow = 21;
   const rows = Math.ceil((N + 1) / perRow);
-  const svg = s('svg', {
-    viewBox: `0 0 ${perRow * W + 2} ${rows * (W + 14) + 2}`,
+  const svg = svgBox('svg', perRow * W + 2, rows * (W + 14) + 2, 1.4, {
     class: 'wl',
     role: 'img',
     'aria-label': `Bảng thắng thua từ 0 đến ${N}: thế thua ở n = ${t.flatMap((w, n) => (w ? [] : [n])).join(', ')}`,

@@ -26,8 +26,8 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 |---|---|---|
 | Bảng 12×12 tô ba màu | HSG cấp tỉnh Thanh Hóa 2025–2026, Toán THCS, Câu 10 | Ảnh scan đề chính thức |
 | Màu đỏ lan trên bảng 3×3 | HSG THCS cấp thành phố Cần Thơ 2025–2026 (khoá 03/3/2026), Câu 7 | Ảnh scan đề chính thức |
-| 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Bản đánh máy (VnDoc); cần xem bản scan |
-| Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Bản đánh máy, chỉ có ý b; chưa rõ số bài |
+| 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
+| Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
 Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
@@ -39,7 +39,6 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 ## Ý tưởng tiếp theo
 - Bộ máy bất biến và bộ máy đếm (bảng trên).
 - Lọc trang chủ theo dạng bài và theo lớp.
-- Chọn công trình trên Thanh's City (ví dụ Trường học hoặc Đại học) và câu giới thiệu: chờ chủ thành phố.
 
 ## Đã làm
 - Lõi chung cho trò hai người: bộ giải có ghi nhớ, xem lại ván (nước sai đầu tiên từng người; thua mà không sai thì không chúc mừng; mức Dễ chỉ ra nước máy sai), thử nước của đối thủ sau một nước đúng.

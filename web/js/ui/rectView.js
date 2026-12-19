@@ -1,5 +1,5 @@
 import { countingBound, emptyGrid, findRects, searchFree } from '../puzzles/rectangle.js';
-import { clear, field, h, s, segmented } from '../lib/dom.js';
+import { clear, field, h, s, segmented, svgBox } from '../lib/dom.js';
 import { clickable } from './boards.js';
 
 /** @typedef {import('../puzzles/rectangle.js').Grid} Grid */
@@ -19,7 +19,7 @@ const CELL = 30;
 export function gridSvg(g, o = {}) {
   const rows = g.length;
   const cols = g[0].length;
-  const svg = s('svg', { viewBox: `0 0 ${cols * CELL + 2} ${rows * CELL + 2}`, class: 'colorgrid', role: 'group', 'aria-label': `Bảng ${rows}×${cols}` });
+  const svg = svgBox('svg', cols * CELL + 2, rows * CELL + 2, Math.min(2, 15 / cols), { class: 'colorgrid', role: 'group', 'aria-label': `Bảng ${rows}×${cols}` });
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
       const x = g[r][c];

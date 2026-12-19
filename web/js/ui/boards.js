@@ -1,4 +1,4 @@
-import { h, s } from '../lib/dom.js';
+import { h, s, svgBox } from '../lib/dom.js';
 
 /** @template S, M @typedef {import('./play.js').Board<S, M>} Board */
 /** @typedef {import('../games/nim.js').NimMove} NimMove */
@@ -32,8 +32,7 @@ const MAX_DRAWN = 150;
 export function stonesSvg(n, taking = 0) {
   const shown = Math.min(n, MAX_DRAWN);
   const rows = Math.max(1, Math.ceil(shown / PER_ROW));
-  const svg = s('svg', {
-    viewBox: `0 0 ${PER_ROW * GAP + 8} ${rows * GAP + 8}`,
+  const svg = svgBox('svg', PER_ROW * GAP + 8, rows * GAP + 8, 1.5, {
     class: 'stones',
     role: 'img',
     'aria-label': `${n} viên sỏi`,
@@ -88,7 +87,7 @@ export const nimBoard = {
   render(ps, o) {
     const H = Math.max(...ps, 1);
     const W = ps.length;
-    const svg = s('svg', { viewBox: `0 0 ${W * 60} ${H * 26 + 34}`, class: 'nim', role: 'group', 'aria-label': 'Các đống sỏi' });
+    const svg = svgBox('svg', W * 60, H * 26 + 34, 1.3, { class: 'nim', role: 'group', 'aria-label': 'Các đống sỏi' });
     const good = new Set((o.highlight ?? []).map((m) => `${m.pile}:${m.take}`));
     ps.forEach((n, i) => {
       const x = i * 60 + 30;
@@ -124,12 +123,15 @@ export const nimBoard = {
 
 const CELL = 40;
 
-/** Bàn Chomp: bấm một ô để ăn ô đó cùng mọi ô ở dưới và bên phải. @type {Board<number[], Cell>} */
-export const chompBoard = {
+/**
+ * Bàn Chomp: bấm một ô để ăn ô đó cùng mọi ô ở dưới và bên phải. Ô đã ăn vẽ mờ để giữ hình thanh ban đầu.
+ * @param {() => number} fullCols số cột của thanh lúc đầu
+ * @returns {Board<number[], Cell>}
+ */
+export const chompBoard = (fullCols) => ({
   render(rows, o) {
-    const cols = Math.max(...rows, 1);
-    const svg = s('svg', {
-      viewBox: `0 0 ${cols * CELL + 4} ${rows.length * CELL + 4}`,
+    const cols = Math.max(fullCols(), ...rows, 1);
+    const svg = svgBox('svg', cols * CELL + 4, rows.length * CELL + 4, 1.4, {
       class: 'chomp',
       role: 'group',
       'aria-label': 'Thanh sô-cô-la',
@@ -138,6 +140,8 @@ export const chompBoard = {
     /** @type {SVGElement[]} */
     const cells = [];
     rows.forEach((len, r) => {
+      for (let c = len; c < cols; c++)
+        svg.append(s('rect', { x: c * CELL + 3, y: r * CELL + 3, width: CELL - 4, height: CELL - 4, rx: 5, class: 'eaten' }));
       for (let c = 0; c < len; c++) {
         const poison = r === 0 && c === 0;
         const g = s(
@@ -164,4 +168,4 @@ export const chompBoard = {
     });
     return h('div', { class: 'pic' }, svg);
   },
-};
+});

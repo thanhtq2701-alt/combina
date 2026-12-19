@@ -77,11 +77,9 @@ select, .num { font: inherit; min-height: 40px; padding: 4px 10px; border: 1px s
 .status { font-weight: 600; margin: .4em 0; }
 .hint { color: var(--muted); min-height: 1em; }
 .board { margin: 8px 0; }
-.pic svg { display: block; width: 100%; max-width: 560px; height: auto; }
-.pic svg.spread { max-width: 340px; }
-.pic svg.chomp, .pic svg.nim { max-width: 420px; }
-.thumb .pic, .thumb svg { display: block; width: auto; max-width: 100%; height: 126px; }
-.thumb .pic svg { height: 126px; width: auto; max-width: 100%; }
+.pic svg, .table-view svg { display: block; max-width: 100%; height: auto; }
+.thumb .pic { display: block; }
+.thumb svg, .thumb .pic svg { display: block; height: 126px; width: auto; max-width: 100%; }
 .log { color: var(--muted); font-size: .92rem; columns: 2; }
 .ok { color: var(--win); }
 .bad { color: var(--lose); }
@@ -107,6 +105,7 @@ select, .num { font: inherit; min-height: 40px; padding: 4px 10px; border: 1px s
 /* Chomp */
 .chomp .cell rect { fill: #8b5a3c; stroke: #5e3a25; stroke-width: 1.5; }
 .chomp .cell.poison rect { fill: #3b2a4a; }
+.chomp .eaten { fill: none; stroke: #d8c3b3; stroke-width: 1.5; stroke-dasharray: 4 3; }
 .chomp .skull { text-anchor: middle; font-size: 20px; fill: #fff; }
 .chomp .cell.hit { cursor: pointer; }
 .chomp .cell.bite rect { fill: #c99a6b; }

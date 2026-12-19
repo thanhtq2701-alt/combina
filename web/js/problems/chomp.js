@@ -23,7 +23,7 @@ Giả sử người đi sau có cách chắc thắng. Người đi trước ăn 
 Lập luận này cho biết có cách thắng, nhưng không chỉ ra nước đi. Với thanh vuông thì có cách cụ thể: ăn ô ở hàng 2, cột 2, để lại hình chữ L hai cánh dài bằng nhau, rồi đối thủ ăn bao nhiêu ở một cánh thì mình ăn bấy nhiêu ở cánh kia. Với thanh chữ nhật bất kì, **chưa ai tìm ra công thức chung** cho nước thắng. Máy ở đây tìm bằng cách xét hết mọi thế.
 
 Sau một nước đúng, mở "Xem lại ván" và bấm "Thử một nước của đối thủ" để tự đi thay đối thủ và xem máy đáp.`,
-  thumb: () => chompBoard.render([6, 6, 5, 3], {}),
+  thumb: () => chompBoard(() => 6).render([6, 6, 5, 3], {}),
   mount(root) {
     let rows = 4;
     let cols = 5;
@@ -42,7 +42,7 @@ Sau một nước đúng, mở "Xem lại ván" và bấm "Thử một nước c
     );
     const play = mountPlay(playBox, {
       game: chomp,
-      board: chompBoard,
+      board: chompBoard(() => cols),
       start: () => chompStart(rows, cols),
       status: (r) => `Còn ${r.reduce((a, x) => a + x, 0)} ô`,
     });

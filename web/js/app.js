@@ -4,7 +4,7 @@ import { clear, h, prose } from './lib/dom.js';
 /** @typedef {import('./problems/index.js').Problem} Problem */
 
 /** Biển dẫn về Thanh's City. Chỉ là link mở tab mới: không cookie, không lưu gì, không gọi mạng thêm. */
-const CITY_SIGN = { name: "Thanh's City", url: 'https://thanhcity.onrender.com/' };
+const CITY_SIGN = { name: "Trường học · Thanh's City", url: 'https://thanhcity.onrender.com/#truong-hoc' };
 
 /** Bài nháp chỉ hiện khi chạy trên máy nhà. */
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
@@ -88,10 +88,21 @@ function page(p) {
   p.mount(play);
 }
 
+function notFound() {
+  document.title = 'Không tìm thấy bài · Combina';
+  clear(
+    main,
+    h('h1', {}, 'Không tìm thấy bài này'),
+    h('p', {}, 'Bài có thể đã đổi địa chỉ, hoặc đang chờ duyệt nên chưa hiện trên trang.'),
+    h('p', {}, h('a', { href: '#/' }, '← Xem tất cả bài')),
+  );
+}
+
 function route() {
   const m = location.hash.match(/^#\/bai\/([a-z0-9-]+)$/);
   const p = m && visible.find((x) => x.id === m[1]);
   if (p) page(p);
+  else if (m) notFound();
   else home();
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });

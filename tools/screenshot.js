@@ -47,6 +47,10 @@ const SHOTS = [
   ['can-tho', '#/bai/hsg9-can-tho-2026-c7', 800],
   ['can-tho-vet-can', '#/bai/hsg9-can-tho-2026-c7', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Máy vét cạn').click()`],
   ['loi-giai', '#/bai/hsg9-can-tho-2026-c7', 800, CLICK('details.solution summary')],
+  ['mot-dong-mobile', '#/bai/mot-dong', 800, '', 390],
+  ['thanh-hoa-mobile', '#/bai/hsg9-thanh-hoa-2025-c10', 800, '', 390],
+  ['chomp-hai-nguoi', '#/bai/chomp', 1500, `[...document.querySelectorAll('.seg button')].find(b=>b.textContent==='Hai người').click();setTimeout(()=>{const c=()=>document.querySelector('.chomp .cell.hit');for(let i=0;i<20&&c();i++){const cs=[...document.querySelectorAll('.chomp .cell.hit')];cs[cs.length-1].dispatchEvent(new MouseEvent('click',{bubbles:true}));}},300)`],
+  ['khong-tim-thay', '#/bai/khong-co-bai-nay', 800],
 ];
 
 const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms));
@@ -89,9 +93,10 @@ async function main() {
   };
   /** @param {string} method @param {object} [params] @param {string} [sessionId] @returns {Promise<any>} */
   const send = (method, params = {}, sessionId) =>
-    new Promise((res) => {
+    new Promise((res, rej) => {
       const i = ++id;
-      pending.set(i, res);
+      const t = setTimeout(() => (pending.delete(i), rej(new Error(`DevTools không trả lời: ${method}`))), 20000);
+      pending.set(i, (m) => (clearTimeout(t), res(m)));
       ws.send(JSON.stringify({ id: i, method, params, sessionId }));
     });
 

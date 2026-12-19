@@ -25,7 +25,7 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Khẳng định toán học trên trang (đáp số, chu kì, "luôn có") phải có test trong `tests/`.
 
 ## Thanh's City
-- Combina sẽ là một sản phẩm của Thanh's City (https://thanhcity.onrender.com/); chưa chọn công trình. Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, dữ liệu hay theo dõi.
+- Combina là sản phẩm của công trình **Trường học** (mã `truong-hoc`) ở Thanh's City: https://thanhcity.onrender.com/#truong-hoc. Câu giới thiệu trên thành phố: "Toán tổ hợp chơi được, từ đề thi". Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, dữ liệu hay theo dõi.
 - Biển dẫn: `#city-sign` cuối trang, hằng số `CITY_SIGN` trong `web/js/app.js`. Chỉ là link mở tab mới.
 - Đổi tên, địa chỉ hay câu giới thiệu trên thành phố: báo chủ thành phố để hai bên đổi cùng lúc. Repo này không sửa repo thành phố.
 - `CHANGELOG.md`: thay đổi người chơi thấy được thì thêm một dòng tiếng Việt viết cho người chơi, nhóm theo ngày lên `main`, mới nhất ở trên.
@@ -33,4 +33,5 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 ## Lệnh
 - `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
 - `npm run shot` (sau `npm start`): chụp mọi trang vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
-- Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`.
+- Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`, tự deploy khi push `main`. Repo: https://github.com/thanhtq2701-alt/combina.
+- Giấy phép Apache-2.0 (giống dualface).

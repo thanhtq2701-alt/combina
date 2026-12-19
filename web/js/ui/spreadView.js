@@ -1,5 +1,5 @@
 import { spreadSteps, survey } from '../puzzles/spread.js';
-import { clear, field, h, s } from '../lib/dom.js';
+import { clear, field, h, s, svgBox } from '../lib/dom.js';
 import { clickable } from './boards.js';
 
 /** @typedef {import('../puzzles/spread.js').Pos} Pos */
@@ -13,7 +13,7 @@ const CELL = 56;
  */
 export function spreadSvg(rows, cols, seeds, step, onCell) {
   const d = spreadSteps(rows, cols, seeds);
-  const svg = s('svg', { viewBox: `0 0 ${cols * CELL + 4} ${rows * CELL + 4}`, class: 'spread', role: 'group', 'aria-label': `Bảng ${rows}×${cols}` });
+  const svg = svgBox('svg', cols * CELL + 4, rows * CELL + 4, 1.1, { class: 'spread', role: 'group', 'aria-label': `Bảng ${rows}×${cols}` });
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
       const seed = d[r][c] === 0;
