@@ -7,7 +7,7 @@ services:
   - type: web
     name: combina
     runtime: static
-    buildCommand: ""
+    buildCommand: echo "Trang tinh, khong can build"
     staticPublishPath: web
     headers:
       - path: /*
