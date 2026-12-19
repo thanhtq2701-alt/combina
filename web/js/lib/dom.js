@@ -1,6 +1,7 @@
 /**
- * Dựng DOM an toàn: mọi chữ đều đi qua text node, không dùng innerHTML ở đâu cả,
- * nên không có đường nào để chèn mã HTML/JS lạ vào trang.
+ * Dựng DOM an toàn: mọi chữ đều đi qua text node, không bao giờ gán chuỗi HTML thô
+ * (tests/site.test.js chặn việc đó), nên không có đường nào để chèn mã HTML/JS lạ vào trang.
+ * Thuộc tính on* chỉ nhận hàm, không nhận chuỗi.
  */
 
 /** @typedef {Node | string | number | null | undefined | false} Kid */

@@ -1,0 +1,36 @@
+# Combina – ghi chú cho trợ lý
+
+Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuối đề thi Toán lớp 9–12. Trang tĩnh, không bundler, không framework, không phụ thuộc gói ngoài.
+
+## Nguyên tắc
+- Điểm riêng của sản phẩm: **máy tính được thế nào thắng, thế nào thua (hoặc làm được hay không), và chỉ ra nước sai đầu tiên**. Chỉ đưa vào bài có luật rõ để máy kiểm được: trò chơi hai người, câu đố tô màu/xây dựng, biến đổi theo luật, đếm với số nhỏ. Bài chỉ có chứng minh, không có trường hợp nhỏ để thử, thì không đưa vào.
+- JavaScript thuần, ES modules (`<script type="module">`), kiểu dữ liệu ghi bằng JSDoc. Mọi file trong `web/js/core`, `web/js/games`, `web/js/puzzles` là logic thuần, không đụng DOM, để test trong Node.
+- Lõi chung: mỗi trò hai người là một đối tượng `Game` (`moves`, `play`, `key`, `moveKey`, `describe`, tuỳ chọn `terminalWin`, `oracle`) trong `web/js/core/game.js`. Bộ giải (`solver.js`), xem lại ván (`review.js`) và giao diện chơi (`web/js/ui/play.js`) viết một lần, dùng cho mọi trò. Trò mới chỉ thêm logic + một `Board` để vẽ.
+- Công thức nhanh (`oracle`) nào cũng phải có test vét cạn đối chiếu với tìm kiếm.
+- Xem lại ván: thua mà không đi sai (thế đầu là thế thua, máy đi đúng hết) thì không chúc mừng, nói rõ và gợi ý đổi người đi trước. Mức Dễ: chỉ ra nước máy đi sai đã cho người chơi cơ hội. Hai người: nước sai đầu tiên của từng người.
+- Viết "chưa ai tìm ra công thức chung", không viết "không có công thức chung", khi chưa có chứng minh là không có.
+- Giao diện tiếng Việt. Nút to (≥ 40px), có `focus-visible`, bấm được bằng bàn phím (`clickable()` trong `web/js/ui/boards.js` cho hình SVG).
+
+## Bảo mật
+- Không gán chuỗi HTML thô (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`), không `eval`/`new Function`. Dựng DOM bằng `h()`/`s()`/`prose()` trong `web/js/lib/dom.js`. `tests/site.test.js` chặn các thứ này.
+- Không tải script, style, font hay ảnh từ nơi khác. Header bảo mật (CSP chặt, nosniff, no-referrer, Permissions-Policy) khai **một chỗ** trong `render.yaml`; `tools/serve.js` đọc lại khi chạy máy nhà. `index.html` có thêm CSP dạng meta (không có `frame-ancestors`, vì meta không hỗ trợ).
+- Không thu thập dữ liệu người chơi, không cookie, không localStorage. Muốn thêm thì đề xuất trước.
+- Link ra ngoài: `target="_blank" rel="noopener noreferrer"`.
+
+## Nội dung đề thi
+- Mỗi bài là một file trong `web/js/problems/` theo kiểu `Problem` (mô tả trong `web/js/problems/index.js`), rồi thêm một dòng import vào `index.js`. Id: `<ts10|hsg9|hsg10|hsg11|hsg12|thpt>-<tỉnh>-<năm>-<câu>`.
+- Chỉ ghi nguồn (kì thi, Sở/trường, năm học, số câu) cho bài **đã đọc trong tờ đề**. `checked: 'ban-scan'` khi đã xem ảnh scan đề chính thức; `'ban-danh-may'` khi mới thấy bản đánh máy lại. Ghi sai nguồn còn tệ hơn không ghi.
+- Đề viết lại bằng lời của mình, không chép nguyên văn. Lời giải tự viết, không chép từ sách hay trang giải đề.
+- Bài mới luôn `status: 'nhap'`: chỉ hiện trên localhost. Chỉ chủ dự án đổi sang `'da-duyet'` sau khi kiểm đề, nguồn và lời giải.
+- Khẳng định toán học trên trang (đáp số, chu kì, "luôn có") phải có test trong `tests/`.
+
+## Thanh's City
+- Combina sẽ là một sản phẩm của Thanh's City (https://thanhcity.onrender.com/); chưa chọn công trình. Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, dữ liệu hay theo dõi.
+- Biển dẫn: `#city-sign` cuối trang, hằng số `CITY_SIGN` trong `web/js/app.js`. Chỉ là link mở tab mới.
+- Đổi tên, địa chỉ hay câu giới thiệu trên thành phố: báo chủ thành phố để hai bên đổi cùng lúc. Repo này không sửa repo thành phố.
+- `CHANGELOG.md`: thay đổi người chơi thấy được thì thêm một dòng tiếng Việt viết cho người chơi, nhóm theo ngày lên `main`, mới nhất ở trên.
+
+## Lệnh
+- `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
+- `npm run shot` (sau `npm start`): chụp mọi trang vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
+- Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`.

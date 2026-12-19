@@ -1,0 +1,37 @@
+/**
+ * Danh mục bài. Thêm bài: tạo một file trong thư mục này theo mẫu Problem, rồi thêm một dòng import bên dưới.
+ * Bài đề thi mới luôn để status 'nhap'; chỉ chủ dự án đổi sang 'da-duyet' sau khi đã kiểm đề, nguồn và lời giải.
+ * Bài 'nhap' chỉ hiện khi chạy trên máy nhà (localhost), không hiện trên trang thật.
+ *
+ * @typedef {object} Source
+ * @property {string} exam Tên kì thi đúng như tiêu đề đề thi: kì thi, Sở/trường, năm học, môn.
+ * @property {string} item Số câu/bài và ý, ghi đúng như đề.
+ * @property {'ban-scan' | 'ban-danh-may'} checked Đã đối chiếu với bản scan đề gốc, hay mới chỉ với bản đánh máy lại.
+ * @property {string} url Trang đã đọc để đối chiếu.
+ * @property {string} [note] Ghi chú về việc đối chiếu.
+ *
+ * @typedef {object} Problem
+ * @property {string} id Dùng làm địa chỉ #/bai/<id>. Bài đề thi: <kì thi>-<tỉnh>-<năm>-<câu>.
+ * @property {'de-thi' | 'kinh-dien'} kind
+ * @property {'nhap' | 'da-duyet'} status
+ * @property {string} type Dạng bài: Trò chơi, Tô màu, Lan màu, …
+ * @property {string} [grade] Ví dụ "Lớp 9 · HSG cấp tỉnh".
+ * @property {string} title
+ * @property {string} blurb Một câu giới thiệu trên thẻ bài.
+ * @property {Source} [source] Bắt buộc với bài đề thi.
+ * @property {string} statement Đề viết lại bằng lời của mình (định dạng của prose() trong lib/dom.js).
+ * @property {string} solution Lời giải tự viết.
+ * @property {() => Element} thumb Hình minh hoạ trên thẻ bài, vẽ bằng chính bàn chơi.
+ * @property {(root: HTMLElement) => void} mount Dựng phần chơi.
+ */
+
+import motDong from './mot-dong.js';
+import nim from './nim.js';
+import chomp from './chomp.js';
+import thaiNguyen2012 from './ts10-thai-nguyen-2012-c3b.js';
+import haiPhong2017 from './ts10-hai-phong-2017.js';
+import thanhHoa2025 from './hsg9-thanh-hoa-2025-c10.js';
+import canTho2026 from './hsg9-can-tho-2026-c7.js';
+
+/** @type {Problem[]} */
+export const PROBLEMS = [thanhHoa2025, canTho2026, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
