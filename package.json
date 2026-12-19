@@ -1,18 +1,14 @@
 {
   "name": "combina",
-  "version": "1.0.0",
-  "description": "Toán tổ hợp chơi được: trò chơi và câu đố từ đề thi",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run"
-  },
+  "version": "0.1.0",
+  "description": "Toán tổ hợp chơi được: trò chơi và câu đố lấy từ đề thi Toán lớp 9-12. Không cần build, không phụ thuộc gói ngoài.",
+  "private": true,
   "type": "module",
-  "devDependencies": {
-    "typescript": "^7.1.2",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test \"tests/*.test.js\""
   },
-  "private": true
+  "engines": {
+    "node": ">=22"
+  }
 }

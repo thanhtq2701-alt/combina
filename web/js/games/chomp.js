@@ -1,19 +1,18 @@
-import type { Game } from '../core/game';
+/** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
+/** @typedef {{ r: number, c: number }} Cell */
 
 /**
- * Chomp: thanh sô-cô-la m hàng, ô góc trên trái (0, 0) có độc.
+ * Chomp: thanh sô-cô-la, ô góc trên trái (0, 0) có độc.
  * Mỗi lượt chọn một ô còn lại, ăn ô đó cùng mọi ô ở dưới và bên phải nó.
- * Ai phải ăn ô độc thì thua: nên ô độc không phải nước đi, và khi chỉ còn ô độc thì người đến lượt thua.
+ * Ai phải ăn ô độc thì thua: ô độc không phải là nước đi, nên khi chỉ còn ô độc thì người đến lượt thua.
  * Trạng thái: độ dài từng hàng, không tăng từ trên xuống.
  */
-export interface Cell {
-  r: number;
-  c: number;
-}
 
-export const chompStart = (rows: number, cols: number) => Array<number>(rows).fill(cols);
+/** @param {number} rows @param {number} cols @returns {number[]} */
+export const chompStart = (rows, cols) => Array(rows).fill(cols);
 
-export const chomp: Game<number[], Cell> = {
+/** @type {Game<number[], Cell>} */
+export const chomp = {
   moves: (rows) =>
     rows.flatMap((len, r) => Array.from({ length: len }, (_, c) => ({ r, c }))).filter((m) => m.r + m.c > 0),
   play: (rows, m) => rows.map((len, r) => (r >= m.r ? Math.min(len, m.c) : len)),

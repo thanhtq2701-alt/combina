@@ -1,12 +1,11 @@
-import type { Game } from '../core/game';
+/** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
+/** @typedef {{ pile: number, take: number }} NimMove */
 
-export interface NimMove {
-  pile: number;
-  take: number;
-}
-
-/** Nim: nhiều đống, mỗi lượt chọn một đống và bốc bao nhiêu tuỳ ý (ít nhất 1). Ai bốc viên cuối thì thắng. */
-export const nim: Game<number[], NimMove> = {
+/**
+ * Nim: nhiều đống, mỗi lượt chọn một đống và bốc bao nhiêu tuỳ ý (ít nhất 1). Ai bốc viên cuối thì thắng.
+ * @type {Game<number[], NimMove>}
+ */
+export const nim = {
   moves: (ps) => ps.flatMap((n, pile) => Array.from({ length: n }, (_, i) => ({ pile, take: i + 1 }))),
   play: (ps, m) => ps.map((n, i) => (i === m.pile ? n - m.take : n)),
   key: (ps) => [...ps].sort((a, b) => a - b).join(','),

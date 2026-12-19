@@ -1,6 +1,24 @@
+# Render Blueprint: Dashboard → New → Blueprint → chọn repo combina → Apply.
+#
+# Trang tĩnh, không build, không server: Render chỉ đăng thư mục web/.
+# Header bảo mật bên dưới cũng được tools/serve.js đọc lại khi chạy máy nhà,
+# nên chỉ sửa ở đây.
 services:
   - type: web
     name: combina
     runtime: static
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    buildCommand: ""
+    staticPublishPath: web
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://thanhcity.onrender.com"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
