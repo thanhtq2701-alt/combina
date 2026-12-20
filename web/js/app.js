@@ -7,6 +7,15 @@ import { getLang, loc, setLang, tr } from './lib/i18n.js';
 /** Biển dẫn về Thanh's City. Chỉ là link mở tab mới: không cookie, không lưu gì, không gọi mạng thêm. */
 const CITY_SIGN = { url: 'https://thanhcity.onrender.com/#truong-hoc' };
 
+/** Danh sách tạm thời; sau này thay bằng danh sách chung của thành phố. */
+const CITY_LINKS = [
+  { name: 'Cờ Chill', url: 'https://cochill.vn/' }, // không dịch: tên sản phẩm
+  { name: 'Science Lab', url: 'https://science-phenomenons.onrender.com/' },
+  { name: 'Quote Sim', url: 'https://quote-sim.onrender.com/' },
+  { name: 'Dual Face', url: 'https://dualface.onrender.com/' },
+  { name: 'The Oval', url: 'https://fleet-council.onrender.com/' },
+];
+
 /** Khoá localStorage duy nhất của trang: chỉ lưu ngôn ngữ đã chọn ('vi' hoặc 'en'). */
 const LANG_KEY = 'combina.lang';
 
@@ -65,7 +74,16 @@ function chrome() {
       getLang() === 'vi' ? 'English' : 'Tiếng Việt', // không dịch: tên ngôn ngữ viết bằng chính ngôn ngữ đó
     ),
   );
-  set('city-sign', tr('Một công trình của'), ' ', h('a', { href: CITY_SIGN.url, target: '_blank', rel: 'noopener noreferrer' }, tr("Trường học · Thanh's City")));
+  set('city-sign', h('a', { href: CITY_SIGN.url, target: '_blank', rel: 'noopener noreferrer' }, tr("Một công trình của Thanh's City · Trường học")));
+  set(
+    'city-links',
+    tr("Trong Thanh's City còn có:"),
+    ' ',
+    ...CITY_LINKS.flatMap((link, index) => [
+      index ? ' · ' : '',
+      h('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer' }, link.name),
+    ]),
+  );
   set('foot-note', tr('Đề thi được viết lại và ghi nguồn; lời giải do Combina tự viết.'));
 }
 

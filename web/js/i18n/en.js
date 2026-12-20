@@ -8,8 +8,8 @@ export const EN = {
   // Khung trang
   'Bỏ qua, tới nội dung': 'Skip to content',
   'Toán tổ hợp chơi được': 'Playable combinatorics',
-  'Một công trình của': 'Part of',
-  "Trường học · Thanh's City": "School · Thanh's City",
+  "Một công trình của Thanh's City · Trường học": "Part of Thanh's City · Trường học",
+  "Trong Thanh's City còn có:": "Also in Thanh's City:",
   'Đề thi được viết lại và ghi nguồn; lời giải do Combina tự viết.': 'Exam problems are rewritten and cited; solutions are written by Combina.',
   'nháp': 'draft',
   'Combina · Toán tổ hợp chơi được': 'Combina · Playable combinatorics',
