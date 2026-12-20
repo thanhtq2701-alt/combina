@@ -1,6 +1,7 @@
 import { spreadSteps, survey } from '../puzzles/spread.js';
 import { clear, field, h, s, svgBox } from '../lib/dom.js';
 import { clickable } from './boards.js';
+import { tr } from '../lib/i18n.js';
 
 /** @typedef {import('../puzzles/spread.js').Pos} Pos */
 
@@ -13,7 +14,7 @@ const CELL = 56;
  */
 export function spreadSvg(rows, cols, seeds, step, onCell) {
   const d = spreadSteps(rows, cols, seeds);
-  const svg = svgBox('svg', cols * CELL + 4, rows * CELL + 4, 1.1, { class: 'spread', role: 'group', 'aria-label': `Bảng ${rows}×${cols}` });
+  const svg = svgBox('svg', cols * CELL + 4, rows * CELL + 4, 1.1, { class: 'spread', role: 'group', 'aria-label': tr('Bảng {rows}×{cols}', { rows, cols }) });
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
       const seed = d[r][c] === 0;
@@ -25,7 +26,7 @@ export function spreadSvg(rows, cols, seeds, step, onCell) {
         red && !seed ? s('text', { x: c * CELL + 2 + CELL / 2, y: r * CELL + CELL / 2 + 8 }, d[r][c]) : null,
         seed ? s('text', { x: c * CELL + 2 + CELL / 2, y: r * CELL + CELL / 2 + 8 }, '●') : null,
       );
-      if (onCell) clickable(g, `Ô hàng ${r + 1}, cột ${c + 1}${seed ? ', đang chọn' : ''}`, () => onCell(r, c));
+      if (onCell) clickable(g, seed ? tr('Ô hàng {r}, cột {c}, đang chọn', { r: r + 1, c: c + 1 }) : tr('Ô hàng {r}, cột {c}', { r: r + 1, c: c + 1 }), () => onCell(r, c));
       svg.append(g);
     }
   return svg;
@@ -43,10 +44,10 @@ export function mountSpread(root, opt) {
   let step = -1;
   let timer = 0;
 
-  const sizeSel = h('select', { 'aria-label': 'Kích thước bảng' });
+  const sizeSel = h('select', { 'aria-label': tr('Kích thước bảng') });
   for (let n = 3; n <= 6; n++) sizeSel.append(h('option', { value: n, selected: n === size }, `${n}×${n}`));
   sizeSel.addEventListener('change', () => ((size = Number(sizeSel.value)), reset()));
-  const mSel = h('select', { 'aria-label': 'Số ô ban đầu' });
+  const mSel = h('select', { 'aria-label': tr('Số ô ban đầu') });
   for (let k = 1; k <= 3; k++) mSel.append(h('option', { value: k, selected: k === m }, k));
   mSel.addEventListener('change', () => ((m = Number(mSel.value)), reset()));
 
@@ -58,11 +59,11 @@ export function mountSpread(root, opt) {
     h(
       'div',
       { class: 'controls' },
-      field('Bảng', sizeSel),
-      field('Số ô ban đầu', mSel),
-      h('button', { type: 'button', class: 'btn', onclick: () => run() }, 'Chạy'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => reset() }, 'Làm lại'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => doSurvey() }, 'Máy vét cạn'),
+      field(tr('Bảng'), sizeSel),
+      field(tr('Số ô ban đầu'), mSel),
+      h('button', { type: 'button', class: 'btn', onclick: () => run() }, tr('Chạy')),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => reset() }, tr('Làm lại')),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => doSurvey() }, tr('Máy vét cạn')),
     ),
     status,
     boardBox,
@@ -88,7 +89,7 @@ export function mountSpread(root, opt) {
 
   function run() {
     if (seeds.length !== m) {
-      status.textContent = `Chọn đủ ${m} ô ban đầu trước đã.`;
+      status.textContent = tr('Chọn đủ {m} ô ban đầu trước đã.', { m });
       return;
     }
     clearInterval(timer);
@@ -106,10 +107,10 @@ export function mountSpread(root, opt) {
     const k = Math.max(...spreadSteps(size, size, seeds).flat());
     status.textContent =
       step < 0
-        ? `Bấm để chọn ${m} ô ban đầu (${seeds.length}/${m}), rồi bấm Chạy.`
+        ? tr('Bấm để chọn {m} ô ban đầu ({k}/{m}), rồi bấm Chạy.', { m, k: seeds.length })
         : step >= k
-          ? `Cả bảng đỏ sau k = ${k} bước.`
-          : `Bước ${step}…`;
+          ? tr('Cả bảng đỏ sau k = {k} bước.', { k })
+          : tr('Bước {s}…', { s: step });
     clear(boardBox, h('div', { class: 'pic' }, spreadSvg(size, size, seeds, step, toggle)));
   }
 
@@ -118,9 +119,9 @@ export function mountSpread(root, opt) {
     const ks = [...sv.histogram.keys()].sort((a, b) => a - b);
     clear(
       surveyBox,
-      h('h3', {}, 'Máy vét cạn'),
-      h('p', {}, `Có ${sv.total} cách chọn ${m} ô ban đầu trên bảng ${size}×${size}. Số bước nhỏ nhất là k = ${sv.best}.`),
-      h('ul', {}, ...ks.map((k) => h('li', {}, `k = ${k}: ${sv.histogram.get(k)} cách`))),
+      h('h3', {}, tr('Máy vét cạn')),
+      h('p', {}, tr('Có {total} cách chọn {m} ô ban đầu trên bảng {n}×{n}. Số bước nhỏ nhất là k = {best}.', { total: sv.total, m, n: size, best: sv.best })),
+      h('ul', {}, ...ks.map((k) => h('li', {}, tr('k = {k}: {c} cách', { k, c: sv.histogram.get(k) ?? 0 })))),
       h(
         'button',
         {
@@ -133,7 +134,7 @@ export function mountSpread(root, opt) {
             draw();
           },
         },
-        'Xem một cách tốt nhất',
+        tr('Xem một cách tốt nhất'),
       ),
     );
   }

@@ -9,12 +9,18 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Công thức nhanh (`oracle`) nào cũng phải có test vét cạn đối chiếu với tìm kiếm.
 - Xem lại ván: thua mà không đi sai (thế đầu là thế thua, máy đi đúng hết) thì không chúc mừng, nói rõ và gợi ý đổi người đi trước. Mức Dễ: chỉ ra nước máy đi sai đã cho người chơi cơ hội. Hai người: nước sai đầu tiên của từng người.
 - Viết "chưa ai tìm ra công thức chung", không viết "không có công thức chung", khi chưa có chứng minh là không có.
-- Giao diện tiếng Việt. Nút to (≥ 40px), có `focus-visible`, bấm được bằng bàn phím (`clickable()` trong `web/js/ui/boards.js` cho hình SVG).
+- Nút to (≥ 40px), có `focus-visible`, bấm được bằng bàn phím (`clickable()` trong `web/js/ui/boards.js` cho hình SVG).
+
+## Hai ngôn ngữ
+- Giao diện có tiếng Việt (mặc định) và tiếng Anh; nút đổi ngôn ngữ ở đầu trang. Lựa chọn lấy từ `?lang=en|vi` trên địa chỉ, rồi từ localStorage `combina.lang`.
+- Câu tiếng Việt là khoá dịch: trong JS bọc `tr('câu')` (`web/js/lib/i18n.js`), rồi thêm bản tiếng Anh vào `web/js/i18n/en.js`. Không ghép câu từ nhiều mảnh; dùng `{tên}` để chèn. Tránh câu tiếng Anh phụ thuộc số ít/số nhiều ("Stones: {n}" thay vì "{n} stones").
+- Nội dung bài (tên, đề, lời giải, nguồn) có bản tiếng Anh trong khối `en: {…}` của từng file bài; lấy ra bằng `loc()` và `sourceOf()`.
+- `tests/i18n.test.js` báo câu thiếu/thừa, chỗ `{tên}` lệch, chữ tiếng Việt chưa bọc `tr()`, và bài thiếu bản tiếng Anh. Dòng cố ý giữ nguyên chữ (tên ngôn ngữ, lỗi cho lập trình viên) ghi chú `// không dịch`.
 
 ## Bảo mật
 - Không gán chuỗi HTML thô (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`), không `eval`/`new Function`. Dựng DOM bằng `h()`/`s()`/`prose()` trong `web/js/lib/dom.js`. `tests/site.test.js` chặn các thứ này.
 - Không tải script, style, font hay ảnh từ nơi khác. Header bảo mật (CSP chặt, nosniff, no-referrer, Permissions-Policy) khai **một chỗ** trong `render.yaml`; `tools/serve.js` đọc lại khi chạy máy nhà. `index.html` có thêm CSP dạng meta (không có `frame-ancestors`, vì meta không hỗ trợ).
-- Không thu thập dữ liệu người chơi, không cookie, không localStorage. Muốn thêm thì đề xuất trước.
+- Không thu thập dữ liệu người chơi, không cookie. localStorage chỉ có một khoá `combina.lang` (lưu 'vi' hoặc 'en'). Muốn lưu thêm gì thì đề xuất trước.
 - Link ra ngoài: `target="_blank" rel="noopener noreferrer"`.
 
 ## Nội dung đề thi
@@ -30,8 +36,14 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Đổi tên, địa chỉ hay câu giới thiệu trên thành phố: báo chủ thành phố để hai bên đổi cùng lúc. Repo này không sửa repo thành phố.
 - `CHANGELOG.md`: thay đổi người chơi thấy được thì thêm một dòng tiếng Việt viết cho người chơi, nhóm theo ngày lên `main`, mới nhất ở trên.
 
+## Quy trình git
+- Không bao giờ push thẳng lên `main`. Mọi thay đổi: tạo nhánh mới từ `main` → commit → push nhánh → mở PR → merge → xoá nhánh.
+- Chủ dự án tự chạy các lệnh git (từ `git add` đến xoá nhánh). Trợ lý chỉ đưa lệnh PowerShell theo thứ tự, kèm **Title** và **Description** của PR để dán vào GitHub. Trợ lý không tự chạy `git add`, `git commit`, `git push`, `git merge`, `git branch -d`.
+- Tên nhánh: `feat/…` (tính năng, bài mới), `fix/…` (sửa lỗi), `docs/…` (tài liệu), viết thường, không dấu, nối bằng `-`.
+- Title và Description của PR **luôn viết bằng tiếng Anh**: Title ngắn gọn; Description gồm What / Why / How tested (`npm test`, `npm run shot`).
+
 ## Lệnh
 - `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
-- `npm run shot` (sau `npm start`): chụp mọi trang vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
+- `npm run shot` (sau `npm start`): chụp mọi trang, cả tiếng Việt và tiếng Anh (cảnh `en-*`), vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
 - Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`, tự deploy khi push `main`. Repo: https://github.com/thanhtq2701-alt/combina.
 - Giấy phép Apache-2.0 (giống dualface).

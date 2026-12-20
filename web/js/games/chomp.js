@@ -1,3 +1,5 @@
+import { tr } from '../lib/i18n.js';
+
 /** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
 /** @typedef {{ r: number, c: number }} Cell */
 
@@ -18,5 +20,5 @@ export const chomp = {
   play: (rows, m) => rows.map((len, r) => (r >= m.r ? Math.min(len, m.c) : len)),
   key: (rows) => rows.join(','),
   moveKey: (m) => `${m.r},${m.c}`,
-  describe: (m) => `ăn ô hàng ${m.r + 1}, cột ${m.c + 1}`,
+  describe: (m) => tr('ăn ô hàng {r}, cột {c}', { r: m.r + 1, c: m.c + 1 }),
 };

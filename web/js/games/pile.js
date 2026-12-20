@@ -1,3 +1,5 @@
+import { tr } from '../lib/i18n.js';
+
 /** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
 
 /**
@@ -13,7 +15,7 @@ export const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_
 /** @param {PileRule} r @returns {PileRule} */
 export function normalizeRule(r) {
   const S = [...new Set(r.S)].filter((s) => Number.isInteger(s) && s > 0).sort((a, b) => a - b);
-  if (S.length === 0) throw new Error('Tập nước đi S phải có ít nhất một số nguyên dương');
+  if (S.length === 0) throw new Error('Tập nước đi S phải có ít nhất một số nguyên dương'); // không dịch: lỗi cho lập trình viên
   return { S, misere: r.misere };
 }
 
@@ -75,7 +77,7 @@ export function makePileGame(rule0) {
     play: (n, s) => n - s,
     key: (n) => String(n),
     moveKey: (s) => String(s),
-    describe: (s) => `bốc ${s} viên`,
+    describe: (s) => tr('bốc {n} viên', { n: s }),
     terminalWin: (n) => rule.misere && n === 0,
     oracle: (n) => table(n)[n],
   };

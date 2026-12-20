@@ -46,3 +46,4 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - Nim (XOR, đối chiếu vét cạn), Chomp (người đi trước thắng mọi bảng trừ 1×1, vét cạn đến 6×6).
 - Câu đố tô ba màu (tìm hình chữ nhật, lập luận đếm, máy thử tô tránh), lan màu (vét cạn mọi cách chọn ô).
 - Trang tĩnh không phụ thuộc gói ngoài, CSP chặt, test bảo mật, công cụ chụp màn hình.
+- Hai ngôn ngữ (tiếng Việt, tiếng Anh) cho giao diện và nội dung bài, có test báo câu thiếu bản dịch.

@@ -1,0 +1,132 @@
+import { describe, it, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { EN } from '../web/js/i18n/en.js';
+import { loc, setLang, tr } from '../web/js/lib/i18n.js';
+import { PROBLEMS, sourceOf } from '../web/js/problems/index.js';
+import { makePileGame } from '../web/js/games/pile.js';
+import { nim } from '../web/js/games/nim.js';
+import { chomp } from '../web/js/games/chomp.js';
+
+/** @param {string} dir @returns {string[]} */
+const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
+const FILES = walk('web/js').filter((f) => f.endsWith('.js'));
+const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const LITERAL = /(['"`])(?:\\.|(?!\1)[^\\])*\1/g;
+/** Dòng có dấu này được giữ nguyên chữ, không dịch (ví dụ tên ngôn ngữ, lỗi cho lập trình viên). */
+const KEEP = '// không dịch';
+
+/** Mã nguồn đã bỏ chú thích, theo từng dòng. @param {string} src */
+function codeLines(src) {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+    .split('\n')
+    .map((line) => (line.includes(KEEP) ? '' : line.replace(/(^|[\s;,{}()])\/\/.*$/, '$1')));
+}
+
+/** Mọi khoá trong tr('…'). */
+function usedKeys() {
+  const keys = new Set();
+  for (const f of FILES) {
+    const code = codeLines(readFileSync(f, 'utf8')).join('\n');
+    for (const m of code.matchAll(/\btr\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1/g)) keys.add(m[2].replace(/\\(['"\\])/g, '$1'));
+  }
+  return keys;
+}
+
+/** @param {string} s */
+const holes = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+
+afterEach(() => setLang('vi'));
+
+describe('Bản tiếng Anh', () => {
+  it('mọi câu trong tr() đều có bản tiếng Anh', () => {
+    const missing = [...usedKeys()].filter((k) => !EN[k]?.trim());
+    assert.deepEqual(missing, [], 'Thêm vào web/js/i18n/en.js');
+  });
+
+  it('từ điển không có câu thừa', () => {
+    const used = usedKeys();
+    assert.deepEqual(Object.keys(EN).filter((k) => !used.has(k)), []);
+  });
+
+  it('chỗ chèn {tên} giống nhau ở hai bản', () => {
+    for (const [vi, en] of Object.entries(EN)) assert.equal(holes(en), holes(vi), vi);
+  });
+
+  it('tr() chỉ nhận một chuỗi cố định, không ghép chuỗi hay dùng biến', () => {
+    for (const f of FILES) {
+      const code = codeLines(readFileSync(f, 'utf8')).join('\n');
+      for (const m of code.matchAll(/(?<!function\s)\btr\(\s*(.)/g))
+        assert.ok(m[1] === "'" || m[1] === '"', `${f}:${code.slice(0, m.index).split('\n').length}`);
+    }
+  });
+
+  it('không còn chữ tiếng Việt nằm ngoài tr() trong mã giao diện', () => {
+    const skip = [join('web', 'js', 'problems'), join('web', 'js', 'i18n')];
+    for (const f of FILES.filter((x) => !skip.some((d) => x.startsWith(d)))) {
+      const code = codeLines(readFileSync(f, 'utf8')).join('\n');
+      for (const m of code.matchAll(LITERAL)) {
+        if (!VI.test(m[0])) continue;
+        const before = code.slice(0, m.index);
+        assert.match(before, /\btr\(\s*$/, `${f}:${before.split('\n').length} chưa bọc tr(): ${m[0].slice(0, 60)}`);
+      }
+    }
+  });
+
+  it('mỗi bài có đủ bản tiếng Anh', () => {
+    for (const p of PROBLEMS) {
+      const en = p.en;
+      assert.ok(en, `${p.id} thiếu en`);
+      for (const k of /** @type {const} */ (['type', 'title', 'blurb', 'statement', 'solution'])) assert.ok(en[k]?.trim(), `${p.id} thiếu en.${k}`);
+      assert.equal(Boolean(en.grade), Boolean(p.grade), `${p.id}: en.grade`);
+      assert.equal(Boolean(en.source), Boolean(p.source), `${p.id}: en.source`);
+      if (p.source && en.source) {
+        assert.ok(en.source.exam.trim() && en.source.item.trim(), p.id);
+        assert.equal(Boolean(en.source.note), Boolean(p.source.note), `${p.id}: en.source.note`);
+      }
+      // Tên riêng (Thái Nguyên, Hải Phòng…) được giữ dấu, nên chỉ soát đề và tên bài.
+      assert.doesNotMatch(en.title + en.blurb + en.statement, VI, `${p.id}: bản tiếng Anh còn chữ tiếng Việt`);
+    }
+  });
+});
+
+describe('Đổi ngôn ngữ', () => {
+  it('tr() chèn giá trị và đổi theo ngôn ngữ', () => {
+    assert.equal(tr('Còn {n} viên', { n: 5 }), 'Còn 5 viên');
+    setLang('en');
+    assert.equal(tr('Còn {n} viên', { n: 5 }), 'Stones left: 5');
+    setLang('xx');
+    assert.equal(tr('Bạn'), 'Bạn', 'ngôn ngữ lạ thì về tiếng Việt');
+  });
+
+  it('mô tả nước đi của mọi trò đổi theo ngôn ngữ', () => {
+    const pile = makePileGame({ S: [1, 2, 3], misere: false });
+    assert.equal(pile.describe(3, 10), 'bốc 3 viên');
+    assert.equal(nim.describe({ pile: 0, take: 2 }, [3, 4]), 'bốc 2 viên ở đống 1 (còn 1)');
+    assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'ăn ô hàng 2, cột 3');
+    setLang('en');
+    assert.equal(pile.describe(3, 10), 'take 3');
+    assert.equal(nim.describe({ pile: 0, take: 2 }, [3, 4]), 'take 2 from pile 1 (1 left)');
+    assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'eat the square in row 2, column 3');
+  });
+
+  it('nguồn đề đổi theo ngôn ngữ, đường link giữ nguyên', () => {
+    const p = PROBLEMS.find((x) => x.id === 'hsg9-thanh-hoa-2025-c10');
+    assert.ok(p?.source);
+    assert.match(sourceOf(p)?.item ?? '', /^Câu 10/);
+    setLang('en');
+    assert.match(sourceOf(p)?.item ?? '', /^Question 10/);
+    assert.equal(sourceOf(p)?.url, p.source.url);
+    assert.equal(sourceOf(p)?.checked, 'ban-scan');
+  });
+
+  it('loc() lấy nội dung bài theo ngôn ngữ', () => {
+    const p = PROBLEMS.find((x) => x.id === 'nim');
+    assert.ok(p);
+    assert.equal(loc(p, 'title'), 'Nim');
+    setLang('en');
+    assert.equal(loc(p, 'type'), 'Game');
+  });
+});

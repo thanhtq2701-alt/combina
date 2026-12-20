@@ -17,17 +17,18 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Bỏ qua, tới nội dung</a>
+  <a class="skip" id="skip" href="#main">Bỏ qua, tới nội dung</a>
   <header class="top">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Combina</a>
-    <span class="tagline">Toán tổ hợp chơi được</span>
+    <span class="tagline" id="tagline">Toán tổ hợp chơi được</span>
+    <span id="lang-switch"></span>
   </header>
   <main id="main" tabindex="-1">
-    <noscript><p>Trang cần bật JavaScript để chơi.</p></noscript>
+    <noscript><p>Trang cần bật JavaScript để chơi. / This page needs JavaScript to play.</p></noscript>
   </main>
   <footer class="foot">
     <p id="city-sign"></p>
-    <p>Đề thi được viết lại và ghi nguồn; lời giải do Combina tự viết.</p>
+    <p id="foot-note">Đề thi được viết lại và ghi nguồn; lời giải do Combina tự viết.</p>
   </footer>
 </body>
 </html>

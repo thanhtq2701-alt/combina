@@ -42,6 +42,35 @@ Tổng số cặp ô đỏ cùng cột nhỏ nhất khi các aⱼ chia đều nh
 Bảng chỉ có 12 · 11 : 2 = 66 cặp hàng. Có 72 > 66 cặp ô đỏ cùng cột, nên theo nguyên lí Dirichlet, có hai cặp nằm trên cùng một cặp hàng. Hai cặp này ở hai cột khác nhau, vì trong một cột mỗi cặp hàng ứng với đúng một cặp ô. Bốn ô đỏ đó là bốn góc của một hình chữ nhật.
 
 Trên trang: lập luận này còn ép được cả bảng 11×11 (một màu có ít nhất 41 ô, cho ít nhất 57 cặp, trong khi chỉ có 55 cặp hàng), nhưng không đủ cho 10×10. Máy tìm được cách tô tránh hình chữ nhật cùng màu cho các bảng nhỏ.`,
+  en: {
+    type: 'Colouring',
+    grade: 'Grade 9 · Provincial gifted-student contest',
+    title: 'A 12×12 grid in three colours',
+    blurb: 'There are always four same-colour squares at the corners of a rectangle.',
+    statement: `
+A 12×12 grid has 144 small squares. Each square is coloured with exactly one of three colours, red, yellow or blue, in any way you like.
+
+Prove that there are always four squares of the same colour at the four corners of a rectangle (a rectangle whose sides run along the rows and columns of the grid).
+
+Try to colour the grid so that no such rectangle appears: on small grids you can, but not on 12×12.`,
+    solution: `
+**Key idea: count pairs of same-colour squares in the same column.**
+
+The grid has 144 squares and three colours, so some colour, say red, covers at least 144 : 3 = 48 squares.
+
+Let a₁, a₂, …, a₁₂ be the numbers of red squares in each column, so a₁ + a₂ + … + a₁₂ ≥ 48. Column j contains aⱼ(aⱼ − 1)/2 pairs of red squares, and each pair sits on some pair of rows.
+
+The total number of red pairs in columns is smallest when the aⱼ are as equal as possible. Indeed, if two columns have aᵢ ≥ aⱼ + 2, moving one square from column i to column j lowers the number of pairs by aᵢ − aⱼ − 1 > 0. So there are at least 12 · (4 · 3 : 2) = 72 pairs.
+
+The grid has only 12 · 11 : 2 = 66 pairs of rows. With 72 > 66 red pairs in columns, by the pigeonhole principle two pairs lie on the same pair of rows. They are in different columns, because within one column each pair of rows gives exactly one pair of squares. Those four red squares are the corners of a rectangle.
+
+On this page: the same argument also forces an 11×11 grid (some colour has at least 41 squares, giving at least 57 pairs, while there are only 55 pairs of rows), but it is not enough for 10×10. The computer finds rectangle-free colourings for small grids.`,
+    source: {
+      exam: 'Thanh Hóa provincial gifted-student contest, school year 2025–2026, Mathematics (lower secondary)',
+      item: 'Question 10 (1.5 points)',
+      note: 'Checked against the scan of the official paper (marked "official exam") in the page\'s PDF.',
+    },
+  },
   thumb: () => {
     const g = sampleGrid();
     return gridSvg(g, { rect: findRects(g, 1)[0] });

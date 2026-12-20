@@ -38,6 +38,38 @@ Gọi các số chia 11 dư 0, 1, 2, 3 là số "xấu". Chiến thuật của B
 Số viên lấy đi không vượt quá l nên luôn lấy được. Ban đầu n là số xấu, nên A đi xong thì còn số không xấu, và B đưa về số xấu. Số sỏi giảm dần nên trò chơi phải kết thúc. Người không đi được luôn đứng trước một số xấu, mà số xấu chỉ đến lượt A. Vậy B thắng.
 
 Trên trang: bảng thắng/thua cho thấy chu kì 11, và máy chứng minh chu kì đó.`,
+  en: {
+    type: 'Game',
+    grade: 'Grade 10 gifted-school entrance',
+    title: 'Take 4, 5 or 7 stones',
+    blurb: 'If you cannot move on your turn, you lose. When does the second player win?',
+    statement: `
+There are n stones. A and B take turns, A first. On each turn a player must remove exactly 4, 5 or 7 stones. A player who cannot move on their turn loses.
+
+Prove that if n leaves remainder 0, 1, 2 or 3 when divided by 11, then B can force a win.`,
+    solution: `
+Call the numbers with remainder 0, 1, 2 or 3 modulo 11 "bad". B's strategy: **after each of B's turns, always leave a bad number.**
+
+**From a bad number, every move leads to a number that is not bad.** If fewer than 4 stones are left, no move is possible and the player to move loses. Otherwise the number left is 11k + l with 0 ≤ l ≤ 3. Taking 4, 5 or 7 stones gives remainder l + 7, l + 6 or l + 4 (mod 11), which lies between 4 and 10. That is not bad.
+
+**From a number that is not bad, you can always reach a bad number.** It has the form 11k + l with 4 ≤ l ≤ 10, and there are at least l stones:
+
+- l = 4 or 5: take l stones, remainder 0.
+- l = 6: take 4 stones, remainder 2.
+- l = 7: take 7 stones, remainder 0.
+- l = 8: take 5 stones, remainder 3.
+- l = 9: take 7 stones, remainder 2.
+- l = 10: take 7 stones, remainder 3.
+
+The number taken never exceeds l, so the move is always possible. At the start n is bad, so after A moves the number is not bad, and B brings it back to a bad number. The number of stones keeps decreasing, so the game must end. The player who cannot move always faces a bad number, and bad numbers only ever come up on A's turn. So B wins.
+
+On this page: the win/lose table shows period 11, and the computer proves that period.`,
+    source: {
+      exam: 'Hải Phòng gifted high school entrance exam, school year 2017–2018, Mathematics (specialised paper)',
+      item: 'Part b of the game problem (question number unknown)',
+      note: 'The page only reposts part b), without part a) or the question number. The scanned paper is needed to give the correct number.',
+    },
+  },
   thumb: () => stonesSvg(22),
   mount: (root) => mountPileProblem(root, { S: [4, 5, 7], n: 24, nMax: 3000 }),
 };
