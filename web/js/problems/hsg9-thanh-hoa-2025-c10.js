@@ -12,7 +12,7 @@ function sampleGrid() {
 export default {
   id: 'hsg9-thanh-hoa-2025-c10',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Tô màu',
   grade: 'Lớp 9 · HSG cấp tỉnh',
   title: 'Bảng 12×12 tô ba màu',

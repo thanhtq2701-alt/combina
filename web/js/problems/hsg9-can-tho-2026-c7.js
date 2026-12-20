@@ -4,7 +4,7 @@ import { spreadSvg, mountSpread } from '../ui/spreadView.js';
 export default {
   id: 'hsg9-can-tho-2026-c7',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Lan màu',
   grade: 'Lớp 9 · HSG cấp thành phố',
   title: 'Màu đỏ lan trên bảng 3×3',
