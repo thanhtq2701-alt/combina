@@ -1,3 +1,5 @@
+import { tr } from '../lib/i18n.js';
+
 /** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
 /** @typedef {{ pile: number, take: number }} NimMove */
 
@@ -10,6 +12,6 @@ export const nim = {
   play: (ps, m) => ps.map((n, i) => (i === m.pile ? n - m.take : n)),
   key: (ps) => [...ps].sort((a, b) => a - b).join(','),
   moveKey: (m) => `${m.pile}:${m.take}`,
-  describe: (m, ps) => `bốc ${m.take} viên ở đống ${m.pile + 1} (còn ${ps[m.pile] - m.take})`,
+  describe: (m, ps) => tr('bốc {take} viên ở đống {pile} (còn {left})', { take: m.take, pile: m.pile + 1, left: ps[m.pile] - m.take }),
   oracle: (ps) => ps.reduce((x, n) => x ^ n, 0) !== 0,
 };

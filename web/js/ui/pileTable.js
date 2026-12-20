@@ -1,5 +1,6 @@
 import { findPeriod, pileTable } from '../games/pile.js';
 import { h, numberInput, s, svgBox } from '../lib/dom.js';
+import { tr } from '../lib/i18n.js';
 
 /** @typedef {import('../games/pile.js').PileRule} PileRule */
 
@@ -17,7 +18,7 @@ export function pileTableView(rule, opt = {}) {
   const svg = svgBox('svg', perRow * W + 2, rows * (W + 14) + 2, 1.4, {
     class: 'wl',
     role: 'img',
-    'aria-label': `Bảng thắng thua từ 0 đến ${N}: thế thua ở n = ${t.flatMap((w, n) => (w ? [] : [n])).join(', ')}`,
+    'aria-label': tr('Bảng thắng thua từ 0 đến {N}: thế thua ở n = {list}', { N, list: t.flatMap((w, n) => (w ? [] : [n])).join(', ') }),
   });
   for (let n = 0; n <= N; n++) {
     const x = (n % perRow) * W + 1;
@@ -25,7 +26,7 @@ export function pileTableView(rule, opt = {}) {
     svg.append(
       s('rect', { x, y, width: W - 3, height: W - 3, rx: 4, class: t[n] ? 'win' : 'lose' }),
       s('text', { x: x + (W - 3) / 2, y: y + W / 2 + 2, class: 'n' }, n),
-      s('text', { x: x + (W - 3) / 2, y: y + W + 9, class: 'wl-l' }, t[n] ? 'T' : 'B'),
+      s('text', { x: x + (W - 3) / 2, y: y + W + 9, class: 'wl-l' }, t[n] ? tr('T') : tr('B')),
     );
   }
   const box = h(
@@ -35,14 +36,17 @@ export function pileTableView(rule, opt = {}) {
     h(
       'p',
       { class: 'legend' },
-      h('span', { class: 'chip win' }, 'T'),
-      ' thế thắng: người đến lượt có cách chắc thắng. ',
-      h('span', { class: 'chip lose' }, 'B'),
-      ' thế thua (bại): đi kiểu gì, đối thủ đi đúng vẫn thắng.',
+      h('span', { class: 'chip win' }, tr('T')),
+      ' ',
+      tr('thế thắng: người đến lượt có cách chắc thắng.'),
+      ' ',
+      h('span', { class: 'chip lose' }, tr('B')),
+      ' ',
+      tr('thế thua (bại): đi kiểu gì, đối thủ đi đúng vẫn thắng.'),
     ),
   );
   if (!per) {
-    box.append(h('p', {}, 'Máy chưa tìm thấy chu kì trong 4000 số đầu.'));
+    box.append(h('p', {}, tr('Máy chưa tìm thấy chu kì trong 4000 số đầu.')));
     return box;
   }
   const losers = Array.from({ length: per.p }, (_, i) => per.pre + i).filter((n) => !pileTable(rule, n)[n]);
@@ -50,16 +54,19 @@ export function pileTableView(rule, opt = {}) {
     h(
       'p',
       {},
-      `Bảng lặp lại với chu kì ${per.p}`,
-      per.pre ? ` kể từ n = ${per.pre}` : '',
-      `. Trong một chu kì, thế thua là n ≡ ${losers.map((n) => n % per.p).join(', ')} (mod ${per.p}).`,
+      per.pre
+        ? tr('Bảng lặp lại với chu kì {p} kể từ n = {pre}.', { p: per.p, pre: per.pre })
+        : tr('Bảng lặp lại với chu kì {p}.', { p: per.p }),
+      ' ',
+      tr('Trong một chu kì, thế thua là n ≡ {list} (mod {p}).', { list: losers.map((n) => n % per.p).join(', '), p: per.p }),
     ),
     h(
       'p',
       { class: 'proof' },
-      `Vì sao chắc chắn lặp mãi: thế ở n chỉ phụ thuộc vào các thế n − s với s là số viên được bốc, mà s lớn nhất là ${per.window}. ` +
-        `Máy đã kiểm ${per.window} ô liên tiếp, từ n = ${per.pre} đến n = ${per.pre + per.window - 1}, trùng với ${per.window} ô bắt đầu từ n = ${per.pre + per.p}. ` +
-        `Ô kế tiếp ở hai chỗ được tính từ những ô giống hệt nhau nên cũng giống nhau, và cứ thế mãi.`,
+      tr(
+        'Vì sao chắc chắn lặp mãi: thế ở n chỉ phụ thuộc vào các thế n − s với s là số viên được bốc, mà s lớn nhất là {w}. Máy đã kiểm {w} ô liên tiếp, từ n = {a} đến n = {b}, trùng với {w} ô bắt đầu từ n = {c}. Ô kế tiếp ở hai chỗ được tính từ những ô giống hệt nhau nên cũng giống nhau, và cứ thế mãi.',
+        { w: per.window, a: per.pre, b: per.pre + per.window - 1, c: per.pre + per.p },
+      ),
     ),
   );
   const out = h('p', { class: 'apply-out', 'aria-live': 'polite' });
@@ -67,13 +74,14 @@ export function pileTableView(rule, opt = {}) {
   const apply = (n) => {
     const r = n < per.pre ? n : per.pre + ((n - per.pre) % per.p);
     const win = pileTable(rule, r)[r];
+    const verdict = win ? tr('thế thắng cho người đi trước.') : tr('thế thua cho người đi trước, tức là người đi sau thắng.');
     out.textContent =
-      `n = ${n}: ` +
-      (n >= per.pre ? `${n} ứng với ô ${r} trong bảng (cách nhau một bội của ${per.p}), ` : '') +
-      (win ? 'thế thắng cho người đi trước.' : 'thế thua cho người đi trước, tức là người đi sau thắng.');
+      n >= per.pre
+        ? tr('n = {n}: {n} ứng với ô {r} trong bảng (cách nhau một bội của {p}), {verdict}', { n, r, p: per.p, verdict })
+        : tr('n = {n}: {verdict}', { n, verdict });
   };
   const n0 = opt.examN ?? N + 1;
-  box.append(h('div', { class: 'apply' }, h('label', {}, 'Áp vào n = ', numberInput(n0, 0, 1_000_000_000, apply, 'Số viên sỏi'))), out);
+  box.append(h('div', { class: 'apply' }, h('label', {}, tr('Áp vào n = '), numberInput(n0, 0, 1_000_000_000, apply, tr('Số viên sỏi')))), out);
   apply(n0);
   return box;
 }

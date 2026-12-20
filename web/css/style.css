@@ -35,6 +35,9 @@ h3 { font-size: 1.05rem; margin: .6em 0 .3em; }
 .brand { color: #fff; text-decoration: none; font: 700 1.5rem/1 var(--display); display: flex; align-items: center; gap: 10px; letter-spacing: .03em; }
 .logo { width: 28px; height: 28px; border-radius: 8px; background: #fff url('../favicon.svg') center / cover; }
 .tagline { opacity: .92; font-size: .95rem; }
+#lang-switch { margin-left: auto; }
+.lang-btn { font: inherit; font-weight: 600; min-height: 40px; padding: 4px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .15); color: #fff; cursor: pointer; }
+.lang-btn:hover { background: rgba(255, 255, 255, .28); }
 
 main { max-width: 980px; margin: 0 auto; padding: 18px 20px 40px; }
 main:focus, main:focus-visible { outline: none; }

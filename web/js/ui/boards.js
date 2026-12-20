@@ -1,4 +1,5 @@
 import { h, s, svgBox } from '../lib/dom.js';
+import { tr } from '../lib/i18n.js';
 
 /** @template S, M @typedef {import('./play.js').Board<S, M>} Board */
 /** @typedef {import('../games/nim.js').NimMove} NimMove */
@@ -35,7 +36,7 @@ export function stonesSvg(n, taking = 0) {
   const svg = svgBox('svg', PER_ROW * GAP + 8, rows * GAP + 8, 1.5, {
     class: 'stones',
     role: 'img',
-    'aria-label': `${n} viên sỏi`,
+    'aria-label': tr('{n} viên sỏi', { n }),
   });
   for (let i = 0; i < shown; i++) {
     const cls = i >= shown - taking ? 'stone take' : 'stone';
@@ -63,7 +64,7 @@ export function pileBoard(S) {
             disabled: !o.onMove || k > n,
             onclick: () => o.onMove?.(k),
           },
-          `Bốc ${k}`,
+          tr('Bốc {n}', { n: k }),
         );
         b.addEventListener('pointerenter', () => preview(k));
         b.addEventListener('focus', () => preview(k));
@@ -74,7 +75,7 @@ export function pileBoard(S) {
       return h(
         'div',
         { class: 'pile' },
-        h('p', { class: 'count' }, `${n} viên`, n > MAX_DRAWN ? ` (hình chỉ vẽ ${MAX_DRAWN} viên)` : ''),
+        h('p', { class: 'count' }, n > MAX_DRAWN ? tr('{n} viên (hình chỉ vẽ {max} viên)', { n, max: MAX_DRAWN }) : tr('{n} viên', { n })),
         pic,
         h('div', { class: 'take-row' }, ...buttons),
       );
@@ -87,11 +88,11 @@ export const nimBoard = {
   render(ps, o) {
     const H = Math.max(...ps, 1);
     const W = ps.length;
-    const svg = svgBox('svg', W * 60, H * 26 + 34, 1.3, { class: 'nim', role: 'group', 'aria-label': 'Các đống sỏi' });
+    const svg = svgBox('svg', W * 60, H * 26 + 34, 1.3, { class: 'nim', role: 'group', 'aria-label': tr('Các đống sỏi') });
     const good = new Set((o.highlight ?? []).map((m) => `${m.pile}:${m.take}`));
     ps.forEach((n, i) => {
       const x = i * 60 + 30;
-      svg.append(s('text', { x, y: H * 26 + 26, class: 'label' }, `Đống ${i + 1}: ${n}`));
+      svg.append(s('text', { x, y: H * 26 + 26, class: 'label' }, tr('Đống {i}: {n}', { i: i + 1, n })));
       for (let j = 0; j < n; j++) {
         const take = n - j;
         const c = s('circle', {
@@ -104,7 +105,7 @@ export const nimBoard = {
         });
         if (o.onMove) {
           const fn = o.onMove;
-          clickable(c, `Bốc ${take} viên ở đống ${i + 1}`, () => fn({ pile: i, take }));
+          clickable(c, tr('Bốc {take} viên ở đống {pile}', { take, pile: i + 1 }), () => fn({ pile: i, take }));
           const mark = (/** @type {boolean} */ on) =>
             svg.querySelectorAll(`circle[data-pile="${i}"]`).forEach((el) => {
               el.classList.toggle('take', on && Number(el.getAttribute('data-j')) >= j);
@@ -134,7 +135,7 @@ export const chompBoard = (fullCols) => ({
     const svg = svgBox('svg', cols * CELL + 4, rows.length * CELL + 4, 1.4, {
       class: 'chomp',
       role: 'group',
-      'aria-label': 'Thanh sô-cô-la',
+      'aria-label': tr('Thanh sô-cô-la'),
     });
     const good = new Set((o.highlight ?? []).map((m) => `${m.r},${m.c}`));
     /** @type {SVGElement[]} */
@@ -152,7 +153,7 @@ export const chompBoard = (fullCols) => ({
         );
         if (o.onMove && !poison) {
           const fn = o.onMove;
-          clickable(g, `Ăn ô hàng ${r + 1}, cột ${c + 1}`, () => fn({ r, c }));
+          clickable(g, tr('Ăn ô hàng {r}, cột {c}', { r: r + 1, c: c + 1 }), () => fn({ r, c }));
           const mark = (/** @type {boolean} */ on) =>
             cells.forEach((el) =>
               el.classList.toggle('bite', on && Number(el.getAttribute('data-r')) >= r && Number(el.getAttribute('data-c')) >= c),

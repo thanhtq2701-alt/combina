@@ -15,7 +15,7 @@ function apply(el, attrs, kids) {
   for (const [k, v] of Object.entries(attrs)) {
     if (v === undefined || v === null || v === false) continue;
     if (k.startsWith('on')) {
-      if (typeof v !== 'function') throw new Error(`Thuộc tính ${k} phải là hàm`);
+      if (typeof v !== 'function') throw new Error(`Thuộc tính ${k} phải là hàm`); // không dịch: lỗi cho lập trình viên
       el.addEventListener(k.slice(2), /** @type {EventListener} */ (v));
     } else el.setAttribute(k, v === true ? '' : String(v));
   }

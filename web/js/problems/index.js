@@ -10,6 +10,15 @@
  * @property {string} url Trang đã đọc để đối chiếu.
  * @property {string} [note] Ghi chú về việc đối chiếu.
  *
+ * @typedef {object} ProblemEn
+ * @property {string} type
+ * @property {string} [grade] Có khi bài có grade.
+ * @property {string} title
+ * @property {string} blurb
+ * @property {string} statement
+ * @property {string} solution
+ * @property {{ exam: string, item: string, note?: string }} [source] Có khi bài có source.
+ *
  * @typedef {object} Problem
  * @property {string} id Dùng làm địa chỉ #/bai/<id>. Bài đề thi: <kì thi>-<tỉnh>-<năm>-<câu>.
  * @property {'de-thi' | 'kinh-dien'} kind
@@ -21,10 +30,12 @@
  * @property {Source} [source] Bắt buộc với bài đề thi.
  * @property {string} statement Đề viết lại bằng lời của mình (định dạng của prose() trong lib/dom.js).
  * @property {string} solution Lời giải tự viết.
+ * @property {ProblemEn} en Bản tiếng Anh của các trường chữ (bắt buộc; tests/i18n.test.js kiểm).
  * @property {() => Element} thumb Hình minh hoạ trên thẻ bài, vẽ bằng chính bàn chơi.
  * @property {(root: HTMLElement) => void} mount Dựng phần chơi.
  */
 
+import { getLang } from '../lib/i18n.js';
 import motDong from './mot-dong.js';
 import nim from './nim.js';
 import chomp from './chomp.js';
@@ -35,3 +46,11 @@ import canTho2026 from './hsg9-can-tho-2026-c7.js';
 
 /** @type {Problem[]} */
 export const PROBLEMS = [thanhHoa2025, canTho2026, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
+
+/**
+ * Nguồn theo ngôn ngữ đang chọn: bản tiếng Anh của tên kì thi, số câu và ghi chú nằm ở p.en.source.
+ * @param {Problem} p @returns {Source | undefined}
+ */
+export function sourceOf(p) {
+  return p.source && getLang() === 'en' && p.en.source ? { ...p.source, ...p.en.source } : p.source;
+}

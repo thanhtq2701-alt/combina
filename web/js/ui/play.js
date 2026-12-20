@@ -2,6 +2,7 @@ import { other } from '../core/game.js';
 import { Solver } from '../core/solver.js';
 import { analyze, verdictVsMachine } from '../core/review.js';
 import { clear, h, segmented } from '../lib/dom.js';
+import { tr } from '../lib/i18n.js';
 
 /** @template S, M @typedef {import('../core/game.js').Game<S, M>} Game */
 /** @typedef {import('../core/game.js').Player} Player */
@@ -59,18 +60,19 @@ export function mountPlay(root, cfg) {
   /** @param {Player} p */
   const isMachine = (p) => mode === 'may' && p !== human();
   /** @param {Player} p */
-  const name = (p) => (mode === 'may' ? (p === human() ? 'Bạn' : 'Máy') : `Người ${p + 1}`);
+  const name = (p) => (mode === 'may' ? (p === human() ? tr('Bạn') : tr('Máy')) : tr('Người {n}', { n: p + 1 }));
   const over = () => game.moves(cur).length === 0;
   /** @param {M[]} ms @param {S} st */
-  const list = (ms, st) => ms.map((m) => game.describe(m, st)).join(' hoặc ');
+  const list = (ms, st) => ms.map((m) => game.describe(m, st)).join(tr(' hoặc '));
   /** @param {S} st */
   const statusOf = (st) => (cfg.status ? cfg.status(st) : '');
 
   const firstCtl = h(
     'span',
     { class: 'ctl' },
-    'Đi trước: ',
-    segmented([['ban', 'Bạn'], ['may', 'Máy']], 'ban', (v) => {
+    tr('Đi trước:'),
+    ' ',
+    segmented([['ban', tr('Bạn')], ['may', tr('Máy')]], 'ban', (v) => {
       humanFirst = v === 'ban';
       restart();
     }),
@@ -78,8 +80,9 @@ export function mountPlay(root, cfg) {
   const levelCtl = h(
     'span',
     { class: 'ctl' },
-    'Mức: ',
-    segmented([['kho', 'Khó'], ['de', 'Dễ']], level, (v) => {
+    tr('Mức:'),
+    ' ',
+    segmented([['kho', tr('Khó')], ['de', tr('Dễ')]], level, (v) => {
       level = v;
       restart();
     }),
@@ -87,14 +90,14 @@ export function mountPlay(root, cfg) {
   const controls = h(
     'div',
     { class: 'controls' },
-    segmented([['may', 'Đấu với máy'], ['hai', 'Hai người']], mode, (v) => {
+    segmented([['may', tr('Đấu với máy')], ['hai', tr('Hai người')]], mode, (v) => {
       mode = v;
       restart();
     }),
     firstCtl,
     levelCtl,
-    h('button', { type: 'button', class: 'btn', onclick: () => restart() }, 'Ván mới'),
-    h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', onclick: () => ((hint = !hint), draw()) }, 'Gợi ý'),
+    h('button', { type: 'button', class: 'btn', onclick: () => restart() }, tr('Ván mới')),
+    h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', onclick: () => ((hint = !hint), draw()) }, tr('Gợi ý')),
   );
   const status = h('p', { class: 'status', 'aria-live': 'polite' });
   const boardBox = h('div', { class: 'board' });
@@ -136,9 +139,9 @@ export function mountPlay(root, cfg) {
     const p = toMove();
     const done = over();
     const st = statusOf(cur) ? `${statusOf(cur)}. ` : '';
-    status.textContent = done
-      ? `${st}Hết ván.`
-      : st + (isMachine(p) ? 'Máy đang nghĩ…' : mode === 'may' ? 'Lượt của bạn.' : `Lượt của ${name(p)}.`);
+    status.textContent =
+      st +
+      (done ? tr('Hết ván.') : isMachine(p) ? tr('Máy đang nghĩ…') : mode === 'may' ? tr('Lượt của bạn.') : tr('Lượt của {name}.', { name: name(p) }));
     const good = !done && hint ? solver.winningMoves(cur) : [];
     clear(
       boardBox,
@@ -151,8 +154,8 @@ export function mountPlay(root, cfg) {
     hintBox.textContent =
       hint && !done
         ? good.length
-          ? `Thế này thắng cho người đến lượt. Nước đúng: ${list(good, cur)}.`
-          : 'Thế này thua cho người đến lượt: đi nước nào thì đối thủ đi đúng vẫn thắng.'
+          ? tr('Thế này thắng cho người đến lượt. Nước đúng: {moves}.', { moves: list(good, cur) })
+          : tr('Thế này thua cho người đến lượt: đi nước nào thì đối thủ đi đúng vẫn thắng.')
         : '';
     clear(log, ...plies.map((x) => h('li', {}, `${name(x.player)}: ${game.describe(x.move, x.before)}`)));
     if (done) showReview();
@@ -162,8 +165,6 @@ export function mountPlay(root, cfg) {
   function showReview() {
     const a = analyze(game, solver, start, 0, plies);
     const head = h('div', { class: 'verdict' });
-    /** @param {number} i */
-    const n = (i) => `nước ${i + 1}`;
     /** @param {...string} ps */
     const say = (...ps) => ps.filter(Boolean).forEach((t) => head.append(h('p', {}, t)));
     if (mode === 'may') {
@@ -171,37 +172,52 @@ export function mountPlay(root, cfg) {
       const mm = v.machineMistake;
       const mmText =
         mm >= 0
-          ? `Ở ${n(mm)}, máy ${game.describe(a.plies[mm].move, a.plies[mm].before)}, trong khi nên ${list(a.plies[mm].better, a.plies[mm].before)}. Nước sai đó đã cho bạn cơ hội thắng.`
+          ? tr('Ở nước {i}, máy chọn {move}, trong khi nên {better}. Nước sai đó đã cho bạn cơ hội thắng.', {
+              i: mm + 1,
+              move: game.describe(a.plies[mm].move, a.plies[mm].before),
+              better: list(a.plies[mm].better, a.plies[mm].before),
+            })
           : '';
       if (v.kind === 'thang') {
-        head.append(h('h3', { class: 'ok' }, 'Bạn thắng. Chúc mừng!'));
-        say(a.perfectWinner === human() ? 'Từ thế xuất phát bạn đã nắm thế thắng, và bạn giữ được nó đến cuối.' : mmText);
+        head.append(h('h3', { class: 'ok' }, tr('Bạn thắng. Chúc mừng!')));
+        say(a.perfectWinner === human() ? tr('Từ thế xuất phát bạn đã nắm thế thắng, và bạn giữ được nó đến cuối.') : mmText);
       } else if (v.kind === 'thua-co-sai') {
         const hm = a.plies[v.humanMistake];
-        head.append(h('h3', { class: 'bad' }, 'Máy thắng.'));
+        head.append(h('h3', { class: 'bad' }, tr('Máy thắng.')));
         say(
           mm >= 0 && mm < v.humanMistake ? mmText : '',
-          `Nước sai đầu tiên của bạn là ${n(v.humanMistake)}: bạn ${game.describe(hm.move, hm.before)}, trong khi nên ${list(hm.better, hm.before)}.`,
+          tr('Nước sai đầu tiên của bạn là nước {i}: bạn chọn {move}, trong khi nên {better}.', {
+            i: v.humanMistake + 1,
+            move: game.describe(hm.move, hm.before),
+            better: list(hm.better, hm.before),
+          }),
         );
       } else {
-        head.append(h('h3', { class: 'bad' }, 'Máy thắng, nhưng bạn không đi sai nước nào.'));
+        head.append(h('h3', { class: 'bad' }, tr('Máy thắng, nhưng bạn không đi sai nước nào.')));
         say(
-          `Thế xuất phát đã là thế thua cho người ${human() === 0 ? 'đi trước' : 'đi sau'}, và máy đi đúng hết. Từ thế này không ai thắng được người đi đúng.`,
-          `Thử để ${humanFirst ? 'máy' : 'bạn'} đi trước, hoặc đổi thế xuất phát.`,
+          human() === 0
+            ? tr('Thế xuất phát đã là thế thua cho người đi trước, và máy đi đúng hết. Từ thế này không ai thắng được người đi đúng.')
+            : tr('Thế xuất phát đã là thế thua cho người đi sau, và máy đi đúng hết. Từ thế này không ai thắng được người đi đúng.'),
+          humanFirst ? tr('Thử để máy đi trước, hoặc đổi thế xuất phát.') : tr('Thử để bạn đi trước, hoặc đổi thế xuất phát.'),
         );
       }
     } else {
-      head.append(h('h3', {}, `${name(a.winner)} thắng.`));
+      head.append(h('h3', {}, tr('{name} thắng.', { name: name(a.winner) })));
       for (const p of /** @type {Player[]} */ ([0, 1])) {
         const i = a.firstMistake[p];
         say(
           i < 0
-            ? `${name(p)} không đi sai nước nào.`
-            : `Nước sai đầu tiên của ${name(p)}: ${n(i)}, ${game.describe(a.plies[i].move, a.plies[i].before)}; nên ${list(a.plies[i].better, a.plies[i].before)}.`,
+            ? tr('{name} không đi sai nước nào.', { name: name(p) })
+            : tr('Nước sai đầu tiên của {name}: nước {i}, chọn {move}; nên {better}.', {
+                name: name(p),
+                i: i + 1,
+                move: game.describe(a.plies[i].move, a.plies[i].before),
+                better: list(a.plies[i].better, a.plies[i].before),
+              }),
         );
       }
     }
-    clear(review, h('h2', {}, 'Xem lại ván'), head, replay(a));
+    clear(review, h('h2', {}, tr('Xem lại ván')), head, replay(a));
   }
 
   /** Danh sách nước; bấm một nước để xem bàn lúc đó và các nước đúng. @param {Analysis<S, M>} a */
@@ -209,7 +225,7 @@ export function mountPlay(root, cfg) {
     const viewer = h('div', { class: 'viewer' });
     const items = a.plies.map((x, i) => {
       const [cls, text] =
-        x.mark === 'dung' ? ['ok', 'đúng'] : x.mark === 'sai' ? ['bad', 'sai'] : ['muted', 'thế thua, nước nào cũng vậy'];
+        x.mark === 'dung' ? ['ok', tr('đúng')] : x.mark === 'sai' ? ['bad', tr('sai')] : ['muted', tr('thế thua, nước nào cũng vậy')];
       return h(
         'li',
         {},
@@ -228,11 +244,11 @@ export function mountPlay(root, cfg) {
       const after = game.play(x.before, x.move);
       clear(
         viewer,
-        h('p', {}, `Trước nước ${i + 1}. ${statusOf(x.before)}`),
+        h('p', {}, tr('Trước nước {i}.', { i: i + 1 }), ' ', statusOf(x.before)),
         board.render(x.before, { highlight: x.better, played: x.move }),
-        x.mark === 'sai' ? h('p', {}, `Nên ${list(x.better, x.before)} (ô viền vàng).`) : null,
+        x.mark === 'sai' ? h('p', {}, tr('Nên {better} (viền vàng).', { better: list(x.better, x.before) })) : null,
         x.mark === 'dung' && game.moves(after).length
-          ? h('button', { type: 'button', class: 'btn ghost', onclick: () => sandbox(viewer, after, x.player) }, 'Thử một nước của đối thủ')
+          ? h('button', { type: 'button', class: 'btn ghost', onclick: () => sandbox(viewer, after, x.player) }, tr('Thử một nước của đối thủ'))
           : null,
       );
     };
@@ -247,7 +263,7 @@ export function mountPlay(root, cfg) {
    */
   function sandbox(box, s0, me) {
     let st = s0;
-    const msg = h('p', {}, `Bạn đi thay ${name(other(me))}: bấm một nước bất kì, máy sẽ đáp thay ${name(me)}.`);
+    const msg = h('p', {}, tr('Bạn đi thay {opp}: bấm một nước bất kì, máy sẽ đáp thay {me}.', { opp: name(other(me)), me: name(me) }));
     const view = h('div', {});
     const show = () =>
       clear(view, board.render(st, { onMove: game.moves(st).length ? reply : undefined }), h('p', {}, statusOf(st)));
@@ -255,21 +271,23 @@ export function mountPlay(root, cfg) {
     function reply(m) {
       const t = game.play(st, m);
       const ans = solver.winningMoves(t);
-      let text = `Đối thủ ${game.describe(m, st)}. `;
+      const opp = tr('Đối thủ chọn {move}.', { move: game.describe(m, st) });
+      let text;
       if (!game.moves(t).length) {
-        text += 'Hết nước đi.';
+        text = tr('Hết nước đi.');
         st = t;
       } else if (ans.length) {
-        text += `Máy đáp: ${game.describe(ans[0], t)}, lại đưa đối thủ vào thế thua.`;
+        text = tr('Máy đáp: {move}, lại đưa đối thủ vào thế thua.', { move: game.describe(ans[0], t) });
         st = game.play(t, ans[0]);
       } else {
-        text += 'Không có nước đáp thắng (chỉ xảy ra nếu nước trước không phải nước đúng).';
+        text = tr('Không có nước đáp thắng (chỉ xảy ra nếu nước trước không phải nước đúng).');
         st = t;
       }
+      text = `${opp} ${text}`;
       msg.textContent = text;
       show();
     }
-    clear(box, msg, view, h('button', { type: 'button', class: 'btn ghost', onclick: () => showReview() }, 'Quay lại'));
+    clear(box, msg, view, h('button', { type: 'button', class: 'btn ghost', onclick: () => showReview() }, tr('Quay lại')));
     show();
   }
 

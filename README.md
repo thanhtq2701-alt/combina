@@ -5,6 +5,7 @@ Bài cuối trong đề thi Toán lớp 9–12 thường là bài tổ hợp: tr
 - **Trò chơi hai người**: đấu với máy (Khó/Dễ) hoặc với bạn. Hết ván thì xem lại: nước sai đầu tiên của từng người, nước đúng lúc đó, và thử đi thay đối thủ để xem máy đáp.
 - **Bảng thắng/thua**: máy tô mọi thế từ 0 đến 40, tìm chu kì và chứng minh chu kì đó lặp mãi, rồi áp vào số lớn trong đề (như n = 2012).
 - **Câu đố**: tô bảng, lan màu… Máy kiểm luật, vét cạn với bảng nhỏ, và chỉ ra lập luận đếm khi nó đủ để kết luận.
+- Hai ngôn ngữ: tiếng Việt và tiếng Anh, chọn ở đầu trang (hoặc `?lang=en` trên địa chỉ).
 - Mỗi bài đề thi được viết lại bằng lời của Combina, ghi rõ nguồn (kì thi, năm, số câu) và mức đối chiếu với đề gốc. Lời giải tự viết.
 
 ## Chạy
@@ -32,6 +33,8 @@ web/                 toàn bộ trang (Render chỉ đăng thư mục này)
   js/ui/             giao diện chơi chung, bàn vẽ SVG, bảng thắng/thua
   js/problems/       mỗi bài một file; index.js là danh mục
   js/lib/dom.js      dựng DOM an toàn (không dùng chuỗi HTML)
+  js/lib/i18n.js     tr()/loc(): hai ngôn ngữ
+  js/i18n/en.js      bản tiếng Anh của giao diện
 tests/               node --test
 tools/serve.js       server tĩnh cho máy nhà, cùng header bảo mật với render.yaml
 tools/screenshot.js  chụp màn hình bằng Chrome headless
@@ -40,7 +43,7 @@ docs/PROJECT.md      kế hoạch, quy trình lấy đề, danh sách bài
 
 ## Thêm một bài
 
-1. Tạo `web/js/problems/<id>.js` theo kiểu `Problem` trong `web/js/problems/index.js` (xem một bài có sẵn cùng dạng).
+1. Tạo `web/js/problems/<id>.js` theo kiểu `Problem` trong `web/js/problems/index.js` (xem một bài có sẵn cùng dạng), kèm khối `en: {…}` bản tiếng Anh.
 2. Thêm một dòng import vào `web/js/problems/index.js`.
 3. Luật mới: thêm logic thuần vào `web/js/games/` hoặc `web/js/puzzles/` kèm test vét cạn; trò hai người thì khai một `Game` và một `Board`, phần chơi và xem lại ván có sẵn.
 4. `npm test`, `npm start`, `npm run shot`.

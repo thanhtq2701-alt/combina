@@ -29,7 +29,7 @@ if (!browser) {
 }
 
 // Bấm hết các nút "Bốc 1" cho tới hết ván (người chơi luôn bốc 1).
-const PLAY_ONES = `(async()=>{for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,520));const b=[...document.querySelectorAll('.take-btn')].find(x=>x.textContent==='Bốc 1'&&!x.disabled);if(!b)break;b.click();}})()`;
+const PLAY_ONES = `(async()=>{for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,520));const b=[...document.querySelectorAll('.take-btn')].find(x=>/^(Bốc|Take) 1$/.test(x.textContent)&&!x.disabled);if(!b)break;b.click();}})()`;
 const CLICK = (sel) => `document.querySelector(${JSON.stringify(sel)})?.click()`;
 
 /** [tên, hash, ms chờ, JS chạy trước khi chờ, rộng] */
@@ -43,7 +43,7 @@ const SHOTS = [
   ['thai-nguyen', '#/bai/ts10-thai-nguyen-2012-c3b', 800],
   ['hai-phong', '#/bai/ts10-hai-phong-2017', 800],
   ['thanh-hoa', '#/bai/hsg9-thanh-hoa-2025-c10', 800],
-  ['thanh-hoa-ngau-nhien', '#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Tô ngẫu nhiên').click()`],
+  ['thanh-hoa-ngau-nhien', '#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Tô ngẫu nhiên'||b.textContent==='Random colouring').click()`],
   ['can-tho', '#/bai/hsg9-can-tho-2026-c7', 800],
   ['can-tho-vet-can', '#/bai/hsg9-can-tho-2026-c7', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Máy vét cạn').click()`],
   ['loi-giai', '#/bai/hsg9-can-tho-2026-c7', 800, CLICK('details.solution summary')],
@@ -51,6 +51,14 @@ const SHOTS = [
   ['thanh-hoa-mobile', '#/bai/hsg9-thanh-hoa-2025-c10', 800, '', 390],
   ['chomp-hai-nguoi', '#/bai/chomp', 1500, `[...document.querySelectorAll('.seg button')].find(b=>b.textContent==='Hai người').click();setTimeout(()=>{const c=()=>document.querySelector('.chomp .cell.hit');for(let i=0;i<20&&c();i++){const cs=[...document.querySelectorAll('.chomp .cell.hit')];cs[cs.length-1].dispatchEvent(new MouseEvent('click',{bubbles:true}));}},300)`],
   ['khong-tim-thay', '#/bai/khong-co-bai-nay', 800],
+  // Tiếng Anh: soát câu sót và chữ tràn khung
+  ['en-home', '?lang=en#/', 800],
+  ['en-home-mobile', '?lang=en#/', 800, '', 390],
+  ['en-mot-dong-ket-thuc', '?lang=en#/bai/mot-dong', 16000, PLAY_ONES],
+  ['en-thanh-hoa', '?lang=en#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Random colouring').click();document.querySelector('details.solution summary').click()`],
+  ['en-can-tho', '?lang=en#/bai/hsg9-can-tho-2026-c7', 800],
+  ['en-chomp', '?lang=en#/bai/chomp', 800],
+  ['en-nim', '?lang=en#/bai/nim', 800],
 ];
 
 const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms));
@@ -114,7 +122,9 @@ async function main() {
     const w = Number(width) || 1100;
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: w < 500 }, sid);
     await send('Page.navigate', { url: 'about:blank' }, sid);
-    await send('Page.navigate', { url: BASE + hash }, sid);
+    // Cảnh không ghi ngôn ngữ thì chạy tiếng Việt (lựa chọn được nhớ giữa các cảnh).
+    const path = String(hash).startsWith('?') ? String(hash) : `?lang=vi${hash}`;
+    await send('Page.navigate', { url: BASE + path }, sid);
     await sleep(700);
     if (js) await send('Runtime.evaluate', { expression: String(js), awaitPromise: false }, sid);
     await sleep(Number(wait));

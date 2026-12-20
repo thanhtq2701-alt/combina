@@ -31,6 +31,32 @@ Gọi k là số bước cần để toàn bộ bảng thành đỏ (không tín
 **Làm được trong 2 bước.** Chọn ô trung tâm và một ô bất kì. Sau bước 1, ô trung tâm và bốn ô giữa cạnh đã đỏ. Mỗi ô góc có chung cạnh với một ô giữa cạnh, nên sau bước 2 cả bảng đỏ.
 
 Trên trang: chọn ô, bấm Chạy để xem màu lan; bấm "Máy vét cạn" để máy thử cả 36 cách chọn hai ô. Thử thêm bảng lớn hơn hoặc nhiều ô ban đầu hơn.`,
+  en: {
+    type: 'Spreading',
+    grade: 'Grade 9 · City gifted-student contest',
+    title: 'Red spreading on a 3×3 grid',
+    blurb: 'Colour two squares red; red spreads to side neighbours. What is the fewest steps to fill the grid?',
+    statement: `
+Take a 3×3 grid. At the start, An picks any two squares and colours them red. At each following step, An colours red every square that shares a side with at least one red square.
+
+Let k be the number of steps needed for the whole grid to turn red (not counting the first colouring of two squares). Find the smallest possible value of k.`,
+    solution: `
+**The smallest k is 2.**
+
+**One step is not enough.** After 1 step, each starting square has coloured itself and its side neighbours. A corner square covers 3 squares, an edge-middle square covers 4, and the centre covers 5.
+
+- Without the centre: at most 4 + 4 = 8 < 9 squares are red.
+- With the centre: it covers itself and the four edge-middle squares, leaving exactly the four corners. The second square covers at most 2 corners (an edge-middle square touches 2 corners, a corner square covers only itself), so some corner stays white.
+
+**Two steps are enough.** Pick the centre and any other square. After step 1 the centre and the four edge-middle squares are red. Every corner shares a side with an edge-middle square, so after step 2 the whole grid is red.
+
+On this page: pick squares and press Run to watch red spread; press "Computer checks all" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
+    source: {
+      exam: 'Cần Thơ city gifted-student contest for lower secondary, school year 2025–2026 (held 3 March 2026), Mathematics',
+      item: 'Question 7 (1.0 point)',
+      note: "Checked against the scan of the official paper in the PDF linked from the page.",
+    },
+  },
   thumb: () => spreadSvg(3, 3, [{ r: 1, c: 1 }, { r: 0, c: 0 }], 1),
   mount: (root) => mountSpread(root, { size: 3, seeds: 2 }),
 };
