@@ -70,6 +70,7 @@ describe('Bảo mật', () => {
     assert.equal(safePath('/../package.json'), null);
     assert.equal(safePath('/%2e%2e/package.json'), null);
     assert.equal(safePath('/..%5Cpackage.json'), null);
+    assert.equal(safePath('/js%5Capp.js'), null, 'dấu \\ bị từ chối ở mọi hệ điều hành, kể cả khi không ra ngoài web/');
     assert.equal(safePath('/%00'), null);
     assert.equal(safePath('/%E0%A4%A'), null);
     assert.ok(safePath('/')?.endsWith('index.html'));

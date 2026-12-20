@@ -39,7 +39,8 @@ export function safePath(urlPath) {
   } catch {
     return null;
   }
-  if (p.includes('\0')) return null;
+  // Từ chối ký tự rỗng và dấu \ ở mọi hệ điều hành: trên Windows \ là dấu phân cách thư mục, dùng để lách ra ngoài web/.
+  if (p.includes('\0') || p.includes('\\')) return null;
   const full = normalize(join(WEB, p.endsWith('/') ? p + 'index.html' : p));
   return full === WEB || full.startsWith(WEB + sep) ? full : null;
 }
