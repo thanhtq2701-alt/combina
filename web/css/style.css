@@ -42,6 +42,8 @@ h3 { font-size: 1.05rem; margin: .6em 0 .3em; }
 main { max-width: 980px; margin: 0 auto; padding: 18px 20px 40px; }
 main:focus, main:focus-visible { outline: none; }
 .foot { max-width: 980px; margin: 0 auto; padding: 18px 20px 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+.foot #city-sign a, .foot #city-links a { color: inherit; }
+.foot .city-links { font-size: .85rem; }
 
 .hero p { max-width: 64ch; color: var(--muted); font-size: 1.05rem; }
 
