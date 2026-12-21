@@ -150,6 +150,36 @@ select, .num { font: inherit; min-height: 40px; padding: 4px 10px; border: 1px s
 .spread .hit { cursor: pointer; }
 .spread text { font-size: 16px; pointer-events: none; }
 
+/* Tách số */
+.num-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.num-tile { font: 700 1.1rem var(--font); min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #f0f2f6; color: var(--muted); cursor: pointer; }
+span.num-tile { display: grid; place-items: center; cursor: inherit; }
+.num-tile.big { background: #d4f3ef; border-color: var(--win); color: var(--ink); }
+.num-tile.good { outline: 3px solid var(--sun); }
+.num-tile.on { border: 2px solid var(--blue); }
+.num-tile:disabled { cursor: default; }
+.num-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wl-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.wl-row .chip { min-width: 44px; padding: 4px 6px; text-align: center; border-radius: 8px; font-weight: 600; }
+
+/* Bảng đèn, đồng xu */
+.lamps text, .coins text { text-anchor: middle; font: 700 14px var(--font); pointer-events: none; }
+.lamps rect { fill: #e9edf3; stroke: #c9d0dc; }
+.lamps .c0 circle { fill: var(--red); }
+.lamps .c1 circle { fill: var(--yellow); }
+.lamps .c2 circle { fill: var(--green); }
+.lamps .c0 text, .lamps .c2 text { fill: #fff; }
+.lamps .sum { fill: var(--muted); font-size: 18px; }
+.lamps .good rect { stroke: var(--ink); stroke-width: 3; }
+.coins circle { fill: #ffe3a6; stroke: #b88a1b; stroke-width: 2; }
+.coins .tails circle { fill: #8a94a8; stroke: #5b6478; }
+.coins .tails text { fill: #fff; }
+.coins .good circle { stroke: var(--blue); stroke-width: 5; }
+.lamps .hit, .coins .hit { cursor: pointer; }
+.lamps g:focus, .coins g:focus { outline: none; }
+.lamps g:focus-visible rect, .coins g:focus-visible circle { stroke: var(--blue); stroke-width: 4; }
+.btn:disabled { opacity: .5; cursor: default; }
+
 /* Xem lại ván */
 .review h2 { margin-top: 1em; }
 .verdict h3 { font-size: 1.2rem; }

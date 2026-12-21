@@ -44,6 +44,6 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 
 ## Lệnh
 - `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
-- `npm run shot` (sau `npm start`): chụp mọi trang, cả tiếng Việt và tiếng Anh (cảnh `en-*`), vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
+- `npm run shot` (sau `npm start`): chụp mọi trang, cả tiếng Việt và tiếng Anh (cảnh `en-*`), vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Chạy nhanh hơn: chia ba phần chạy cùng lúc bằng biến `SHOT_PART=1/3`, `2/3`, `3/3`. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
 - Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`, tự deploy khi push `main`. Repo: https://github.com/thanhtq2701-alt/combina.
 - Giấy phép Apache-2.0 (giống dualface).

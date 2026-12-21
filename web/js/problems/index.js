@@ -43,9 +43,12 @@ import thaiNguyen2012 from './ts10-thai-nguyen-2012-c3b.js';
 import haiPhong2017 from './ts10-hai-phong-2017.js';
 import thanhHoa2025 from './hsg9-thanh-hoa-2025-c10.js';
 import canTho2026 from './hsg9-can-tho-2026-c7.js';
+import ninhBinh2025 from './hsg9-ninh-binh-2025-b5.js';
+import hue2026 from './hsg9-hue-2026-c6.js';
+import laiChau2025 from './hsg9-lai-chau-2025-c5b.js';
 
 /** @type {Problem[]} */
-export const PROBLEMS = [thanhHoa2025, canTho2026, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
+export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiChau2025, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
 
 /**
  * Nguồn theo ngôn ngữ đang chọn: bản tiếng Anh của tên kì thi, số câu và ghi chú nằm ở p.en.source.
