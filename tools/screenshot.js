@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url';
 const BASE = process.argv[2] || 'http://localhost:8080/';
 const ONLY = process.argv[3];
 const OUT = resolve(fileURLToPath(new URL('..', import.meta.url)), 'var', 'shots');
-const PORT = 9334;
+// SHOT_PART=1/3 chỉ chụp phần 1 trong 3 phần, để chạy ba phần cùng lúc.
+const [PART, PARTS] = (process.env.SHOT_PART || '1/1').split('/').map(Number);
+const PORT = 9333 + PART;
 mkdirSync(OUT, { recursive: true });
 
 const CANDIDATES = [
@@ -40,6 +42,12 @@ const SHOTS = [
   ['mot-dong-ket-thuc', '#/bai/mot-dong', 16000, PLAY_ONES],
   ['nim', '#/bai/nim', 800],
   ['chomp', '#/bai/chomp', 800],
+  ['ninh-binh', '#/bai/hsg9-ninh-binh-2025-b5', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Gợi ý').click()`],
+  ['ninh-binh-ket-thuc', '#/bai/hsg9-ninh-binh-2025-b5', 9000, `(async()=>{for(let i=0;i<30;i++){const b=document.querySelector('.board .take-btn:not(:disabled)');if(b)b.click();await new Promise(r=>setTimeout(r,250));}})()`],
+  ['hue', '#/bai/hsg9-hue-2026-c6', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
+  ['hue-khong-duoc', '#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .seg button')[1].click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
+  ['lai-chau', '#/bai/hsg9-lai-chau-2025-c5b', 800, `for(let i=0;i<4;i++)document.querySelectorAll('.coin')[i].dispatchEvent(new MouseEvent('click'));document.querySelector('.play .btn').click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
+  ['ba-bai-moi-mobile', '#/bai/hsg9-hue-2026-c6', 800, '', 390],
   ['thai-nguyen', '#/bai/ts10-thai-nguyen-2012-c3b', 800],
   ['hai-phong', '#/bai/ts10-hai-phong-2017', 800],
   ['thanh-hoa', '#/bai/hsg9-thanh-hoa-2025-c10', 800],
@@ -58,6 +66,9 @@ const SHOTS = [
   ['en-thanh-hoa', '?lang=en#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Random colouring').click();document.querySelector('details.solution summary').click()`],
   ['en-can-tho', '?lang=en#/bai/hsg9-can-tho-2026-c7', 800],
   ['en-chomp', '?lang=en#/bai/chomp', 800],
+  ['en-ninh-binh', '?lang=en#/bai/hsg9-ninh-binh-2025-b5', 800],
+  ['en-hue', '?lang=en#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .btn')[2].click()`],
+  ['en-lai-chau', '?lang=en#/bai/hsg9-lai-chau-2025-c5b', 800, `document.querySelectorAll('.play .btn')[2].click()`],
   ['en-nim', '?lang=en#/bai/nim', 800],
 ];
 
@@ -66,7 +77,7 @@ const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms)
 async function main() {
   const proc = spawn(
     /** @type {string} */ (browser),
-    ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, '--window-size=1100,800', `--user-data-dir=${join(OUT, '.profile')}`, 'about:blank'],
+    ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, '--window-size=1100,800', `--user-data-dir=${join(OUT, `.profile-${PART}`)}`, 'about:blank'],
     { stdio: 'ignore' },
   );
   /** @type {any} */
@@ -116,8 +127,8 @@ async function main() {
   await send('Page.enable', {}, sid);
 
   let failed = false;
-  for (const [name, hash, wait, js, width] of SHOTS) {
-    if (ONLY && !String(name).includes(ONLY)) continue;
+  for (const [i, [name, hash, wait, js, width]] of SHOTS.entries()) {
+    if (i % PARTS !== PART - 1 || (ONLY && !String(name).includes(ONLY))) continue;
     errors.length = 0;
     const w = Number(width) || 1100;
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: w < 500 }, sid);

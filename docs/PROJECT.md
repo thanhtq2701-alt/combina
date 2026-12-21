@@ -9,7 +9,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Trò chơi hai người (bốc sỏi, Nim, trò trên bảng) | Đấu máy hoặc đấu bạn | Thế thắng/thua, nước sai đầu tiên, chu kì có chứng minh | Có: `core/`, `ui/play.js` |
 | Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật |
 | Quá trình theo luật (lan màu, biến đổi bảng) | Chọn bước đi, xem chạy | Vét cạn mọi lựa chọn với bảng nhỏ | Có: lan màu |
-| Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Tìm hết trạng thái đạt được với bảng nhỏ | Chưa làm |
+| Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Xét hết các cách, chỉ cách ngắn nhất hoặc báo không được | Có: bảng đèn, lật đồng xu |
 | Đếm (có bao nhiêu cách) | Dựng từng cách với n nhỏ | Đếm, hiện dãy số để đoán công thức | Chưa làm |
 | Trò chơi có điểm (một bên muốn lớn, một bên muốn nhỏ) | Đấu máy | Minimax theo giá trị, không chỉ thắng/thua | Chưa làm |
 
@@ -26,6 +26,9 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 |---|---|---|
 | Bảng 12×12 tô ba màu | HSG cấp tỉnh Thanh Hóa 2025–2026, Toán THCS, Câu 10 | Ảnh scan đề chính thức · đã duyệt 20/12/2026 |
 | Màu đỏ lan trên bảng 3×3 | HSG THCS cấp thành phố Cần Thơ 2025–2026 (khoá 03/3/2026), Câu 7 | Ảnh scan đề chính thức · đã duyệt 20/12/2026 |
+| Tách số tới khi chỉ còn 1 và 2 | HSG lớp 9 THCS cấp tỉnh Ninh Bình 2024–2025 (thi 18/02/2025), Bài 5 | Nháp, chờ duyệt. Ảnh scan đề chính thức |
+| 16 bóng đèn đổi ba màu | HSG thành phố THCS Huế 2025–2026, Câu 6 | Nháp, chờ duyệt. Ảnh scan đề chính thức |
+| Lật 10 trong 2025 đồng xu | HSG cấp tỉnh lớp 9 Lai Châu 2024–2025 (thi 15/4/2025), Câu 5b | Nháp, chờ duyệt. Ảnh scan đề chính thức |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -33,11 +36,13 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
 ### Ứng viên tiếp theo
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.
-- HSG Toán 9 Tuyên Quang 2025–2026: chưa đọc đề (đề nằm trong PDF trên mathvn).
+- HSG cấp tỉnh lớp 9 Tuyên Quang 2025–2026, vòng sơ loại cấp cụm, Câu 5: đổi dấu hàng/cột có tổng âm trên bảng 8×8. Đã xem ảnh scan đề chính thức (PDF trên thcs.toanmath.com).
+- HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
+- HSG THCS cấp tỉnh Sóc Trăng 2024–2025, Bài 5b: 2026 thẻ số, tổng chẵn thì thắng. Cũng mới có file chữ.
 - Mở rộng sang HSG lớp 10–12 và đề chọn đội tuyển tỉnh.
 
 ## Ý tưởng tiếp theo
-- Bộ máy bất biến và bộ máy đếm (bảng trên).
+- Bộ máy đếm (bảng trên).
 - Lọc trang chủ theo dạng bài và theo lớp.
 
 ## Đã làm

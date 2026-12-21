@@ -182,4 +182,47 @@ export const EN = {
   'Có {total} cách chọn {m} ô ban đầu trên bảng {n}×{n}. Số bước nhỏ nhất là k = {best}.': 'Ways to pick {m} starting squares on a {n}×{n} grid: {total}. The fewest steps is k = {best}.',
   'k = {k}: {c} cách': 'k = {k}: {c} of the ways',
   'Xem một cách tốt nhất': 'Show a best choice',
+
+  // Tách số
+  'tách {v} thành {a} và {b}': 'split {v} into {a} and {b}',
+  '{moves} (số nước đúng khác: {n})': '{moves} (other right moves: {n})',
+  'Các số trên bảng': 'Numbers on the board',
+  'Số lúc đầu': 'Starting number',
+  'Còn {n} số lớn hơn 2': 'Numbers above 2: {n}',
+  'Với mỗi số lúc đầu từ 3 đến 20: T là người đi trước chắc thắng, B là người đi trước thua nếu đối thủ đi đúng.':
+    'For each starting number from 3 to 20: W means the first player can force a win, L means the first player loses to an opponent who plays right.',
+
+  // Bảng đèn
+  'Bảng đèn 4×4': '4×4 lamp grid',
+  'Đèn hàng {r}, cột {c}: {color}': 'Lamp in row {r}, column {c}: {color}',
+  'Hiện số dư hàng, cột': 'Show row and column remainders',
+  'Đích': 'Goal',
+  'Cả 16 đèn vàng': 'All 16 yellow',
+  'Chỉ đèn góc vàng': 'Only the corner yellow',
+  'Máy giải': 'Computer solves',
+  'Từ đây cần ít nhất {n} lần bấm. Bấm các ô viền đậm, đúng số lần ghi trên ô, thứ tự nào cũng được.':
+    'Fewest presses from here: {n}. Press the outlined squares as many times as shown on each, in any order.',
+  'Không tới được đích: mỗi lần bấm, số dư của mọi hàng cùng tăng 1 (chia 3 lấy dư), nên các hàng luôn có số dư bằng nhau. Ở đích thì chúng không bằng nhau.':
+    'The goal cannot be reached: each press raises the remainder of every row by 1 (mod 3), so the rows always have equal remainders. In the goal they are not equal.',
+  'Tới đích! Số lần bấm: {n}.': 'Goal reached! Presses: {n}.',
+  'Số lần bấm: {n}. Bấm một ô để đổi màu cả hàng và cột của nó.': 'Presses: {n}. Press a square to change its whole row and column.',
+  'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
+    'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
+
+  // Đồng xu
+  'Các đồng xu': 'Coins',
+  N: 'H',
+  S: 'T',
+  'ngửa': 'heads',
+  'sấp': 'tails',
+  'Đồng {i}: {side}': 'Coin {i}: {side}',
+  'Đồng {i}: {side}, đang chọn': 'Coin {i}: {side}, selected',
+  'Số đồng xu': 'Coins',
+  'Mỗi lượt lật đúng': 'Flips per turn',
+  'Lật ({k}/{m})': 'Flip ({k}/{m})',
+  'Lượt đã chơi: {t}. Đồng sấp: {k}/{n}. Chọn {m} đồng rồi bấm Lật.': 'Turns played: {t}. Tails: {k}/{n}. Coins to pick: {m}. Then press Flip.',
+  'Tất cả đã sấp sau {t} lượt!': 'All tails! Turns: {t}.',
+  'Từ đây cần ít nhất {k} lượt. Số đồng sấp lần lượt là: {path}.': 'Fewest turns from here: {k}. The number of tails goes: {path}.',
+  'Máy đã xét hết: từ đây không bao giờ sấp hết được. Mỗi lượt lật {m} đồng, là số chẵn, nên số đồng sấp luôn giữ nguyên tính chẵn lẻ; mà {n} thì khác tính chẵn lẻ với số đồng sấp hiện có.':
+    'The computer checked everything: from here they can never all show tails. Each turn flips {m} coins, an even number, so the number of tails keeps its parity; {n} has the other parity.',
 };

@@ -62,8 +62,11 @@ export function mountPlay(root, cfg) {
   /** @param {Player} p */
   const name = (p) => (mode === 'may' ? (p === human() ? tr('Bạn') : tr('Máy')) : tr('Người {n}', { n: p + 1 }));
   const over = () => game.moves(cur).length === 0;
-  /** @param {M[]} ms @param {S} st */
-  const list = (ms, st) => ms.map((m) => game.describe(m, st)).join(tr(' hoặc '));
+  /** Vài nước đúng đầu tiên; có trò mà gần như nước nào cũng đúng nên không kể hết. @param {M[]} ms @param {S} st */
+  const list = (ms, st) => {
+    const text = ms.slice(0, 4).map((m) => game.describe(m, st)).join(tr(' hoặc '));
+    return ms.length > 4 ? tr('{moves} (số nước đúng khác: {n})', { moves: text, n: ms.length - 4 }) : text;
+  };
   /** @param {S} st */
   const statusOf = (st) => (cfg.status ? cfg.status(st) : '');
 
