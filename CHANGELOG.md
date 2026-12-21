@@ -2,7 +2,7 @@
 
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
-## Chưa phát hành
+## 20/12/2026
 - Biển dẫn về Thanh's City có thêm liên kết tới năm sản phẩm khác trong thành phố.
 - Trang có hai ngôn ngữ, tiếng Việt và tiếng Anh: bấm nút ở đầu trang để đổi. Trang nhớ lựa chọn cho lần sau.
 - Ô sô-cô-la đã ăn hiện mờ để thấy hình thanh ban đầu; báo "không tìm thấy bài" khi gõ sai địa chỉ.
