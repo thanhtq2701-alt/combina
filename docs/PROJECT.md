@@ -26,9 +26,9 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 |---|---|---|
 | Bảng 12×12 tô ba màu | HSG cấp tỉnh Thanh Hóa 2025–2026, Toán THCS, Câu 10 | Ảnh scan đề chính thức · đã duyệt 20/12/2026 |
 | Màu đỏ lan trên bảng 3×3 | HSG THCS cấp thành phố Cần Thơ 2025–2026 (khoá 03/3/2026), Câu 7 | Ảnh scan đề chính thức · đã duyệt 20/12/2026 |
-| Tách số tới khi chỉ còn 1 và 2 | HSG lớp 9 THCS cấp tỉnh Ninh Bình 2024–2025 (thi 18/02/2025), Bài 5 | Nháp, chờ duyệt. Ảnh scan đề chính thức |
-| 16 bóng đèn đổi ba màu | HSG thành phố THCS Huế 2025–2026, Câu 6 | Nháp, chờ duyệt. Ảnh scan đề chính thức |
-| Lật 10 trong 2025 đồng xu | HSG cấp tỉnh lớp 9 Lai Châu 2024–2025 (thi 15/4/2025), Câu 5b | Nháp, chờ duyệt. Ảnh scan đề chính thức |
+| Tách số tới khi chỉ còn 1 và 2 | HSG lớp 9 THCS cấp tỉnh Ninh Bình 2024–2025 (thi 18/02/2025), Bài 5 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
+| 16 bóng đèn đổi ba màu | HSG thành phố THCS Huế 2025–2026, Câu 6 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
+| Lật 10 trong 2025 đồng xu | HSG cấp tỉnh lớp 9 Lai Châu 2024–2025 (thi 15/4/2025), Câu 5b | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 

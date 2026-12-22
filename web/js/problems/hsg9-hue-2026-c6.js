@@ -5,7 +5,7 @@ import { lampSvg, mountLamps } from '../ui/lampView.js';
 export default {
   id: 'hsg9-hue-2026-c6',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Biến đổi',
   grade: 'Lớp 9 · HSG cấp thành phố',
   title: '16 bóng đèn đổi ba màu',

@@ -8,7 +8,7 @@ import { splitBoard } from '../ui/splitBoard.js';
 export default {
   id: 'hsg9-ninh-binh-2025-b5',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Trò chơi',
   grade: 'Lớp 9 · HSG cấp tỉnh',
   title: 'Tách số cho tới khi chỉ còn 1 và 2',
