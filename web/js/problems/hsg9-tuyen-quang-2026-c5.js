@@ -4,7 +4,7 @@ import { FIRST_GRID, mountSigns, signTable } from '../ui/signView.js';
 export default {
   id: 'hsg9-tuyen-quang-2026-c5',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Biến đổi',
   grade: 'Lớp 9 · HSG cấp tỉnh (sơ loại)',
   title: 'Trò chơi đổi dấu',
