@@ -47,6 +47,9 @@ const SHOTS = [
   ['hue', '#/bai/hsg9-hue-2026-c6', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
   ['hue-khong-duoc', '#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .seg button')[1].click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
   ['lai-chau', '#/bai/hsg9-lai-chau-2025-c5b', 800, `for(let i=0;i<4;i++)document.querySelectorAll('.coin')[i].dispatchEvent(new MouseEvent('click'));document.querySelector('.play .btn').click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
+  ['tuyen-quang', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `[...document.querySelectorAll('.btn')].filter(b=>/^(Hiện tổng|Máy xét)/.test(b.textContent)).forEach(b=>b.click())`],
+  ['tuyen-quang-ket-thuc', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Hiện tổng cả bảng').click();for(let i=0;i<40;i++)document.querySelector('.sum-btn:not(:disabled)')?.click()`],
+  ['tuyen-quang-8x8-mobile', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `(()=>{const s=document.querySelector('.play select');s.value='8';s.dispatchEvent(new Event('change'))})()`, 390],
   ['ba-bai-moi-mobile', '#/bai/hsg9-hue-2026-c6', 800, '', 390],
   ['thai-nguyen', '#/bai/ts10-thai-nguyen-2012-c3b', 800],
   ['hai-phong', '#/bai/ts10-hai-phong-2017', 800],
@@ -68,6 +71,7 @@ const SHOTS = [
   ['en-chomp', '?lang=en#/bai/chomp', 800],
   ['en-ninh-binh', '?lang=en#/bai/hsg9-ninh-binh-2025-b5', 800],
   ['en-hue', '?lang=en#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .btn')[2].click()`],
+  ['en-tuyen-quang', '?lang=en#/bai/hsg9-tuyen-quang-2026-c5', 800, `document.querySelectorAll('.play .btn')[3].click();document.querySelector('.solution summary').click()`],
   ['en-lai-chau', '?lang=en#/bai/hsg9-lai-chau-2025-c5b', 800, `document.querySelectorAll('.play .btn')[2].click()`],
   ['en-nim', '?lang=en#/bai/nim', 800],
 ];

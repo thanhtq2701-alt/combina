@@ -40,7 +40,8 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Không bao giờ push thẳng lên `main`. Mọi thay đổi: tạo nhánh mới từ `main` → commit → push nhánh → mở PR → merge → xoá nhánh.
 - Chủ dự án tự chạy các lệnh git (từ `git add` đến xoá nhánh). Trợ lý chỉ đưa lệnh PowerShell theo thứ tự, kèm **Title** và **Description** của PR để dán vào GitHub. Trợ lý không tự chạy `git add`, `git commit`, `git push`, `git merge`, `git branch -d`.
 - Tên nhánh: `feat/…` (tính năng, bài mới), `fix/…` (sửa lỗi), `docs/…` (tài liệu), viết thường, không dấu, nối bằng `-`.
-- Title và Description của PR **luôn viết bằng tiếng Anh**: Title ngắn gọn; Description gồm What / Why / How tested (`npm test`, `npm run shot`).
+- Title và Description của PR **luôn viết bằng tiếng Anh**: Title ngắn gọn; Description gồm What / Why / How tested (`npm test`, `npm run shot`). PR thêm hay duyệt bài thì **Title phải nêu tên bài** (ví dụ "Add Tuyên Quang 2025–2026 Question 5: The sign-flipping game").
+- Không thêm dòng ghi công Claude vào commit hay PR.
 
 ## Lệnh
 - `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
