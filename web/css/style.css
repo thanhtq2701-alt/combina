@@ -162,6 +162,21 @@ span.num-tile { display: grid; place-items: center; cursor: inherit; }
 .wl-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
 .wl-row .chip { min-width: 44px; padding: 4px 6px; text-align: center; border-radius: 8px; font-weight: 600; }
 
+/* Đổi dấu */
+.signs { border-collapse: separate; border-spacing: 4px; }
+.signs td { width: 44px; height: 44px; padding: 0; text-align: center; border-radius: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.signs .pos { background: #d4f3ef; }
+.signs .neg { background: #fde0d6; }
+.sign-board { overflow-x: auto; }
+/* Màn hình hẹp: bảng kéo ngang được, cột tổng của các hàng luôn nằm ở mép phải. */
+.signs .row-sum { position: sticky; right: 0; background: var(--card); border-radius: 0; box-shadow: -4px 0 0 var(--card), 4px 0 0 var(--card); }
+.sum-btn { font: 700 1rem var(--font); min-width: 44px; width: 100%; height: 44px; border-radius: 8px; border: 1px dashed var(--line); background: #fff; color: var(--muted); }
+.sum-btn.neg { border: 2px solid var(--lose); background: #fff; color: #b23c1c; cursor: pointer; }
+.sum-btn.neg:hover { background: #fde0d6; }
+.sum-btn.good { border-color: var(--ink); border-width: 4px; }
+.thumb .signs { border-spacing: 2px; font-size: .85rem; }
+.thumb .signs td { width: 34px; height: 28px; border-radius: 5px; }
+
 /* Bảng đèn, đồng xu */
 .lamps text, .coins text { text-anchor: middle; font: 700 14px var(--font); pointer-events: none; }
 .lamps rect { fill: #e9edf3; stroke: #c9d0dc; }

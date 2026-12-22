@@ -209,6 +209,22 @@ export const EN = {
   'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
     'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
 
+  // Đổi dấu
+  'Bảng khác': 'New grid',
+  'Hiện tổng cả bảng': 'Show the grid total',
+  'Máy xét hết': 'Computer checks all',
+  'Thử thách: từ cùng một bảng, hãy kết thúc nhanh nhất có thể, rồi thử kéo dài lâu nhất có thể.':
+    'Challenge: from the same grid, finish as fast as you can, then try to make it last as long as you can.',
+  'Từ đây, đi cách nào cũng phải dừng: ít nhất {min} bước, nhiều nhất {max} bước. Tổng viền đậm là bước đầu của một cách nhanh nhất.':
+    'From here every way must stop. Fewest steps: {min}. Most steps: {max}. The outlined sum is the first step of a fastest way.',
+  'Không còn hàng hay cột nào có tổng âm.': 'No row or column has a negative sum any more.',
+  'Hàng {i}, tổng {s}: đổi dấu': 'Row {i}, sum {s}: flip signs',
+  'Cột {i}, tổng {s}: đổi dấu': 'Column {i}, sum {s}: flip signs',
+  'Dừng sau {n} bước: mọi hàng, mọi cột đều có tổng không âm.': 'Stopped. Steps: {n}. Every row and column has a non-negative sum.',
+  'Số bước: {n}. Bấm một tổng âm ở rìa để đổi dấu cả hàng hoặc cột đó.': 'Steps: {n}. Press a negative sum on the edge to flip that whole row or column.',
+  'Tổng cả bảng qua từng bước: {list}. Tổng này không thể vượt quá {max}, là tổng các số khi bỏ hết dấu trừ.':
+    'Grid total step by step: {list}. It can never be more than {max}, the total with every minus sign removed.',
+
   // Đồng xu
   'Các đồng xu': 'Coins',
   N: 'H',
