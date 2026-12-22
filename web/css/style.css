@@ -162,6 +162,11 @@ span.num-tile { display: grid; place-items: center; cursor: inherit; }
 .wl-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
 .wl-row .chip { min-width: 44px; padding: 4px 6px; text-align: center; border-radius: 8px; font-weight: 600; }
 
+/* Thay hai số */
+.num-tile small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); }
+.num-row.board { margin: 8px 0; }
+.num-row.board .num-tile { min-width: 56px; min-height: 52px; padding: 4px 10px; }
+
 /* Đổi dấu */
 .signs { border-collapse: separate; border-spacing: 4px; }
 .signs td { width: 44px; height: 44px; padding: 0; text-align: center; border-radius: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
