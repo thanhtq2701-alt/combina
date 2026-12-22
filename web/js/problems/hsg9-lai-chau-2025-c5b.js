@@ -4,7 +4,7 @@ import { coinSvg, mountCoins } from '../ui/coinView.js';
 export default {
   id: 'hsg9-lai-chau-2025-c5b',
   kind: 'de-thi',
-  status: 'nhap',
+  status: 'da-duyet',
   type: 'Biến đổi',
   grade: 'Lớp 9 · HSG cấp tỉnh',
   title: 'Lật 10 trong 2025 đồng xu',

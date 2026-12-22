@@ -2,6 +2,10 @@
 
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
+## 22/12/2026
+- Ba bài mới từ đề thi: tách số tới khi chỉ còn 1 và 2 (HSG tỉnh Ninh Bình 2024–2025, Bài 5), 16 bóng đèn đổi ba màu (HSG thành phố Huế 2025–2026, Câu 6) và lật 10 trong 2025 đồng xu (HSG tỉnh Lai Châu 2024–2025, Câu 5b).
+- Dạng chơi mới "biến đổi": bấm đèn, lật đồng xu; máy chỉ cách ngắn nhất hoặc giải thích vì sao không làm được.
+
 ## 20/12/2026
 - Biển dẫn về Thanh's City có thêm liên kết tới năm sản phẩm khác trong thành phố.
 - Trang có hai ngôn ngữ, tiếng Việt và tiếng Anh: bấm nút ở đầu trang để đổi. Trang nhớ lựa chọn cho lần sau.
