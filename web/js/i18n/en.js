@@ -225,6 +225,22 @@ export const EN = {
   'Tổng cả bảng qua từng bước: {list}. Tổng này không thể vượt quá {max}, là tổng các số khi bỏ hết dấu trừ.':
     'Grid total step by step: {list}. It can never be more than {max}, the total with every minus sign removed.',
 
+  // Thay hai số
+  'Các số từ 1 đến': 'Numbers from 1 to',
+  'Chơi lại': 'Play again',
+  'Lùi một bước': 'Undo',
+  'Hiện 1 + 1/x': 'Show 1 + 1/x',
+  'Thử thách: chơi vài lần với thứ tự khác nhau. Bạn có làm cho số cuối cùng khác đi được không?':
+    'Challenge: play a few times in different orders. Can you make the last number come out different?',
+  'Bấm hai số để thay chúng bằng ab/(a + b + 1).': 'Press two numbers to replace them with ab/(a + b + 1).',
+  'Đang chọn {a}. Bấm số thứ hai.': 'Picked {a}. Press the second number.',
+  'Vừa thay {a} và {b} bằng {c}.': 'Replaced {a} and {b} with {c}.',
+  'Số cuối cùng là {x}.': 'The last number is {x}.',
+  'Số nhỏ bên dưới là 1 + 1/x. Tích của các số nhỏ này bằng {p}.': 'The small number below each one is 1 + 1/x. The product of these small numbers is {p}.',
+  'Số cuối cùng của các lần chơi: {list}.': 'Last number in each game so far: {list}.',
+  'Từ đây có {k} thứ tự chọn cặp. Máy đã xét hết, và số cuối cùng luôn là {x}.':
+    'Orders of picking pairs from here: {k}. The computer checked them all, and the last number is always {x}.',
+
   // Đồng xu
   'Các đồng xu': 'Coins',
   N: 'H',

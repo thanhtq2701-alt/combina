@@ -1,6 +1,6 @@
 {
   "name": "combina",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Toán tổ hợp chơi được: trò chơi và câu đố lấy từ đề thi Toán lớp 9-12. Không cần build, không phụ thuộc gói ngoài.",
   "private": true,
   "type": "module",
