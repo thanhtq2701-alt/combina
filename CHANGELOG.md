@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 24/12/2026 · Bản 1.0
+- Mở trang lần đầu, trang tự chọn tiếng Việt hoặc tiếng Anh theo trình duyệt của bạn. Bấm nút ở đầu trang để đổi, và trang nhớ lựa chọn đó.
 - Giao diện mới: trang như một cuốn vở ô ly, máy là người chấm bài cầm bút đỏ. Đi sai thì máy khoanh đỏ đúng nước đó. Không sai nước nào, hoặc giải câu đố bằng cách ngắn nhất, thì được điểm 10.
 - Hết ván, trang đưa bạn tới ngay kết luận và hình "Ai đang nắm thế thắng?": một đường kẻ cho thấy thế thắng ở tay ai sau từng nước, và nó đổi chủ ở đâu.
 - Chơi thử được một ván ngay trên trang chủ, chưa cần chọn bài.

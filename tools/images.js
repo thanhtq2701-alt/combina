@@ -1,5 +1,5 @@
 // Tạo lại mọi ảnh của dự án từ chính trang web, để ảnh không bao giờ cũ hơn giao diện:
-//   web/og.png                ảnh hiện ra khi chia sẻ link
+//   web/preview.png           ảnh hiện ra khi chia sẻ link
 //   web/apple-touch-icon.png  biểu tượng khi thêm trang vào màn hình điện thoại
 //   docs/images/              ảnh và đoạn chơi thử trong README
 //
@@ -88,7 +88,7 @@ async function shareCard(open) {
       );
     },
   );
-  save('web/og.png', await v.page.shot(undefined, { full: false }));
+  save('web/preview.png', await v.page.shot(undefined, { full: false }));
 }
 
 /** @param {Open} open */
