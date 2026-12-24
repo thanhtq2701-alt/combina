@@ -1,5 +1,9 @@
-import { stonesSvg } from '../ui/boards.js';
+import { range } from '../games/pile.js';
+import { stonesSvg, triangle } from '../ui/boards.js';
 import { mountPileProblem } from '../ui/pileProblem.js';
+
+/** Ván lúc mở trang: thế thắng cho người đi trước (tests/problems.test.js kiểm). */
+export const START = { S: range(1, 30), n: 40, nMax: 3000, examN: 2012 };
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -11,6 +15,7 @@ export default {
   title: '2012 viên sỏi, mỗi lượt bốc 1 đến 30',
   blurb: 'Ai lấy được viên sỏi cuối cùng là người thắng.',
   source: {
+    place: 'Thái Nguyên',
     exam: 'Tuyển sinh lớp 10 THPT chuyên tỉnh Thái Nguyên, năm học 2012–2013, môn Toán (đề chuyên Tin học)',
     item: 'Câu 3, ý b',
     checked: 'ban-danh-may',
@@ -58,6 +63,6 @@ On this page: play with a small number of stones, see the win/lose table repeat 
       note: 'Checked only against a retyped copy on VnDoc (with the department\'s "official exam" heading). The scanned paper has not been found yet.',
     },
   },
-  thumb: () => stonesSvg(45),
-  mount: (root) => mountPileProblem(root, { S: Array.from({ length: 30 }, (_, i) => i + 1), n: 40, nMax: 3000, examN: 2012 }),
+  thumb: () => stonesSvg(78, 78, triangle),
+  mount: (root) => mountPileProblem(root, START),
 };

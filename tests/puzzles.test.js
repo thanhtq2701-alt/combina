@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { countingBound, findRects, searchFree } from '../web/js/puzzles/rectangle.js';
+import { countingBound, emptyGrid, findRects, freeGrid, searchFree } from '../web/js/puzzles/rectangle.js';
 import { stepsToFill, survey } from '../web/js/puzzles/spread.js';
 
 describe('Tô ba màu, hình chữ nhật cùng màu', () => {
@@ -10,6 +10,33 @@ describe('Tô ba màu, hình chữ nhật cùng màu', () => {
   it('11×11 cũng bị ép bởi lập luận đếm, 10×10 thì không', () => {
     assert.equal(countingBound(11, 11, 3).forced, true);
     assert.equal(countingBound(10, 10, 3).forced, false);
+  });
+  it('bảng vuông lớn nhất tránh được là 10×10: có cách tô cho mọi cỡ tới 10, còn từ 11 trở lên thì bị ép', () => {
+    for (let n = 1; n <= 10; n++) {
+      const g = freeGrid(n);
+      assert.ok(g, `n=${n}`);
+      assert.equal(g.length, n);
+      assert.ok(g.every((row) => row.length === n && row.every((x) => x === 0 || x === 1 || x === 2)), `n=${n}: tô kín bằng ba màu`);
+      assert.deepEqual(findRects(g), [], `n=${n}`);
+    }
+    for (let n = 11; n <= 60; n++) {
+      assert.equal(freeGrid(n), null);
+      assert.equal(countingBound(n, n, 3).forced, true, `n=${n}`);
+    }
+    assert.deepEqual(countingBound(11, 11, 3), { T: 41, minPairs: 57, rowPairs: 55, forced: true }, 'đúng các số trong lời giải');
+  });
+  it('tìm đủ hình chữ nhật: khớp với cách thử mọi cặp hàng, mọi cặp cột', () => {
+    let seed = 4;
+    const rand = () => (seed = (seed * 48271) % 2147483647);
+    for (let round = 0; round < 50; round++) {
+      const g = emptyGrid(6, 7).map((row) => row.map(() => (rand() % 4) - 1));
+      let count = 0;
+      for (let r1 = 0; r1 < 6; r1++)
+        for (let r2 = r1 + 1; r2 < 6; r2++)
+          for (let c1 = 0; c1 < 7; c1++)
+            for (let c2 = c1 + 1; c2 < 7; c2++) if (g[r1][c1] >= 0 && [g[r1][c2], g[r2][c1], g[r2][c2]].every((x) => x === g[r1][c1])) count++;
+      assert.equal(findRects(g).length, count);
+    }
   });
   it('tìm đúng hình chữ nhật', () => {
     const g = [

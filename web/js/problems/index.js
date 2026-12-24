@@ -4,6 +4,7 @@
  * Bài 'nhap' chỉ hiện khi chạy trên máy nhà (localhost), không hiện trên trang thật.
  *
  * @typedef {object} Source
+ * @property {string} place Tỉnh hoặc thành phố, viết y như trong exam (giữ dấu cả ở bản tiếng Anh). Hiện trên thẻ bài.
  * @property {string} exam Tên kì thi đúng như tiêu đề đề thi: kì thi, Sở/trường, năm học, môn.
  * @property {string} item Số câu/bài và ý, ghi đúng như đề.
  * @property {'ban-scan' | 'ban-danh-may'} checked Đã đối chiếu với bản scan đề gốc, hay mới chỉ với bản đánh máy lại.
@@ -58,4 +59,26 @@ export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiCha
  */
 export function sourceOf(p) {
   return p.source && getLang() === 'en' && p.en.source ? { ...p.source, ...p.en.source } : p.source;
+}
+
+/** Năm học "2025–2026" không bị tách đôi khi xuống dòng. @param {string} text */
+export const keepYears = (text) => text.replace(/(\d{4})–(\d{4})/g, '$1\u2060–\u2060$2');
+
+/**
+ * Nối các mục bằng dấu chấm giữa. Khi xuống dòng thì dấu chấm ở lại cuối dòng trên,
+ * còn năm học và số câu "Câu 10" không bị tách đôi.
+ * @param {(string | undefined)[]} parts
+ */
+export const dotted = (parts) =>
+  keepYears(parts.filter(Boolean).join(' · '))
+    .replaceAll(' · ', '\u00a0· ')
+    .replace(/([^\s·]) (\d+)/g, '$1\u00a0$2');
+
+/**
+ * Nguồn viết gọn: nơi thi, năm học, số câu, ví dụ "Thanh Hóa · 2025–2026 · Câu 10".
+ * @param {Problem} p @returns {string} rỗng nếu bài không gắn đề thi
+ */
+export function shortSource(p) {
+  const src = sourceOf(p);
+  return src ? dotted([src.place, src.exam.match(/\d{4}–\d{4}/)?.[0], src.item.split(' (')[0]]) : '';
 }

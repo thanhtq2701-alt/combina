@@ -1,8 +1,7 @@
 # Render Blueprint: Dashboard → New → Blueprint → chọn repo combina → Apply.
 #
 # Trang tĩnh, không build, không server: Render chỉ đăng thư mục web/.
-# Header bảo mật bên dưới cũng được tools/serve.js đọc lại khi chạy máy nhà,
-# nên chỉ sửa ở đây.
+# Header bên dưới cũng được tools/serve.js đọc lại khi chạy máy nhà, nên chỉ sửa ở đây.
 services:
   - type: web
     name: combina
@@ -22,3 +21,7 @@ services:
       - path: /*
         name: Permissions-Policy
         value: "camera=(), microphone=(), geolocation=(), payment=()"
+      # Font không bao giờ đổi nội dung (bản mới thì đặt tên file mới), nên trình duyệt giữ luôn, khỏi hỏi lại.
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

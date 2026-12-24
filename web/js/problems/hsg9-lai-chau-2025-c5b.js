@@ -1,5 +1,8 @@
 import { coinSvg, mountCoins } from '../ui/coinView.js';
 
+/** Lúc mở trang thì lật hết được; `like` là bản thu nhỏ của đề, không lật hết được (tests/problems.test.js kiểm). */
+export const START = { n: 10, m: 4, like: { n: 9, m: 4 } };
+
 /** @type {import('./index.js').Problem} */
 export default {
   id: 'hsg9-lai-chau-2025-c5b',
@@ -10,6 +13,7 @@ export default {
   title: 'Lật 10 trong 2025 đồng xu',
   blurb: 'Mỗi lượt lật đúng 10 đồng. Có lúc nào tất cả cùng sấp không?',
   source: {
+    place: 'Lai Châu',
     exam: 'Kỳ thi chọn học sinh giỏi cấp tỉnh, Sở GD&ĐT Lai Châu, năm học 2024–2025 (thi ngày 15/4/2025), môn Toán lớp 9',
     item: 'Câu 5, ý b (cả câu 2,0 điểm)',
     checked: 'ban-scan',
@@ -21,7 +25,7 @@ Trên bàn có 2025 đồng xu, tất cả đang ngửa. Mỗi lượt phải l�
 
 Sau 2026 lượt, có thể tất cả 2025 đồng xu đều sấp không? Vì sao?
 
-Ở phần thử bên dưới, số đồng xu được thu nhỏ. Hãy đổi hai con số để xem khi nào làm được, khi nào không.`,
+Ở phần chơi thử, số đồng xu được thu nhỏ. Hãy đổi hai con số để xem khi nào làm được, khi nào không.`,
   solution: `
 **Không thể. Đếm tổng số lần lật theo hai cách.**
 
@@ -44,7 +48,7 @@ There are 2025 coins on a table, all showing heads. On each turn exactly 10 coin
 
 After 2026 turns, can all 2025 coins show tails? Why?
 
-The version below uses fewer coins. Change the two numbers to see when it can be done and when it cannot.`,
+The playable version uses fewer coins. Change the two numbers to see when it can be done and when it cannot.`,
     solution: `
 **It is impossible. Count the total number of flips in two ways.**
 
@@ -56,13 +60,13 @@ A number cannot be both even and odd, so the coins can never all show tails.
 
 **The number 2026 does not matter.** With 10 flips per turn the total is even after any number of turns, so playing longer does not help.
 
-On this page: choose an odd number of coins and an even number of flips per turn, then press "Computer solves". The computer checks every possible number of tails and confirms it cannot be done. Change either number and parity no longer stands in the way; the computer then shows the fastest way.`,
+On this page: choose an odd number of coins and an even number of flips per turn, then press "Ask the computer". The computer checks every possible number of tails and confirms it cannot be done. Change either number and parity no longer stands in the way; the computer then shows the fastest way.`,
     source: {
       exam: 'Lai Châu provincial gifted-student contest, school year 2024–2025 (held 15 April 2025), Mathematics for grade 9',
       item: 'Question 5, part b (2.0 points for the whole question)',
       note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
     },
   },
-  thumb: () => coinSvg([false, true, false, false, true, true, false, true, false, false, true, false], new Set([1, 6])),
-  mount: (root) => mountCoins(root, { n: 9, m: 4 }),
+  thumb: () => coinSvg([false, true, false, false, true, true, false, true, false, false, true, false], { picked: new Set([1, 6]), perRow: 4 }),
+  mount: (root) => mountCoins(root, START),
 };

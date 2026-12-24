@@ -9,7 +9,17 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Công thức nhanh (`oracle`) nào cũng phải có test vét cạn đối chiếu với tìm kiếm.
 - Xem lại ván: thua mà không đi sai (thế đầu là thế thua, máy đi đúng hết) thì không chúc mừng, nói rõ và gợi ý đổi người đi trước. Mức Dễ: chỉ ra nước máy đi sai đã cho người chơi cơ hội. Hai người: nước sai đầu tiên của từng người.
 - Viết "chưa ai tìm ra công thức chung", không viết "không có công thức chung", khi chưa có chứng minh là không có.
-- Nút to (≥ 40px), có `focus-visible`, bấm được bằng bàn phím (`clickable()` trong `web/js/ui/boards.js` cho hình SVG).
+- Nút to (≥ 40px), có `focus-visible`, bấm được bằng bàn phím: `clickable()` cho hình SVG, `arrowKeys()` cho bàn nhiều ô, `keepFocus()` khi vẽ lại, đều trong `web/js/ui/keys.js`.
+- Ván mở ra lúc đầu phải là ván người chơi thắng được nếu đi đúng. Trò có cài đặt thì khai ván đầu ở hằng `START` của file bài; trò mới thêm một dòng kiểm vào `tests/problems.test.js`.
+- Dòng trạng thái không để lộ ý chính của lời giải; quy luật và gợi ý nằm sau một nút.
+
+## Giao diện
+- Ý tưởng "vở ô ly và bút đỏ": trang là vở ô ly (bản tối là bảng phấn), máy là người chấm bài. Màu đỏ và chữ viết tay của bút chấm (`web/js/ui/redPen.js`) chỉ dùng cho **lời chấm của máy**: khoanh nước sai đầu tiên, điểm 10.
+- CSS chia bốn file: `tokens.css` (màu, cỡ, bóng, hai bản sáng tối), `base.css` (khung trang, nút, chữ), `play.css` (phần chơi, xem lại ván), `boards.css` (từng loại bàn). Màu mới khai ở `tokens.css` đủ cả hai bản; `tests/theme.test.js` tính độ tương phản.
+- CSP chặn `style="…"` viết trong HTML; đặt kiểu bằng lớp, hoặc bằng thuộc tính `style` của phần tử qua JS.
+- Trang nằm trong `web/js/pages/`. Thẻ bài ở trang chủ là một đường link, nên hình `thumb` không được chứa nút.
+- Trên điện thoại, bảng rộng kéo ngang được và nút cần bấm luôn nhìn thấy. Tôn trọng `prefers-reduced-motion`.
+- Thêm file JS (trừ file bài) thì thêm dòng `modulepreload` tương ứng vào `web/index.html`; `tests/site.test.js` báo dòng thiếu hoặc thừa.
 
 ## Hai ngôn ngữ
 - Giao diện có tiếng Việt (mặc định) và tiếng Anh; nút đổi ngôn ngữ ở đầu trang. Lựa chọn lấy từ `?lang=en|vi` trên địa chỉ, rồi từ localStorage `combina.lang`.
@@ -25,10 +35,12 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 
 ## Nội dung đề thi
 - Mỗi bài là một file trong `web/js/problems/` theo kiểu `Problem` (mô tả trong `web/js/problems/index.js`), rồi thêm một dòng import vào `index.js`. Id: `<ts10|hsg9|hsg10|hsg11|hsg12|thpt>-<tỉnh>-<năm>-<câu>`.
+- `source.place` là tỉnh/thành hiện trên thẻ bài, viết y như trong `source.exam`.
 - Chỉ ghi nguồn (kì thi, Sở/trường, năm học, số câu) cho bài **đã đọc trong tờ đề**. `checked: 'ban-scan'` khi đã xem ảnh scan đề chính thức; `'ban-danh-may'` khi mới thấy bản đánh máy lại. Ghi sai nguồn còn tệ hơn không ghi.
 - Đề viết lại bằng lời của mình, không chép nguyên văn. Lời giải tự viết, không chép từ sách hay trang giải đề.
 - Bài mới luôn `status: 'nhap'`: chỉ hiện trên localhost. Chỉ chủ dự án đổi sang `'da-duyet'` sau khi kiểm đề, nguồn và lời giải.
 - Khẳng định toán học trên trang (đáp số, chu kì, "luôn có") phải có test trong `tests/`.
+- Duyệt bài thì thêm một dòng vào bảng bài trong `README.md` (tiếng Anh) và `README.vi.md`; test báo nếu quên hoặc ghi lệch tên, tỉnh, năm.
 
 ## Thanh's City
 - Combina là sản phẩm của công trình **Trường học** (mã `truong-hoc`) ở Thanh's City: https://thanhcity.onrender.com/#truong-hoc. Địa chỉ thật: https://combina-m17o.onrender.com/. Câu giới thiệu trên thành phố: "Học Toán tổ hợp tương tác, biến bài khó thành trò khám phá". Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, dữ liệu hay theo dõi.
@@ -40,11 +52,14 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Không bao giờ push thẳng lên `main`. Mọi thay đổi: tạo nhánh mới từ `main` → commit → push nhánh → mở PR → merge → xoá nhánh.
 - Chủ dự án tự chạy các lệnh git (từ `git add` đến xoá nhánh). Trợ lý chỉ đưa lệnh PowerShell theo thứ tự, kèm **Title** và **Description** của PR để dán vào GitHub. Trợ lý không tự chạy `git add`, `git commit`, `git push`, `git merge`, `git branch -d`.
 - Tên nhánh: `feat/…` (tính năng, bài mới), `fix/…` (sửa lỗi), `docs/…` (tài liệu), viết thường, không dấu, nối bằng `-`.
-- Title và Description của PR **luôn viết bằng tiếng Anh**: Title ngắn gọn; Description gồm What / Why / How tested (`npm test`, `npm run shot`). PR thêm hay duyệt bài thì **Title phải nêu tên bài** (ví dụ "Add Tuyên Quang 2025–2026 Question 5: The sign-flipping game").
+- Title và Description của PR **luôn viết bằng tiếng Anh**: Title ngắn gọn; Description có bốn mục Context / Changes / Compatibility / Testing. PR thêm hay duyệt bài thì **Title phải nêu tên bài** (ví dụ "Add Tuyên Quang 2025–2026 Question 5: The sign-flipping game").
 - Không thêm dòng ghi công Claude vào commit hay PR.
 
 ## Lệnh
 - `npm start` → server tĩnh cổng 8080 (`tools/serve.js`, phục vụ `web/`). `npm test` → `node --test "tests/*.test.js"`. CI chạy Node 22 và 24.
-- `npm run shot` (sau `npm start`): chụp mọi trang, cả tiếng Việt và tiếng Anh (cảnh `en-*`), vào `var/shots/` bằng Chrome/Edge headless và báo lỗi console; thoát mã 1 nếu có lỗi. Chạy nhanh hơn: chia ba phần chạy cùng lúc bằng biến `SHOT_PART=1/3`, `2/3`, `3/3`. Thêm cảnh mới vào `SHOTS` trong `tools/screenshot.js`.
+- Ba lệnh dưới đây lái Chrome/Edge headless qua DevTools (`tools/browser.js`, `tools/site.js`), tự mở server riêng nên không cần `npm start`. Thêm `-- chữ` để chỉ chạy phần có tên chứa chữ đó.
+  - `npm run e2e`: bấm thử như người chơi (chuột, bàn phím, ngón tay, hai ngôn ngữ, nháp ẩn trên trang thật). Sửa hành vi thì thêm ca vào `tools/e2e.js`.
+  - `npm run shot`: chụp mọi trang vào `var/shots/` ở cỡ máy tính và điện thoại, sáng và tối, hai ngôn ngữ; báo lỗi console, tràn ngang, nút nhỏ, chữ bị cắt. Bài mới tự có cảnh; trạng thái phải bấm mới thấy thì thêm vào `STATES` trong `tools/screenshot.js`.
+  - `npm run images`: tạo lại ảnh chia sẻ, biểu tượng và ảnh trong README. Chạy lại khi giao diện đổi.
 - Deploy: Render Blueprint `render.yaml`, trang tĩnh, chỉ đăng thư mục `web/`, tự deploy khi push `main`. Repo: https://github.com/thanhtq2701-alt/combina.
 - Giấy phép Apache-2.0 (giống dualface).

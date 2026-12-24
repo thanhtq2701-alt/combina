@@ -65,8 +65,17 @@ export function analyze(game, solver, start, firstPlayer, plies) {
 }
 
 /**
+ * Ai đang nắm thế thắng: trước từng nước, rồi người thắng thật ở cuối (mảng dài hơn số nước 1 phần tử).
+ * Thế thắng chỉ đổi chủ ở đúng những nước sai, nên đây là đường "ai đang hơn" của cả ván.
+ * @template S, M
+ * @param {Analysis<S, M>} a @returns {Player[]}
+ */
+export const holders = (a) => [...a.plies.map((p) => (p.mark === 'tu-do' ? other(p.player) : p.player)), a.winner];
+
+/**
+ * thang: thắng mà không đi sai nước nào. thang-co-sai: thắng, nhưng có lúc đã để tuột thế thắng.
  * @typedef {object} Verdict
- * @property {'thang' | 'thua-co-sai' | 'thua-khong-sai'} kind
+ * @property {'thang' | 'thang-co-sai' | 'thua-co-sai' | 'thua-khong-sai'} kind
  * @property {number} humanMistake Nước sai đầu tiên của người chơi, -1 nếu không có.
  * @property {number} machineMistake Nước sai đầu tiên của máy (lúc người chơi có cơ hội), -1 nếu không có.
  */
@@ -82,6 +91,8 @@ export function analyze(game, solver, start, firstPlayer, plies) {
 export function verdictVsMachine(a, human) {
   const humanMistake = a.firstMistake[human];
   const machineMistake = a.firstMistake[other(human)];
-  if (a.winner === human) return { kind: 'thang', humanMistake, machineMistake };
-  return { kind: humanMistake >= 0 ? 'thua-co-sai' : 'thua-khong-sai', humanMistake, machineMistake };
+  const slipped = humanMistake >= 0;
+  /** @type {Verdict['kind']} */
+  const kind = a.winner === human ? (slipped ? 'thang-co-sai' : 'thang') : slipped ? 'thua-co-sai' : 'thua-khong-sai';
+  return { kind, humanMistake, machineMistake };
 }

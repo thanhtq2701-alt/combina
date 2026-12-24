@@ -1,11 +1,11 @@
-import { findRects } from '../puzzles/rectangle.js';
+import { findRects, largestFirst } from '../puzzles/rectangle.js';
 import { gridSvg, mountRectPuzzle } from '../ui/rectView.js';
 
-/** Bảng 12×12 cố định cho hình minh hoạ (giả ngẫu nhiên, luôn giống nhau). */
+/** Bảng 7×7 cố định cho hình minh hoạ (giả ngẫu nhiên, luôn giống nhau). */
 function sampleGrid() {
   let seed = 12;
   const rand = () => (seed = (seed * 48271) % 2147483647) % 3;
-  return Array.from({ length: 12 }, () => Array.from({ length: 12 }, rand));
+  return Array.from({ length: 7 }, () => Array.from({ length: 7 }, rand));
 }
 
 /** @type {import('./index.js').Problem} */
@@ -18,6 +18,7 @@ export default {
   title: 'Bảng 12×12 tô ba màu',
   blurb: 'Luôn có bốn ô cùng màu ở bốn góc một hình chữ nhật.',
   source: {
+    place: 'Thanh Hóa',
     exam: 'Kỳ thi chọn học sinh giỏi cấp tỉnh, Sở GD&ĐT Thanh Hóa, năm học 2025–2026, môn Toán – THCS',
     item: 'Câu 10 (1,5 điểm)',
     checked: 'ban-scan',
@@ -41,7 +42,7 @@ Tổng số cặp ô đỏ cùng cột nhỏ nhất khi các aⱼ chia đều nh
 
 Bảng chỉ có 12 · 11 : 2 = 66 cặp hàng. Có 72 > 66 cặp ô đỏ cùng cột, nên theo nguyên lí Dirichlet, có hai cặp nằm trên cùng một cặp hàng. Hai cặp này ở hai cột khác nhau, vì trong một cột mỗi cặp hàng ứng với đúng một cặp ô. Bốn ô đỏ đó là bốn góc của một hình chữ nhật.
 
-Trên trang: lập luận này còn ép được cả bảng 11×11 (một màu có ít nhất 41 ô, cho ít nhất 57 cặp, trong khi chỉ có 55 cặp hàng), nhưng không đủ cho 10×10. Máy tìm được cách tô tránh hình chữ nhật cùng màu cho các bảng nhỏ.`,
+Trên trang: lập luận này còn ép được cả bảng 11×11 (một màu có ít nhất 41 ô, cho ít nhất 57 cặp, trong khi chỉ có 55 cặp hàng), nhưng không đủ cho 10×10. Ở bảng 10×10 thì đúng là vẫn tô tránh được: bấm "Máy tô tránh" để xem một cách. Bảng nào lớn hơn cũng chứa một bảng 11×11, nên 10×10 là bảng vuông lớn nhất còn tránh được hình chữ nhật cùng màu.`,
   en: {
     type: 'Colouring',
     grade: 'Grade 9 · Provincial gifted-student contest',
@@ -64,7 +65,7 @@ The total number of red pairs in columns is smallest when the aⱼ are as equal 
 
 The grid has only 12 · 11 : 2 = 66 pairs of rows. With 72 > 66 red pairs in columns, by the pigeonhole principle two pairs lie on the same pair of rows. They are in different columns, because within one column each pair of rows gives exactly one pair of squares. Those four red squares are the corners of a rectangle.
 
-On this page: the same argument also forces an 11×11 grid (some colour has at least 41 squares, giving at least 57 pairs, while there are only 55 pairs of rows), but it is not enough for 10×10. The computer finds rectangle-free colourings for small grids.`,
+On this page: the same argument also forces an 11×11 grid (some colour has at least 41 squares, giving at least 57 pairs, while there are only 55 pairs of rows), but it is not enough for 10×10. On a 10×10 grid such a rectangle really can be avoided: press "Let the computer colour it" to see one way. Every larger grid contains an 11×11 grid, so 10×10 is the largest square grid that can avoid a one-colour rectangle.`,
     source: {
       exam: 'Thanh Hóa provincial gifted-student contest, school year 2025–2026, Mathematics (lower secondary)',
       item: 'Question 10 (1.5 points)',
@@ -73,7 +74,7 @@ On this page: the same argument also forces an 11×11 grid (some colour has at l
   },
   thumb: () => {
     const g = sampleGrid();
-    return gridSvg(g, { rect: findRects(g, 1)[0] });
+    return gridSvg(g, largestFirst(findRects(g))[0]);
   },
-  mount: (root) => mountRectPuzzle(root, { size: 12 }),
+  mount: (root) => mountRectPuzzle(root, { size: 6 }),
 };

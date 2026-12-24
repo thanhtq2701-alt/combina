@@ -1,5 +1,6 @@
 import { h } from '../lib/dom.js';
-import { mountMerge } from '../ui/mergeView.js';
+import { frac } from '../puzzles/merge.js';
+import { fraction, mountMerge } from '../ui/mergeView.js';
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -11,6 +12,7 @@ export default {
   title: 'Thay hai số tới khi còn một số',
   blurb: 'Xoá a và b, viết ab/(a + b + 1). Thứ tự chọn có làm đổi số cuối cùng không?',
   source: {
+    place: 'Thái Nguyên',
     exam: 'Thi chọn học sinh giỏi cấp tỉnh lớp 9, Sở GD&ĐT Thái Nguyên, năm học 2025–2026, môn Toán',
     item: 'Bài 6 (1,0 điểm)',
     checked: 'ban-scan',
@@ -22,7 +24,7 @@ Trên bảng có các số 1, 2, 3, …, 2025. Mỗi lần, An chọn hai số a
 
 Số còn lại cuối cùng là số nào?
 
-Ở phần thử bên dưới, bảng chỉ có vài số đầu tiên. Hãy tìm quy luật rồi áp vào 2025.`,
+Ở phần chơi thử, bảng chỉ có vài số đầu tiên. Hãy tìm quy luật rồi áp vào 2025.`,
   solution: `
 **Đáp số: 1/2025, dù An chọn theo thứ tự nào.**
 
@@ -59,7 +61,7 @@ The numbers 1, 2, 3, …, 2025 are written on a board. Each time, An picks any t
 
 What is the last number?
 
-The version below uses only the first few numbers. Find the pattern, then apply it to 2025.`,
+The playable version uses only the first few numbers. Find the pattern, then apply it to 2025.`,
     solution: `
 **Answer: 1/2025, whatever order An chooses.**
 
@@ -85,7 +87,7 @@ The same argument shows that if the board starts with the numbers 1 to n, the la
 
 **How could one think of 1 + 1/x?** The rule has the product ab on top and a sum below, so taking reciprocals gives a simpler sum: 1/a + 1/b + 1/(ab). This is only 1 short of the product (1 + 1/a)(1 + 1/b).
 
-On this page: press "Show 1 + 1/x" to see that the product never changes. Press "Computer checks all" to let the computer try every order.`,
+On this page: press "Show 1 + 1/x" to see that the product never changes. Press "Check every case" to let the computer try every order.`,
     source: {
       exam: 'Thái Nguyên provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
       item: 'Problem 6 (1.0 point)',
@@ -99,8 +101,8 @@ On this page: press "Show 1 + 1/x" to see that the product never changes. Press 
       { class: 'num-row' },
       h('span', { class: 'num-tile big' }, '3'),
       h('span', { class: 'num-tile big' }, '4'),
-      h('span', { class: 'num-tile' }, '→'),
-      h('span', { class: 'num-tile big on' }, '3/2'),
+      h('span', { class: 'arrow' }, '→'),
+      h('span', { class: 'num-tile big on' }, fraction(frac(3n, 2n))),
     ),
   mount: (root) => mountMerge(root, { N: 5 }),
 };

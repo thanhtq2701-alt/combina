@@ -7,7 +7,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Dạng | Người chơi làm gì | Máy làm gì | Trạng thái |
 |---|---|---|---|
 | Trò chơi hai người (bốc sỏi, Nim, trò trên bảng) | Đấu máy hoặc đấu bạn | Thế thắng/thua, nước sai đầu tiên, chu kì có chứng minh | Có: `core/`, `ui/play.js` |
-| Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật |
+| Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật (tô được tới 10×10) |
 | Quá trình theo luật (lan màu, biến đổi bảng) | Chọn bước đi, xem chạy | Vét cạn mọi lựa chọn với bảng nhỏ | Có: lan màu |
 | Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Xét hết các cách, chỉ cách ngắn nhất hoặc báo không được | Có: bảng đèn, lật đồng xu, đổi dấu, thay hai số |
 | Đếm (có bao nhiêu cách) | Dựng từng cách với n nhỏ | Đếm, hiện dãy số để đoán công thức | Chưa làm |
@@ -40,6 +40,10 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.
 - HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
 - HSG THCS cấp tỉnh Sóc Trăng 2024–2025, Bài 5b: 2026 thẻ số, tổng chẵn thì thắng. Cũng mới có file chữ.
+- HSG cấp tỉnh lớp 9 Lạng Sơn 2025–2026, Câu 5 (1 điểm): n lẻ, trên bảng có các số 1, 2, …, 2n; mỗi lần thay hai số a, b bằng |a − b|; chứng minh số cuối cùng là số lẻ. Đã xem ảnh scan. Dùng lại được khung của bài "Thay hai số"; bất biến là tính chẵn lẻ của tổng, tổng ban đầu n(2n + 1); với n = 3, số cuối có thể là 1, 3 hoặc 5. Nguồn: https://thcs.toanmath.com/2026/04/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-lang-son.html
+- HSG cấp tỉnh lớp 9 Lạng Sơn 2024–2025: bảng 8×8 điền các số từ 1 đến 8, hai ô chung cạnh hoặc chung góc nguyên tố cùng nhau; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2025/03/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2024-2025-so-gddt-lang-son.html
+- HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026: bảng 20×20 điền số nguyên, hai ô chung cạnh hơn kém nhau không quá 1; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2026/01/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-bac-ninh.html
+- HSG cấp tỉnh THCS Gia Lai 2025–2026: bảng 2026×2026, màu lan theo cách so các số trong hàng và cột; tìm số ô ban đầu ít nhất. Chưa mở PDF. https://thcs.toanmath.com/2026/03/de-chon-hoc-sinh-gioi-tinh-toan-thcs-nam-2025-2026-so-gddt-gia-lai.html
 - Mở rộng sang HSG lớp 10–12 và đề chọn đội tuyển tỉnh.
 
 ## Ý tưởng tiếp theo
@@ -50,6 +54,9 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - Lõi chung cho trò hai người: bộ giải có ghi nhớ, xem lại ván (nước sai đầu tiên từng người; thua mà không sai thì không chúc mừng; mức Dễ chỉ ra nước máy sai), thử nước của đối thủ sau một nước đúng.
 - Một đống với tập nước đi S bất kì, luật thường và luật "ai bốc cuối thì thua"; tìm chu kì kèm chứng minh (đoạn trùng dài max S); test vét cạn.
 - Nim (XOR, đối chiếu vét cạn), Chomp (người đi trước thắng mọi bảng trừ 1×1, vét cạn đến 6×6).
-- Câu đố tô ba màu (tìm hình chữ nhật, lập luận đếm, máy thử tô tránh), lan màu (vét cạn mọi cách chọn ô).
-- Trang tĩnh không phụ thuộc gói ngoài, CSP chặt, test bảo mật, công cụ chụp màn hình.
+- Câu đố tô ba màu (tìm hình chữ nhật, lập luận đếm, máy tô tránh được tới bảng 10×10), lan màu (vét cạn mọi cách chọn ô).
+- Dạng "biến đổi": bảng đèn, lật đồng xu, đổi dấu hàng và cột, thay hai số. Máy xét hết các cách, đưa cách ngắn nhất, hoặc chỉ ra bất biến khi không làm được.
+- Trang tĩnh không phụ thuộc gói ngoài, CSP chặt, test bảo mật.
+- Giao diện 1.0 "vở ô ly và bút đỏ": khoanh nước sai đầu tiên, điểm 10 cho ván không sai hoặc lời giải ngắn nhất, đường "ai đang nắm thế thắng", bản tối như bảng phấn, chơi thử ngay trên trang chủ, trang "Máy nghĩ thế nào".
+- Bộ công cụ chạy trên trình duyệt thật: bấm thử (`e2e`), chụp và kiểm bố cục (`shot`), tạo ảnh cho README và thẻ chia sẻ (`images`).
 - Hai ngôn ngữ (tiếng Việt, tiếng Anh) cho giao diện và nội dung bài, có test báo câu thiếu bản dịch.

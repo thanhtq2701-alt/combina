@@ -29,9 +29,8 @@ export function tr(text, vars = {}) {
 }
 
 /**
- * Trường nội dung theo ngôn ngữ: obj.en[field] khi đang chọn tiếng Anh, nếu không thì obj[field].
- * @template {Record<string, any>} T
- * @param {T & { en?: Partial<T> }} obj @param {keyof T & string} field
+ * Trường chữ theo ngôn ngữ: obj.en[field] khi đang chọn tiếng Anh, nếu không thì obj[field].
+ * @param {Record<string, any> & { en?: Record<string, any> }} obj @param {string} field @returns {string}
  */
 export function loc(obj, field) {
   const v = lang === 'en' ? obj.en?.[field] : undefined;

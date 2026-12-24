@@ -55,6 +55,10 @@ describe('Bản tiếng Anh', () => {
     for (const [vi, en] of Object.entries(EN)) assert.equal(holes(en), holes(vi), vi);
   });
 
+  it('không đặt mạo từ a/an ngay trước một số: "a 8×8" hay "a 11×11" đều sai', () => {
+    for (const en of Object.values(EN)) assert.doesNotMatch(en, /\ban? \{/i);
+  });
+
   it('tr() chỉ nhận một chuỗi cố định, không ghép chuỗi hay dùng biến', () => {
     for (const f of FILES) {
       const code = codeLines(readFileSync(f, 'utf8')).join('\n');
@@ -109,7 +113,7 @@ describe('Đổi ngôn ngữ', () => {
     setLang('en');
     assert.equal(pile.describe(3, 10), 'take 3');
     assert.equal(nim.describe({ pile: 0, take: 2 }, [3, 4]), 'take 2 from pile 1 (1 left)');
-    assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'eat the square in row 2, column 3');
+    assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'bite at row 2, column 3');
   });
 
   it('nguồn đề đổi theo ngôn ngữ, đường link giữ nguyên', () => {

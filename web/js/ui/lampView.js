@@ -1,47 +1,56 @@
-import { SIZE, lampGrid, press, solveLamps, sums } from '../puzzles/lamps.js';
-import { clear, field, h, s, segmented, svgBox } from '../lib/dom.js';
+import { SIZE, lampGrid, press as pressLamp, solveLamps, sums } from '../puzzles/lamps.js';
+import { btn, clear, field, glue, h, noteBox, press, s, segmented, svgBox } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
-import { clickable } from './boards.js';
+import { cls } from './boards.js';
+import { arrowKeys, clickable, keepFocus } from './keys.js';
 import { COLORS } from './rectView.js';
+import { topMark } from './redPen.js';
 
 /** Thứ tự đổi màu: xanh (0) → vàng (1) → đỏ (2). */
 const CYCLE = [COLORS[2], COLORS[1], COLORS[0]];
-const CELL = 50;
+const CELL = 74;
 
 /**
- * Hình bảng đèn. marks: số lần nên bấm ở mỗi ô; showSums: ghi số dư của hàng và cột.
- * @param {number[]} g @param {{ marks?: number[] | null, showSums?: boolean, onPress?: (r: number, c: number) => void }} [o]
+ * Hình bảng đèn. marks: số lần nên bấm ở mỗi ô; showSums: ghi số dư của hàng và cột;
+ * hit: ô vừa bấm, để đèn cùng hàng, cùng cột sáng lên lần lượt.
+ * @param {number[]} g
+ * @param {{ marks?: number[] | null, showSums?: boolean, hit?: { r: number, c: number } | null, onPress?: (r: number, c: number) => void }} [o]
  */
 export function lampSvg(g, o = {}) {
-  const extra = o.showSums ? 34 : 0;
-  const side = SIZE * CELL + 4;
-  const svg = svgBox('svg', side + extra, side + extra, 1.3, { class: 'lamps', role: 'group', 'aria-label': tr('Bảng đèn 4×4') });
+  const side = SIZE * CELL;
+  const extra = o.showSums ? 40 : 0;
+  const svg = svgBox('svg', side + extra, side + extra, 1, { class: 'lamps', role: 'group', 'aria-label': tr('Bảng đèn 4×4') });
   g.forEach((x, i) => {
     const r = Math.floor(i / SIZE);
     const c = i % SIZE;
-    const cx = c * CELL + CELL / 2 + 2;
-    const cy = r * CELL + CELL / 2 + 2;
+    const [cx, cy] = [c * CELL + CELL / 2, r * CELL + CELL / 2];
     const n = o.marks?.[i] ?? 0;
+    const lit = o.hit && (o.hit.r === r || o.hit.c === c);
     const el = s(
       'g',
-      { class: `lamp ${CYCLE[x].cls}${n ? ' good' : ''}` },
-      s('rect', { x: c * CELL + 4, y: r * CELL + 4, width: CELL - 4, height: CELL - 4, rx: 8 }),
-      s('circle', { cx, cy, r: 17 }),
-      s('text', { x: cx, y: cy + 5 }, n ? `×${n}` : CYCLE[x].short()),
+      { class: cls('lamp', CYCLE[x].cls, n > 0 && 'good', lit && 'changed'), 'data-k': i, 'data-r': r, 'data-c': c, vars: { '--i': o.hit ? Math.abs(o.hit.r - r) + Math.abs(o.hit.c - c) : 0 } },
+      s('rect', { x: c * CELL + 3, y: r * CELL + 3, width: CELL - 6, height: CELL - 6, rx: 12 }),
+      s('circle', { cx, cy, r: 25, class: 'bulb' }),
+      s('ellipse', { cx: cx - 8, cy: cy - 11, rx: 8, ry: 4.5, class: 'shine' }),
+      s('text', { x: cx, y: cy + 6 }, n ? `×${n}` : CYCLE[x].short()),
     );
     if (o.onPress) {
       const fn = o.onPress;
-      clickable(el, tr('Đèn hàng {r}, cột {c}: {color}', { r: r + 1, c: c + 1, color: CYCLE[x].name() }), () => fn(r, c));
+      const what = { r: r + 1, c: c + 1, color: CYCLE[x].name(), n };
+      clickable(el, n ? tr('Đèn hàng {r}, cột {c}: {color}. Số lần nên bấm: {n}', what) : tr('Đèn hàng {r}, cột {c}: {color}', what), () => fn(r, c));
     }
     svg.append(el);
   });
   if (o.showSums) {
     const t = sums(g);
-    t.rows.forEach((v, r) => svg.append(s('text', { x: side + 14, y: r * CELL + CELL / 2 + 8, class: 'sum' }, v)));
-    t.cols.forEach((v, c) => svg.append(s('text', { x: c * CELL + CELL / 2 + 2, y: side + 22, class: 'sum' }, v)));
+    t.rows.forEach((v, r) => svg.append(s('text', { x: side + 20, y: r * CELL + CELL / 2 + 7, class: 'sum' }, v)));
+    t.cols.forEach((v, c) => svg.append(s('text', { x: c * CELL + CELL / 2, y: side + 27, class: 'sum' }, v)));
   }
-  return svg;
+  return o.onPress ? arrowKeys(svg) : svg;
 }
+
+/** @param {number[]} xs */
+const total = (xs) => xs.reduce((a, b) => a + b, 0);
 
 /** Bảng đèn 4×4: bấm để đổi màu theo hàng và cột, tới trạng thái đích. @param {HTMLElement} root */
 export function mountLamps(root) {
@@ -56,10 +65,11 @@ export function mountLamps(root) {
   /** @type {number[] | null} */
   let marks = null;
 
-  const status = h('p', { class: 'status', 'aria-live': 'polite' });
+  const status = h('div', { class: 'status', 'aria-live': 'polite' });
   const board = h('div', { class: 'board' });
-  const note = h('p', { class: 'hint', 'aria-live': 'polite' });
-  const sumBtn = h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', onclick: () => ((showSums = !showSums), draw()) }, tr('Hiện số dư hàng, cột'));
+  const legend = h('p', { class: 'src' });
+  const note = noteBox();
+  const sumBtn = btn(tr('Hiện số dư hàng, cột'), () => ((showSums = !showSums), draw()), 'ghost');
   clear(
     root,
     h(
@@ -67,17 +77,16 @@ export function mountLamps(root) {
       { class: 'controls' },
       field(
         tr('Đích'),
-        segmented([['all', tr('Cả 16 đèn vàng')], ['corner', tr('Chỉ đèn góc vàng')]], goal, (v) => {
+        segmented([['all', tr('Cả 16 đèn vàng')], ['corner', tr('Chỉ đèn góc')]], goal, (v) => {
           goal = v;
           reset();
-        }),
+        }, tr('Đích')),
       ),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => reset() }, tr('Làm lại')),
-      sumBtn,
-      h('button', { type: 'button', class: 'btn', onclick: () => ask() }, tr('Máy giải')),
     ),
     status,
     board,
+    legend,
+    h('div', { class: 'actions' }, btn(tr('Máy giải'), () => ask(), 'ghost'), btn(tr('Làm lại'), () => reset(), 'ghost'), sumBtn),
     note,
   );
 
@@ -85,15 +94,18 @@ export function mountLamps(root) {
     g = lampGrid();
     count = 0;
     marks = null;
-    note.textContent = '';
+    clear(note);
     draw();
   }
 
   function ask() {
     marks = solveLamps(g, goals[goal]);
-    note.textContent = marks
-      ? tr('Từ đây cần ít nhất {n} lần bấm. Bấm các ô viền đậm, đúng số lần ghi trên ô, thứ tự nào cũng được.', { n: marks.reduce((a, b) => a + b, 0) })
-      : tr('Không tới được đích: mỗi lần bấm, số dư của mọi hàng cùng tăng 1 (chia 3 lấy dư), nên các hàng luôn có số dư bằng nhau. Ở đích thì chúng không bằng nhau.');
+    clear(
+      note,
+      marks
+        ? tr('Từ đây cần ít nhất {n} lần bấm. Bấm các ô viền đậm, đúng số lần ghi trên ô, thứ tự nào cũng được.', { n: total(marks) })
+        : tr('Không tới được đích: mỗi lần bấm, số dư của mọi hàng cùng tăng 1 (chia 3 lấy dư), nên các hàng luôn có số dư bằng nhau. Ở đích thì chúng không bằng nhau.'),
+    );
     if (!marks) showSums = true;
     draw();
   }
@@ -101,28 +113,34 @@ export function mountLamps(root) {
   /** @param {number} r @param {number} c */
   function hit(r, c) {
     const i = r * SIZE + c;
-    g = press(g, r, c);
+    g = pressLamp(g, r, c);
     count++;
     // Bấm đúng ô máy chỉ thì trừ dần, bấm ô khác thì lời chỉ dẫn không còn đúng.
     if (marks?.[i]) marks = marks.map((x, j) => (j === i ? x - 1 : x));
     else {
       marks = null;
-      note.textContent = '';
+      clear(note);
     }
-    draw();
+    draw({ r, c });
   }
 
-  function draw() {
+  /** @param {{ r: number, c: number } | null} [pressed] ô vừa bấm */
+  function draw(pressed = null) {
     const done = g.every((x, i) => x === goals[goal][i]);
     if (done) {
       marks = null;
-      note.textContent = '';
+      clear(note);
     }
-    status.className = `status${done ? ' ok' : ''}`;
-    status.textContent = done ? tr('Tới đích! Số lần bấm: {n}.', { n: count }) : tr('Số lần bấm: {n}. Bấm một ô để đổi màu cả hàng và cột của nó.', { n: count });
-    sumBtn.setAttribute('aria-pressed', String(showSums));
-    clear(board, h('div', { class: 'pic' }, lampSvg(g, { marks, showSums, onPress: hit })));
-    if (showSums) board.append(h('p', { class: 'src' }, tr('Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.')));
+    const least = done ? total(solveLamps(lampGrid(), goals[goal]) ?? []) : 0;
+    clear(
+      status,
+      h('strong', { class: done ? 'ok' : '' }, done ? tr('Tới đích! Số lần bấm: {n}.', { n: count }) : tr('Số lần bấm: {n}.', { n: count })),
+      h('span', {}, !done ? glue(tr('Bấm một ô để đổi màu cả hàng và cột của nó: xanh → vàng → đỏ → xanh.')) : count > least ? tr('Còn cách ít lần bấm hơn.') : null),
+      done && count === least ? topMark(tr('Không thể ít lần bấm hơn.')) : null,
+    );
+    press(sumBtn, showSums);
+    clear(legend, showSums ? tr('Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.') : null);
+    keepFocus(board, () => clear(board, h('div', { class: 'pic' }, lampSvg(g, { marks, showSums, hit: pressed, onPress: hit }))));
   }
   draw();
 }

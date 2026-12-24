@@ -10,6 +10,7 @@ export default {
   title: 'Màu đỏ lan trên bảng 3×3',
   blurb: 'Tô đỏ hai ô, màu lan sang ô kề cạnh. Ít nhất mấy bước thì đỏ cả bảng?',
   source: {
+    place: 'Cần Thơ',
     exam: 'Kỳ thi chọn học sinh giỏi các môn văn hoá THCS cấp thành phố, Sở GD&ĐT TP Cần Thơ, năm học 2025–2026 (khoá ngày 03/3/2026), môn Toán',
     item: 'Câu 7 (1,0 điểm)',
     checked: 'ban-scan',
@@ -50,13 +51,13 @@ Let k be the number of steps needed for the whole grid to turn red (not counting
 
 **Two steps are enough.** Pick the centre and any other square. After step 1 the centre and the four edge-middle squares are red. Every corner shares a side with an edge-middle square, so after step 2 the whole grid is red.
 
-On this page: pick squares and press Run to watch red spread; press "Computer checks all" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
+On this page: pick squares and press Run to watch red spread; press "Check every case" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
     source: {
       exam: 'Cần Thơ city gifted-student contest for lower secondary, school year 2025–2026 (held 3 March 2026), Mathematics',
       item: 'Question 7 (1.0 point)',
       note: "Checked against the scan of the official paper in the PDF linked from the page.",
     },
   },
-  thumb: () => spreadSvg(3, 3, [{ r: 1, c: 1 }, { r: 0, c: 0 }], 1),
+  thumb: () => spreadSvg(3, [{ r: 1, c: 1 }, { r: 0, c: 0 }], 1),
   mount: (root) => mountSpread(root, { size: 3, seeds: 2 }),
 };

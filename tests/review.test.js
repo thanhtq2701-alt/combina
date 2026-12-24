@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Solver } from '../web/js/core/solver.js';
-import { analyze, verdictVsMachine } from '../web/js/core/review.js';
+import { analyze, holders, verdictVsMachine } from '../web/js/core/review.js';
 import { makePileGame } from '../web/js/games/pile.js';
 
 /** @typedef {import('../web/js/core/game.js').Player} Player */
@@ -47,8 +47,31 @@ describe('Xem lại ván', () => {
     assert.equal(a.winner, 0);
   });
 
-  it('thắng', () => {
-    assert.equal(verdictVsMachine(playOut(5, [1, 2, 2]), 0).kind, 'thang');
+  it('thắng mà không đi sai nước nào', () => {
+    assert.deepEqual(verdictVsMachine(playOut(5, [1, 2, 2]), 0), { kind: 'thang', humanMistake: -1, machineMistake: -1 });
+  });
+
+  it('thắng nhưng có lúc đã để tuột thế thắng: không gọi là không sai nước nào', () => {
+    // 7 → 6 (người sai, nên bốc 3) → 5 (máy sai, nên bốc 2) → 4 → 1 → 0
+    const v = verdictVsMachine(playOut(7, [1, 1, 1, 3, 1]), 0);
+    assert.deepEqual(v, { kind: 'thang-co-sai', humanMistake: 0, machineMistake: 1 });
+  });
+
+  it('người nắm thế thắng chỉ đổi ở đúng các nước sai, và cuối cùng là người thắng', () => {
+    let seed = 9;
+    const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let round = 0; round < 300; round++) {
+      const start = 1 + Math.floor(rand() * 25);
+      /** @type {number[]} */
+      const moves = [];
+      for (let n = start; n > 0; n -= moves[moves.length - 1]) moves.push(1 + Math.floor(rand() * Math.min(3, n)));
+      const a = playOut(start, moves);
+      const side = holders(a);
+      assert.equal(side.length, moves.length + 1);
+      assert.equal(side[0], a.perfectWinner);
+      assert.equal(side.at(-1), a.winner);
+      a.plies.forEach((p, i) => assert.equal(side[i] !== side[i + 1], p.mark === 'sai', `${start}: ${moves} nước ${i + 1}`));
+    }
   });
 
   it('luật ai bốc viên cuối thì thua: người bốc viên cuối là người thua', () => {

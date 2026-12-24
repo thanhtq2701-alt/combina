@@ -1,0 +1,468 @@
+// Bấm thử trang thật như một người chơi: chuột, bàn phím, ngón tay, nút lùi của trình duyệt.
+// Mỗi ca mở trang mới trong kho lưu riêng, và ca nào cũng phải không có lỗi console.
+//
+// Dùng: npm run e2e [-- lọc-tên-ca]
+import assert from 'node:assert/strict';
+import { PROBLEMS } from '../web/js/problems/index.js';
+import { inParallel, sleep, until } from './browser.js';
+import { withSite, word } from './site.js';
+
+/** @typedef {import('./site.js').Visitor} Visitor */
+/** @typedef {(v?: import('./site.js').Visit) => Promise<Visitor>} Open */
+
+const ONLY = process.argv[2] ?? '';
+
+/* ── Nhìn trang ───────────────────────────────────────────── */
+
+/** Chữ của phần tử đầu tiên khớp selector. @param {Visitor} v @param {string} selector */
+const text = (v, selector) => v.page.run((sel) => document.querySelector(sel)?.textContent?.trim() ?? '', selector);
+
+/** @param {Visitor} v @param {string} selector */
+const count = (v, selector) => v.page.run((sel) => document.querySelectorAll(sel).length, selector);
+
+/** Đợi tới khi thấy một phần tử. @param {Visitor} v @param {string} selector */
+const appears = (v, selector) => until(async () => (await count(v, selector)) > 0, selector);
+
+/** Đợi trang ngừng cuộn (vuốt xong thì trang còn trôi thêm một đoạn) rồi cho biết đang ở đâu. @param {Visitor} v */
+async function restingAt(v) {
+  const y = () => v.page.run(() => window.scrollY);
+  let last = -1;
+  return until(async () => {
+    const now = await y();
+    await sleep(120);
+    const still = now === last && now === (await y());
+    last = now;
+    return still && { y: now };
+  }, 'trang ngừng cuộn');
+}
+
+/** Phần tử đang giữ tiêu điểm. @param {Visitor} v */
+const focused = (v) =>
+  v.page.run(() => {
+    const e = document.activeElement;
+    return { text: e?.textContent?.trim() ?? '', id: e?.id ?? '', cls: e?.getAttribute('class') ?? '', key: e?.getAttribute('data-k') ?? '', r: Number(e?.getAttribute('data-r')), c: Number(e?.getAttribute('data-c')) };
+  });
+
+/** Lớp màu của từng ô trong hàng đầu của bảng tô. @param {Visitor} v @param {number} n */
+const firstRow = (v, n) => v.page.run((k) => [...document.querySelectorAll('.gcell[data-r="0"]')].slice(0, k).map((e) => (e.getAttribute('class') ?? '').replace('gcell ', '')), n);
+
+/* ── Làm như người chơi ───────────────────────────────────── */
+
+/** Nhấn Tab tới khi tiêu điểm ở đúng chỗ. @param {Visitor} v @param {(at: Awaited<ReturnType<typeof focused>>) => boolean} ok */
+async function tabTo(v, ok) {
+  for (let i = 0; i < 60; i++) {
+    await v.page.key('Tab');
+    if (ok(await focused(v))) return;
+  }
+  throw new Error('Nhấn Tab 60 lần mà không tới');
+}
+
+/** Chọn một giá trị trong hộp chọn. @param {Visitor} v @param {string} selector @param {string} value */
+const choose = (v, selector, value) =>
+  v.page.run(
+    (sel, x) => {
+      const el = /** @type {HTMLSelectElement} */ (document.querySelector(sel));
+      el.focus();
+      el.value = x;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+    selector,
+    value,
+  );
+
+/** Đợi tới lượt người chơi rồi đếm sỏi còn lại; -1 là ván đã hết. @param {Visitor} v */
+async function stonesLeft(v) {
+  await appears(v, '.verdict, .board .take-btn:not(:disabled)');
+  return (await count(v, '.verdict')) ? -1 : count(v, '.board .stone:not(.leaving)');
+}
+
+/** Chơi trò một đống tới hết ván; choose cho biết bốc mấy viên khi còn n viên. @param {Visitor} v @param {(n: number) => number} take */
+async function playPile(v, take) {
+  for (let n = await stonesLeft(v); n >= 0; n = await stonesLeft(v)) await v.page.click(`[data-k="take-${take(n)}"]`);
+  await restingAt(v); // hết ván thì trang tự cuộn tới kết luận
+}
+
+/** Nước đúng của trò bốc 1 đến 3; ở thế thua thì bốc 1. @param {number} n */
+const right = (n) => n % 4 || 1;
+
+/** Máy chọn ngẫu nhiên giữa các nước ngang nhau; cố định lại để ca nào cũng ra cùng một ván. @param {Visitor} v */
+const noLuck = (v) => v.page.run(() => void (Math.random = () => 0));
+
+/* ── Các ca ───────────────────────────────────────────────── */
+
+const PILE = '#/bai/mot-dong';
+const RECT = '#/bai/hsg9-thanh-hoa-2025-c10';
+
+/** @type {[string, (open: Open) => Promise<void>][]} */
+const CASES = [
+  ['chỉ bằng bàn phím: bỏ qua đầu trang, chơi hết ván, đi lại từ nước sai', async (open) => {
+    const v = await open({ path: PILE });
+    await noLuck(v);
+    await v.page.key('Tab');
+    assert.equal((await focused(v)).id, 'skip', 'Tab đầu tiên là link bỏ qua');
+    await v.page.key('Enter');
+    assert.equal((await focused(v)).id, 'main');
+    await tabTo(v, (at) => at.key === 'take-1');
+    for (let n = await stonesLeft(v); n >= 0; n = await stonesLeft(v)) {
+      assert.equal((await focused(v)).key, 'take-1', 'máy đi xong thì tiêu điểm về lại nút cũ');
+      await v.page.key('Enter');
+      assert.equal((await focused(v)).cls, 'board', 'máy đang nghĩ thì tiêu điểm chờ ở bàn');
+    }
+    const again = word('vi', 'Đi lại từ nước {i}', { i: 3 });
+    await tabTo(v, (at) => at.text === again);
+    await v.page.key('Enter');
+    assert.equal(await count(v, '.log li'), 2, 'giữ nguyên hai nước trước đó');
+    assert.equal((await focused(v)).key, 'take-1', 'tiêu điểm về lại bàn');
+  }],
+
+  ['ván mới và lùi nước lúc máy đang nghĩ: máy không đi nhầm vào ván khác', async (open) => {
+    const v = await open({ path: PILE });
+    for (const button of ['Ván mới', 'Lùi một nước']) {
+      await v.press('Bốc {n}', { n: 1 });
+      await v.press(button);
+      await sleep(900);
+      assert.equal(await stonesLeft(v), 21, button);
+      assert.equal(await count(v, '.log li'), 0, button);
+    }
+    await v.press('Bốc {n}', { n: 1 });
+    assert.ok((await stonesLeft(v)) < 20, 'máy đã đáp');
+    await v.press('Lùi một nước');
+    assert.equal(await stonesLeft(v), 21, 'lùi gỡ cả nước máy đáp');
+  }],
+
+  ['gợi ý bật rồi tắt, chỉ đúng nước', async (open) => {
+    const v = await open({ path: PILE });
+    const pressed = () => v.page.run(() => document.querySelector('.play .actions .btn')?.getAttribute('aria-pressed'));
+    assert.equal(await pressed(), 'false');
+    await v.press('Gợi ý');
+    assert.equal(await pressed(), 'true');
+    assert.equal(await text(v, '.take-btn.good'), 'Bốc 1');
+    assert.equal(await count(v, '.board .stone.good'), 1);
+    await v.press('Gợi ý');
+    assert.equal(await count(v, '.good'), 0);
+  }],
+
+  ['cài đặt: bấm nhãn hay bấm lại lựa chọn cũ thì ván đang chơi còn nguyên', async (open) => {
+    const v = await open({ path: PILE });
+    await v.press('Đổi cài đặt');
+    await v.press('Bốc {n}', { n: 1 });
+    const left = await stonesLeft(v);
+    await v.page.click('.field-name', 'Chế độ');
+    await v.press('Đấu với máy');
+    assert.equal(await stonesLeft(v), left);
+    assert.equal(await text(v, '[role=radio][aria-checked=true]'), 'Đấu với máy');
+    await choose(v, '.setup select', '4');
+    assert.equal(await stonesLeft(v), 21, 'đổi luật thì sang ván mới');
+    assert.equal(await count(v, '.board .take-btn'), 4);
+    assert.equal(await v.page.run(() => document.activeElement?.tagName), 'SELECT', 'tiêu điểm ở nguyên hộp chọn');
+  }],
+
+  ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
+    const v = await open();
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b']) {
+      await v.walk(`#/bai/${id}`);
+      assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
+      await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
+      const from = await focused(v);
+      await v.page.key('ArrowRight');
+      const to = await focused(v);
+      assert.equal(to.c, from.c + 1, `${id}: mũi tên phải sang cột kế tiếp`);
+      await v.page.key('ArrowLeft');
+      assert.equal((await focused(v)).c, from.c, `${id}: mũi tên trái quay lại`);
+      assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
+    }
+  }],
+
+  ['đổi ngôn ngữ: tải lại vẫn giữ, và trang chỉ lưu đúng một thứ', async (open) => {
+    const v = await open({ path: '#/bai/nim' });
+    await v.page.click('.lang-btn');
+    const saved = () => v.page.run(() => ({ lang: document.documentElement.lang, title: document.querySelector('h1')?.textContent, store: { ...localStorage }, session: sessionStorage.length, cookie: document.cookie }));
+    const english = { lang: 'en', title: 'Nim', store: { 'combina.lang': 'en' }, session: 0, cookie: '' };
+    assert.deepEqual(await saved(), english);
+    assert.equal((await focused(v)).cls, 'lang-btn', 'tiêu điểm ở nguyên nút đổi ngôn ngữ');
+    await v.page.send('Page.reload');
+    await sleep(300);
+    await appears(v, '#main > .page');
+    assert.deepEqual(await saved(), english, 'tải lại khi địa chỉ có ?lang');
+    await v.page.goto(v.base('localhost'));
+    assert.equal(await text(v, 'h1'), 'Combinatorics you can play', 'địa chỉ không có ?lang thì theo lựa chọn đã lưu');
+  }],
+
+  ['trang chủ nhớ chỗ đang đọc khi quay lại', async (open) => {
+    const v = await open();
+    await v.page.run(() => document.querySelectorAll('.card')[5]?.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await sleep(100);
+    const y = await v.page.run(() => window.scrollY);
+    assert.ok(y > 300, 'đã cuộn xuống');
+    const title = await v.page.run(() => document.querySelectorAll('.card h3')[5]?.textContent ?? '');
+    await v.page.click('.card h3', title);
+    await appears(v, '.at-problem');
+    assert.equal(await text(v, 'h1'), title);
+    assert.equal(await v.page.run(() => window.scrollY), 0, 'bài mới mở từ đầu trang');
+    assert.equal((await focused(v)).id, 'main');
+    await v.page.run(() => history.back());
+    await appears(v, '.at-home');
+    assert.ok(Math.abs((await v.page.run(() => window.scrollY)) - y) < 3, 'về đúng chỗ cũ');
+  }],
+
+  ['trang thật: chỉ hiện bài đã duyệt, địa chỉ lạ thì báo không tìm thấy', async (open) => {
+    // 127.0.0.2 vẫn là máy này nhưng trang không coi là máy nhà, giống hệt trên mạng.
+    const v = await open({ host: '127.0.0.2' });
+    assert.equal(await count(v, '.card'), PROBLEMS.filter((p) => p.status === 'da-duyet').length);
+    const hidden = PROBLEMS.filter((p) => p.status !== 'da-duyet').map((p) => p.id);
+    for (const id of [...hidden, 'khong-co-bai-nay']) {
+      await v.walk(`#/bai/${id}`);
+      assert.equal(await count(v, '.at-missing'), 1, id);
+    }
+  }],
+
+  ['mở thẳng từng trang, cả hai ngôn ngữ: đủ nội dung, không tải gì từ nơi khác', async (open) => {
+    await Promise.all(
+      /** @type {const} */ (['vi', 'en']).map(async (lang) => {
+        const v = await open({ lang });
+        for (const p of PROBLEMS) {
+          await v.page.goto(`${v.base('localhost')}?lang=${lang}#/bai/${p.id}`);
+          assert.equal(await text(v, 'h1'), lang === 'en' ? p.en.title : p.title);
+          assert.ok(await count(v, '.board'), p.id);
+          const away = await v.page.run(() => performance.getEntriesByType('resource').map((r) => r.name).filter((url) => !url.startsWith(location.origin)));
+          assert.deepEqual(away, [], p.id);
+          assert.deepEqual(v.page.errors, [], p.id);
+        }
+      }),
+    );
+  }],
+
+  ['mạng chậm: khung trang hiện trước, và không giật khi nội dung về', async (open) => {
+    const v = await open({ phone: true });
+    await v.page.send('Network.enable');
+    await v.page.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await v.page.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 1e6, uploadThroughput: 1e6 });
+    for (const path of ['#/', PILE, '#/may-nghi-the-nao']) {
+      await v.page.goto(`${v.base('localhost')}?lang=en${path}`);
+      const { early, shifts } = await v.page.run(async () => {
+        /** @type {{ value: number, what: string }[]} */
+        const found = [];
+        new PerformanceObserver((list) =>
+          list.getEntries().forEach((/** @type {any} */ e) => {
+            if (!e.hadRecentInput) found.push({ value: e.value, what: e.sources.map((/** @type {any} */ s) => s.node?.outerHTML?.slice(0, 70)).join(' | ') });
+          }),
+        ).observe({ type: 'layout-shift', buffered: true });
+        await new Promise((r) => setTimeout(r, 300));
+        const lastScript = Math.max(...performance.getEntriesByType('resource').filter((r) => r.name.endsWith('.js')).map((r) => /** @type {PerformanceResourceTiming} */ (r).responseEnd));
+        return { early: performance.getEntriesByName('first-contentful-paint')[0].startTime < lastScript, shifts: found };
+      });
+      assert.ok(early, `${path}: khung trang phải hiện trước khi mã về hết`);
+      const total = shifts.reduce((t, s) => t + s.value, 0);
+      assert.ok(total < 0.05, `${path}: giật ${total.toFixed(3)} (nên dưới 0.05): ${shifts.map((s) => `${s.value.toFixed(3)} ${s.what}`).join('; ')}`);
+    }
+  }],
+
+  ['đi đúng hết thì thắng máy mức khó và được điểm 10', async (open) => {
+    const v = await open({ path: PILE });
+    await playPile(v, right);
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+    assert.equal(await count(v, '.top-mark'), 1);
+    assert.equal(await count(v, '.advantage .pen'), 0, 'không có gì để khoanh');
+    await until(() => count(v, '.top-mark.writing'), 'bút đỏ viết điểm 10');
+  }],
+
+  ['hết ván: kết luận và vòng khoanh đỏ cùng nằm trong màn hình', async (open) => {
+    await Promise.all(
+      [{ width: 1280, height: 720 }, { phone: true }].map(async (look) => {
+        const v = await open(look);
+        await playPile(v, (n) => (n === 15 ? 1 : right(n)));
+        const seen = await v.page.run(() => {
+          const box = (/** @type {string} */ sel) => /** @type {Element} */ (document.querySelector(sel)).getBoundingClientRect();
+          return { top: box('.outcome').top, bottom: box('.advantage .pen').bottom, height: window.innerHeight };
+        });
+        assert.ok(seen.top >= 0 && seen.bottom <= seen.height, JSON.stringify(seen));
+        await until(() => count(v, '.advantage-box.writing'), 'bút đỏ khoanh nước sai');
+      }),
+    );
+  }],
+
+  ['thắng mức dễ sau khi đi sai: vẫn chỉ ra nước sai, không cho điểm 10', async (open) => {
+    const v = await open({ path: PILE });
+    await noLuck(v);
+    await v.press('Đổi cài đặt');
+    await v.press('Dễ');
+    await playPile(v, (n) => (n === 21 ? 2 : right(n)));
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng, nhưng có lúc đã để tuột thế thắng.');
+    assert.equal(await count(v, '.top-mark'), 0);
+    assert.equal(await count(v, '.advantage .pen'), 1, 'khoanh nước sai đầu tiên');
+    assert.ok((await text(v, '.verdict')).includes('Đi lại từ nước 1'));
+  }],
+
+  ['thua mà không đi sai: nói rõ, rồi mời đổi người đi trước', async (open) => {
+    const v = await open({ path: PILE });
+    await v.press('Đổi cài đặt');
+    await v.page.click('.setup .step');
+    assert.equal(await stonesLeft(v), 20);
+    await playPile(v, right);
+    assert.equal(await text(v, '.outcome'), 'Máy thắng, nhưng bạn không đi sai nước nào.');
+    await v.press('Để máy đi trước');
+    assert.ok((await stonesLeft(v)) < 20, 'máy đã đi nước đầu');
+    assert.ok((await text(v, '.setup-now')).includes('Máy đi trước'));
+    await playPile(v, right);
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+  }],
+
+  ['hai người cùng chơi: máy không chen vào, xem lại nói về từng người', async (open) => {
+    const v = await open({ path: PILE });
+    await v.press('Đổi cài đặt');
+    await v.press('Hai người');
+    await v.press('Bốc {n}', { n: 2 });
+    await sleep(700);
+    assert.equal(await stonesLeft(v), 19);
+    await playPile(v, right);
+    const said = await text(v, '.verdict');
+    assert.ok(said.startsWith('Người 2 thắng.'), said);
+    assert.ok(said.includes('Nước sai đầu tiên của Người 1: nước 1') && said.includes('Người 2 không đi sai nước nào.'), said);
+  }],
+
+  ['xem lại ván: chọn một nước đúng rồi thử đi thay đối thủ', async (open) => {
+    const v = await open({ path: PILE });
+    await playPile(v, right);
+    await v.page.click('.plies li:nth-child(3) button');
+    await v.press('Thử một nước của đối thủ');
+    await v.page.click('.viewer .take-btn:not(:disabled)');
+    assert.ok((await text(v, '.viewer')).startsWith('Đối thủ chọn bốc 1 viên. Máy đáp: bốc 3 viên'), await text(v, '.viewer'));
+    await v.press('Quay lại');
+    assert.ok((await text(v, '.view-head')).startsWith('Trước nước 3.'));
+  }],
+
+  ['bảng thắng/thua: hiện quy luật, áp vào một số bất kì', async (open) => {
+    const v = await open({ path: '#/bai/ts10-thai-nguyen-2012-c3b' });
+    await v.press('Hiện quy luật');
+    assert.ok((await text(v, '.rule')).startsWith('Bảng lặp lại với chu kì 31.'));
+    assert.ok((await text(v, '.apply-out')).includes('n = 2012') && (await text(v, '.apply-out')).includes('thế thắng'));
+    await v.page.run(() => /** @type {HTMLInputElement} */ (document.querySelector('.rule input')).select());
+    for (const digit of '2015') await v.page.key(digit);
+    await v.page.key('Enter');
+    assert.ok((await text(v, '.apply-out')).includes('n = 2015') && (await text(v, '.apply-out')).includes('thế thua'), await text(v, '.apply-out'));
+  }],
+
+  ['điện thoại: bảng rộng hơn khung thì kéo ngang được bằng phím mũi tên', async (open) => {
+    const v = await open({ path: '#/may-nghi-the-nao', phone: true });
+    const frame = () =>
+      v.page.run(() => {
+        const e = /** @type {HTMLElement} */ (document.querySelector('.table-view .scroll'));
+        return { stop: e.tabIndex === 0, left: e.scrollLeft };
+      });
+    assert.equal((await frame()).stop, false, 'bảng còn vừa khung thì phím Tab đi qua luôn');
+    await v.press('Hiện quy luật');
+    await until(async () => (await frame()).stop, 'khung nhận phím Tab');
+    await v.page.run(() => /** @type {HTMLElement} */ (document.querySelector('.table-view .scroll')).focus());
+    await v.page.key('ArrowRight');
+    await until(async () => (await frame()).left > 0, 'bảng kéo sang phải');
+  }],
+
+  ['tô màu bằng chuột: kéo để tô, kéo lại để xoá, phím số để đổi màu', async (open) => {
+    const v = await open({ path: RECT });
+    const at = await v.page.center('.gcell[data-r="0"][data-c="0"]');
+    const step = (await v.page.center('.gcell[data-r="0"][data-c="1"]')).x - at.x;
+    const across = [0, 0.5, 1, 1.5, 2].map((k) => ({ x: at.x + k * step, y: at.y }));
+    await v.page.drag(across);
+    assert.deepEqual(await firstRow(v, 4), ['c0', 'c0', 'c0', 'blank']);
+    await v.page.drag(across);
+    assert.deepEqual(await firstRow(v, 4), ['blank', 'blank', 'blank', 'blank']);
+    for (const type of ['mousePressed', 'mouseReleased']) await v.page.send('Input.dispatchMouseEvent', { type, ...at, button: 'right', clickCount: 1 });
+    assert.deepEqual(await firstRow(v, 1), ['blank'], 'chuột phải thì không tô');
+    await v.page.run(() => /** @type {SVGElement} */ (document.querySelector('.gcell')).focus());
+    await v.page.key('2');
+    await v.page.key('ArrowRight');
+    await v.page.key('Enter');
+    assert.deepEqual(await firstRow(v, 3), ['c1', 'c0', 'blank']);
+    await v.page.key('Backspace');
+    assert.deepEqual(await firstRow(v, 3), ['c1', 'blank', 'blank']);
+  }],
+
+  ['tô màu trên điện thoại: chạm là tô, vuốt dọc là cuộn trang', async (open) => {
+    const v = await open({ path: RECT, phone: true });
+    const at = await v.page.center('.gcell[data-r="0"][data-c="0"]');
+    const step = (await v.page.center('.gcell[data-r="0"][data-c="1"]')).x - at.x;
+    await v.page.drag([at], true);
+    assert.deepEqual(await firstRow(v, 3), ['c0', 'blank', 'blank'], 'chạm một ô');
+    const before = await v.page.run(() => window.scrollY);
+    const low = await v.page.center('.gcell[data-r="4"][data-c="2"]');
+    await v.page.drag([0, 10, 30, 60, 100, 150].map((dy) => ({ x: low.x, y: low.y - dy })), true);
+    assert.ok((await restingAt(v)).y > before + 60, 'vuốt dọc trên bảng vẫn cuộn được trang');
+    assert.equal(await count(v, '.gcell:not(.blank)'), 1, 'vuốt dọc không tô thêm ô nào');
+    const from = await v.page.center('.gcell[data-r="1"][data-c="0"]');
+    await v.page.drag([0, 0.5, 1, 1.5, 2].map((k) => ({ x: from.x + k * step, y: from.y })), true);
+    assert.equal(await count(v, '.gcell[data-r="1"]:not(.blank)'), 3, 'kéo ngang thì tô cả vệt');
+  }],
+
+  ['câu đố lan màu và đèn: cách tốt nhất được điểm 10, cách dài hơn thì không', async (open) => {
+    const v = await open({ path: '#/bai/hsg9-can-tho-2026-c7' });
+    for (const k of ['0-0', '2-2']) await v.page.click(`[data-k="${k}"]`);
+    await v.press('Chạy');
+    await appears(v, '.top-mark');
+    assert.equal(await text(v, '.status strong'), 'Cả bảng đỏ sau k = 2 bước.');
+
+    await v.walk('#/bai/hsg9-hue-2026-c6');
+    for (const k of [0, 4, 8, 12]) await v.page.click(`[data-k="${k}"]`);
+    assert.equal(await text(v, '.status strong'), 'Tới đích! Số lần bấm: 4.');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Làm lại');
+    for (const k of [0, 0, 0, 0, 4, 8, 12]) await v.page.click(`[data-k="${k}"]`);
+    assert.equal(await text(v, '.status strong'), 'Tới đích! Số lần bấm: 7.');
+    assert.equal(await count(v, '.top-mark'), 0);
+  }],
+
+  ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {
+    const v = await open({ path: '#/bai/hsg9-lai-chau-2025-c5b' });
+    for (const k of [0, 1, 2, 3]) await v.page.click(`[data-k="${k}"]`);
+    await v.press('Lật ({k}/{m})', { k: 4, m: 4 });
+    assert.equal(await count(v, '.coin.tails'), 4);
+    await v.press('Làm lại');
+    assert.equal(await count(v, '.coin.tails'), 0);
+
+    await v.walk('#/bai/hsg9-tuyen-quang-2026-c5');
+    await v.page.click('.sum-btn:not(:disabled)');
+    assert.equal(await text(v, '.status strong'), 'Số bước: 1.');
+    await v.press('Làm lại');
+    assert.equal(await text(v, '.status strong'), 'Số bước: 0.');
+
+    await v.walk('#/bai/hsg9-thai-nguyen-2026-b6');
+    const tiles = await count(v, '.num-tile');
+    for (const k of [0, 1]) await v.page.click(`[data-k="tile-${k}"]`);
+    assert.equal(await count(v, '.num-tile'), tiles - 1);
+    await v.press('Lùi một bước');
+    assert.equal(await count(v, '.num-tile'), tiles);
+
+    await v.walk('#/bai/hsg9-ninh-binh-2025-b5');
+    await v.page.click('.board .take-btn');
+    await appears(v, '.log li:nth-child(2)');
+    assert.equal(await count(v, '.board .num-tile'), 3, 'hai lần tách thì bảng có ba số');
+  }],
+];
+
+/* ── Chạy ─────────────────────────────────────────────────── */
+
+const started = Date.now();
+const cases = CASES.filter(([name]) => name.includes(ONLY));
+let failed = 0;
+await withSite(async (open) => {
+  await inParallel(cases, 3, async ([name, run]) => {
+    /** @type {Visitor[]} */
+    const visitors = [];
+    const at = Date.now();
+    let bad = '';
+    try {
+      await run(async (v = {}) => {
+        const visitor = await open(v);
+        visitors.push(visitor);
+        return visitor;
+      });
+      for (const v of visitors) assert.deepEqual(v.page.errors, [], 'trang có lỗi console');
+    } catch (e) {
+      bad = `\n    ${(e instanceof Error ? e.message : String(e)).trim().replaceAll('\n', '\n    ')}`;
+      failed++;
+    }
+    await Promise.all(visitors.map((v) => v.page.close()));
+    console.log(`${bad ? '✗' : '✓'} ${name} (${((Date.now() - at) / 1000).toFixed(1)} giây)${bad}`);
+  });
+});
+console.log(`\n${cases.length} ca, ${failed} ca hỏng, ${((Date.now() - started) / 1000).toFixed(0)} giây.`);
+process.exit(failed ? 1 : 0);

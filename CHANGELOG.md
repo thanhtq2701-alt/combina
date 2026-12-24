@@ -2,6 +2,19 @@
 
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
+## 24/12/2026 · Bản 1.0
+- Giao diện mới: trang như một cuốn vở ô ly, máy là người chấm bài cầm bút đỏ. Đi sai thì máy khoanh đỏ đúng nước đó. Không sai nước nào, hoặc giải câu đố bằng cách ngắn nhất, thì được điểm 10.
+- Hết ván, trang đưa bạn tới ngay kết luận và hình "Ai đang nắm thế thắng?": một đường kẻ cho thấy thế thắng ở tay ai sau từng nước, và nó đổi chủ ở đâu.
+- Chơi thử được một ván ngay trên trang chủ, chưa cần chọn bài.
+- Trang mới "Máy nghĩ thế nào": tự bấm để xem máy tính ngược từ cuối ván, tìm nước sai đầu tiên và chứng minh chu kì.
+- Bảng thắng/thua không lộ quy luật ngay nữa: bạn tự tìm trước, rồi bấm nút để các ô tự xếp thành cột.
+- Tô ba màu: giữ chuột hoặc ngón tay để tô cả vệt. Máy tô được tới bảng 10×10, bảng vuông lớn nhất còn tránh được hình chữ nhật cùng màu.
+- Trò chơi đổi dấu có hình tổng cả bảng leo dần tới trần.
+- Bản tối như bảng phấn xanh, tự bật theo cài đặt của máy bạn.
+- Chơi được hoàn toàn bằng bàn phím: phím mũi tên đi giữa các ô, và đi xong một nước vẫn đứng đúng chỗ cũ.
+- Trên điện thoại, danh sách bài gọn hơn và nút to hơn.
+- Sửa lỗi: thắng máy mức Dễ sau khi đã đi sai vẫn được khen như không sai; bấm vào chữ cạnh một nhóm nút làm đổi luôn lựa chọn; đổi ngôn ngữ rồi tải lại trang thì có khi quay về ngôn ngữ cũ.
+
 ## 22/12/2026
 - Bài mới từ đề thi: thay hai số tới khi còn một số (HSG tỉnh Thái Nguyên 2025–2026, Bài 6). Chọn hai số bất kì để thay, thử nhiều thứ tự xem số cuối cùng có đổi không; máy xét hết mọi thứ tự.
 - Bài mới từ đề thi: trò chơi đổi dấu (HSG tỉnh Tuyên Quang 2025–2026, vòng sơ loại, Câu 5). Đổi dấu các hàng, cột có tổng âm; thử kết thúc thật nhanh hoặc kéo thật dài, máy cho biết ít nhất và nhiều nhất bao nhiêu bước.

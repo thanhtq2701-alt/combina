@@ -10,6 +10,7 @@ export default {
   title: 'Trò chơi đổi dấu',
   blurb: 'Hàng hay cột nào có tổng âm thì được đổi dấu. Có thể đổi mãi không?',
   source: {
+    place: 'Tuyên Quang',
     exam: 'Đề thi chọn học sinh giỏi cấp tỉnh lớp 9 THCS, vòng thi sơ loại cấp cụm, Sở GD&ĐT Tuyên Quang, năm học 2025–2026, môn Toán',
     item: 'Câu 5 (2,0 điểm)',
     checked: 'ban-scan',
@@ -52,7 +53,7 @@ Let S₀ be the sum at the start. After k steps S ≥ S₀ + 2k, while S ≤ A, 
 
 **A warning.** Flipping a row can turn a column with a positive sum into one with a negative sum. So it is wrong to argue that "the number of negative rows and columns keeps going down". We need a quantity that always increases, and here it is S.
 
-On this page: press "Show the grid total" to see S go up at every step. Press "Computer checks all" to see how many steps the fastest and the slowest way take from the current grid.`,
+On this page: press "Show the grid total" to see S go up at every step. Press "Check every case" to see how many steps the fastest and the slowest way take from the current grid.`,
     source: {
       exam: 'Tuyên Quang provincial gifted-student contest for grade 9, preliminary cluster round, school year 2025–2026, Mathematics',
       item: 'Question 5 (2.0 points)',
