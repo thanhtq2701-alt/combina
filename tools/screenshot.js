@@ -120,6 +120,18 @@ const STATES = [
     for (const i of [1, 5]) await tap(v, '.board .ncell', i);
   }],
   ['may-to', 'thpt-lam-dong-2026-c5', (v) => v.press('Máy tô tiếp')],
+  ['pham-luat', 'thpt-can-tho-2025-c5', async (v) => {
+    for (const i of [1, 2]) await tap(v, '.board .bcell', i);
+  }],
+  ['du-hang', 'thpt-can-tho-2025-c5', async (v) => {
+    for (let k = 0; k < 7; k++) {
+      await v.press('Chỉ một hàng còn thiếu');
+      await v.press('Ghi hàng này');
+    }
+    await v.press('Đã đủ mọi hàng');
+    await v.press('Xếp theo ô cuối');
+    await v.press('Máy đếm tới 21 ô');
+  }],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

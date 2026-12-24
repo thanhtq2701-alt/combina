@@ -46,7 +46,7 @@ const TEXT = `
 const SHAPES = `
   edge/sheet edge/well accent/sheet accent/well lose/sheet lose/well lose/lose-soft lose/accent-soft pen/sheet pen/well
   sun-edge/sheet sun-edge/well sun-edge/sun-soft sun-edge/win-soft sun-edge/lose-soft accent/win-soft accent/lose-soft
-  stone-edge/well choc-edge/well poison-edge/well coin-edge/well tail-edge/well c0/sheet c2/sheet`;
+  stone-edge/well choc-edge/well poison-edge/well coin-edge/well tail-edge/well black/white c0/sheet c2/sheet`;
 
 describe('Độ tương phản của màu', () => {
   for (const [theme, colors] of /** @type {const} */ ([['bản sáng', light], ['bản tối', dark]]))

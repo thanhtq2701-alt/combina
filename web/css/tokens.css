@@ -94,6 +94,10 @@
   --on-c1: #2b2100;
   --on-c2: #ffffff;
 
+  /* Ô đen, ô trắng */
+  --black: #1b2436;
+  --white: #ffffff;
+
   /* Sỏi, sô-cô-la, đồng xu */
   --stone: #52637f;
   --stone-edge: #2f3d56;
@@ -155,6 +159,9 @@
     --on-c0: #2c0d03;
     --on-c1: #2b2100;
     --on-c2: #06152f;
+
+    --black: #050a08;
+    --white: #f2f6f3;
 
     --stone: #c5d2cc;
     --stone-edge: #8ea299;

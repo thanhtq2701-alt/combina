@@ -66,10 +66,11 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Replace two numbers until one is left](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-thai-nguyen-2026-b6) | Thái Nguyên, 2025–2026, Problem 6 | Replace a and b with ab/(a + b + 1). Does the order change the last number? |
 | [Replace two numbers by their difference](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lang-son-2026-c5) | Lạng Sơn, 2025–2026, Question 5 | Replace a and b with \|a − b\|. Why is the last number always odd? |
 | [Colour the numbers, avoid square differences](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-lam-dong-2026-c5) | Lâm Đồng, 2026–2027, Question 5 | Two numbers of one colour may not differ by 1, 4, 9, 16… How far can three colours go? |
+| [Colour 21 squares black and white](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-can-tho-2025-c5) | Cần Thơ, 2025–2026, Question 5 | No 2 black squares in a row, and no more than 2 white ones. How many colourings are there? |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 
-The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), and from a high-school exam that selects a province's team for the national olympiad (Lâm Đồng). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
+The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
 
 ## How the computer thinks
 

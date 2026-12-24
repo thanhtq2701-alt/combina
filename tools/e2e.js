@@ -477,6 +477,44 @@ const CASES = [
     assert.equal(await text(v, '.note'), 'Các số từ 1 đến 1 chưa sai đường: từ đó vẫn tô được tới 4.');
   }],
 
+  ['đếm hàng đen trắng: máy bắt hàng phạm luật, không nhận khi chưa đủ, tự tìm đủ 7 hàng thì được điểm 10', async (open) => {
+    const v = await open({ path: '#/bai/thpt-can-tho-2025-c5' });
+    /** Tô bàn thành hàng cho trước: 1 đen, 0 trắng. @param {string} word */
+    const paint = async (word) => {
+      for (const [i, x] of [...word].entries())
+        for (let t = 0; t < 2 && !(await count(v, `.board [data-k="b${i}"].${x === '1' ? 'black' : 'white'}`)); t++) await v.page.click(`.board [data-k="b${i}"]`);
+    };
+    await v.press('Ghi hàng này');
+    assert.match(await text(v, '.note'), /^Còn ô chưa tô/);
+    await paint('11000');
+    assert.equal(await text(v, '.status strong'), 'Có 2 ô đen liền nhau.');
+    assert.equal(await count(v, '.bcell.clash'), 2);
+    await v.press('Ghi hàng này');
+    assert.equal(await count(v, '.strip-list li'), 0);
+    const words = ['10101', '10100', '10010', '01010', '01001', '00101', '00100'];
+    for (const [i, word] of words.entries()) {
+      await paint(word);
+      await v.press('Đã đủ mọi hàng');
+      assert.match(await text(v, '.note'), /^Chưa đủ/, `mới có ${i} hàng`);
+      await v.press('Ghi hàng này');
+      assert.equal(await count(v, '.strip-list li'), i + 1);
+    }
+    await v.press('Ghi hàng này');
+    assert.equal(await count(v, '.strip-list li'), 7, 'ghi trùng thì không thêm');
+    await v.press('Đã đủ mọi hàng');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Máy đếm tới 21 ô');
+    assert.equal(await text(v, '.count-table .final .sum'), '616');
+    await v.press('Làm lại');
+    for (let k = 0; k < 7; k++) {
+      await v.press('Chỉ một hàng còn thiếu');
+      await v.press('Ghi hàng này');
+    }
+    await v.press('Đã đủ mọi hàng');
+    assert.match(await text(v, '.status strong'), /^Đủ rồi/);
+    assert.equal(await count(v, '.top-mark'), 0, 'có máy giúp thì chưa được điểm');
+  }],
+
   ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {
     const v = await open({ path: '#/bai/hsg9-lai-chau-2025-c5b' });
     for (const k of [0, 1, 2, 3]) await v.page.click(`[data-k="${k}"]`);
