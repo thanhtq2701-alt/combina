@@ -50,9 +50,10 @@ import laiChau2025 from './hsg9-lai-chau-2025-c5b.js';
 import tuyenQuang2026 from './hsg9-tuyen-quang-2026-c5.js';
 import thaiNguyen2026 from './hsg9-thai-nguyen-2026-b6.js';
 import langSon2026 from './hsg9-lang-son-2026-c5.js';
+import lamDong2026 from './thpt-lam-dong-2026-c5.js';
 
 /** @type {Problem[]} */
-export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiChau2025, tuyenQuang2026, thaiNguyen2026, langSon2026, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
+export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiChau2025, tuyenQuang2026, thaiNguyen2026, langSon2026, lamDong2026, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
 
 /**
  * Nguồn theo ngôn ngữ đang chọn: bản tiếng Anh của tên kì thi, số câu và ghi chú nằm ở p.en.source.

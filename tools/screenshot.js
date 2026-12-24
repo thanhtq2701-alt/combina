@@ -111,6 +111,15 @@ const STATES = [
     await v.press('Đánh dấu số lẻ');
     await v.press('Máy xét hết');
   }],
+  ['sai-duong', 'thpt-lam-dong-2026-c5', async (v) => {
+    for (const [i, times] of [1, 2, 1, 2, 3].entries()) for (let t = 0; t < times; t++) await tap(v, '.board .ncell', i);
+    await v.press('Hiện màu còn dùng được');
+    await v.press('Máy xem giúp');
+  }],
+  ['cung-mau', 'thpt-lam-dong-2026-c5', async (v) => {
+    for (const i of [1, 5]) await tap(v, '.board .ncell', i);
+  }],
+  ['may-to', 'thpt-lam-dong-2026-c5', (v) => v.press('Máy tô tiếp')],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

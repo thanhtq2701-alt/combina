@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 24/12/2026 · Bản 1.0
+- Bài mới từ đề thi, bài THPT đầu tiên: tô màu các số, tránh hiệu chính phương (chọn đội tuyển dự thi HSG quốc gia, Lâm Đồng 2026–2027, Câu 5). Tô các số từ 1 trở đi càng xa càng tốt; máy khoanh đỏ số đầu tiên tô sai đường.
 - Bài mới từ đề thi: thay hai số bằng hiệu của chúng (HSG tỉnh Lạng Sơn 2025–2026, Câu 5). Mỗi lần chơi cho ra một số cuối cùng; tìm đủ mọi số có thể có thì được điểm 10.
 - Mở trang lần đầu, trang tự chọn tiếng Việt hoặc tiếng Anh theo trình duyệt của bạn. Bấm nút ở đầu trang để đổi, và trang nhớ lựa chọn đó.
 - Giao diện mới: trang như một cuốn vở ô ly, máy là người chấm bài cầm bút đỏ. Đi sai thì máy khoanh đỏ đúng nước đó. Không sai nước nào, hoặc giải câu đố bằng cách ngắn nhất, thì được điểm 10.
