@@ -447,6 +447,36 @@ const CASES = [
     assert.equal(await count(v, '.top-mark'), 0, 'lùi lại thì đang chơi tiếp');
   }],
 
+  ['tô màu các số: máy khoanh số sai đường đầu tiên, tự tô tới 28 thì được điểm 10', async (open) => {
+    const v = await open({ path: '#/bai/thpt-lam-dong-2026-c5' });
+    /** Tô bằng bàn phím, bắt đầu từ số 1. @param {string} colours */
+    const type = async (colours) => {
+      await v.page.run(() => /** @type {SVGElement} */ (document.querySelector('.board [data-k="n1"]')).focus());
+      for (const [i, x] of [...colours].entries()) {
+        if (i) for (const key of i % 6 ? ['ArrowRight'] : ['ArrowDown', ...Array(5).fill('ArrowLeft')]) await v.page.key(key);
+        await v.page.key(String(Number(x) + 1));
+      }
+    };
+    await type('01012');
+    assert.equal(await text(v, '.status strong'), 'Đã tô liền từ 1 đến 5.');
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Số tô sai đường đầu tiên là 3\. Trước đó còn tô được tới 28;/);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    await v.press('Máy tô tiếp');
+    assert.match(await text(v, '.status strong'), /xa nhất có thể/);
+    assert.equal(await count(v, '.top-mark'), 0, 'máy tô thì người chơi chưa được điểm');
+    await v.press('Làm lại');
+    await type('0120101201202012120121201201');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Làm lại');
+    await v.press('2');
+    for (const n of [1, 5]) await v.page.click(`.board [data-k="n${n}"]`);
+    assert.equal((await text(v, '.status strong')).replaceAll('\u00a0', ' '), '1 và 5 cùng màu mà hơn kém nhau 4 = 2².');
+    assert.equal(await count(v, '.ncell.clash'), 2);
+    await v.press('Máy xem giúp');
+    assert.equal(await text(v, '.note'), 'Các số từ 1 đến 1 chưa sai đường: từ đó vẫn tô được tới 4.');
+  }],
+
   ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {
     const v = await open({ path: '#/bai/hsg9-lai-chau-2025-c5b' });
     for (const k of [0, 1, 2, 3]) await v.page.click(`[data-k="${k}"]`);

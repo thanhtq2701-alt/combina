@@ -32,6 +32,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Trò chơi đổi dấu | HSG cấp tỉnh lớp 9 Tuyên Quang 2025–2026, vòng sơ loại cấp cụm, Câu 5 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
 | Thay hai số tới khi còn một số | HSG cấp tỉnh lớp 9 Thái Nguyên 2025–2026, Bài 6 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
 | Thay hai số bằng hiệu của chúng | HSG cấp tỉnh lớp 9 THCS Lạng Sơn 2025–2026, Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
+| Tô màu các số, tránh hiệu chính phương | Chọn đội tuyển dự thi HSG quốc gia Lâm Đồng 2026–2027 (thi 15/9/2026), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -44,7 +45,9 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - HSG cấp tỉnh lớp 9 Lạng Sơn 2024–2025: bảng 8×8 điền các số từ 1 đến 8, hai ô chung cạnh hoặc chung góc nguyên tố cùng nhau; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2025/03/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2024-2025-so-gddt-lang-son.html
 - HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026: bảng 20×20 điền số nguyên, hai ô chung cạnh hơn kém nhau không quá 1; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2026/01/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-bac-ninh.html
 - HSG cấp tỉnh THCS Gia Lai 2025–2026: bảng 2026×2026, màu lan theo cách so các số trong hàng và cột; tìm số ô ban đầu ít nhất. Chưa mở PDF. https://thcs.toanmath.com/2026/03/de-chon-hoc-sinh-gioi-tinh-toan-thcs-nam-2025-2026-so-gddt-gia-lai.html
-- Mở rộng sang HSG lớp 10–12 và đề chọn đội tuyển tỉnh.
+- Chọn đội tuyển dự thi HSG quốc gia Cần Thơ 2025–2026 (khoá 22/8/2025), Câu 5: tô 21 ô đen trắng, không có 2 ô đen liền nhau, không quá 2 ô trắng liền nhau; đếm số cách (máy đếm được 616). Đã xem ảnh scan. Sẽ là bài đếm đầu tiên. https://toanmath.com/2025/08/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2025-2026-so-gddt-can-tho.html
+- Chọn đội tuyển dự thi HSG quốc gia Hà Tĩnh 2025–2026, ngày thi thứ hai: trò chơi trên bảng 8×8, một người đánh dấu ô, một người đặt domino. Ảnh scan chỉ có ngày thứ nhất, bài này mới thấy bản gõ lại nên chưa dùng được. https://toanmath.com/2025/09/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2025-2026-so-gddt-ha-tinh.html
+- Tìm thêm đề HSG lớp 10–12 và đề chọn đội tuyển tỉnh.
 
 ## Ý tưởng tiếp theo
 - Bộ máy đếm (bảng trên).

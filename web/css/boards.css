@@ -69,6 +69,20 @@ button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
 .found { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 7 5; }
 .colorgrid .corner { fill: none; stroke: var(--ink); stroke-width: 3.5; }
 
+/* ── Tô màu các số ── */
+.ncell rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 1; }
+.ncell text { text-anchor: middle; font-weight: 600; pointer-events: none; user-select: none; }
+.ncell .n { font-size: 20px; font-variant-numeric: tabular-nums; }
+.ncell .small { font-size: 13px; }
+.ncell.blank .small { fill: var(--muted); }
+.ncell:not(.blank) rect { fill: var(--fill); stroke: var(--ring); }
+.ncell:not(.blank) text { fill: var(--on); }
+.ncell.hit:hover rect { stroke: var(--accent); stroke-width: 3; }
+.ncell.clash rect { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 7 5; }
+.ncell.hit:focus-visible rect { stroke: var(--ink); stroke-width: 4; stroke-dasharray: none; }
+.numbers .pen { pointer-events: none; stroke-width: 4; }
+.numbers .pen.halo { stroke: var(--sheet); stroke-width: 10; }
+
 /* ── Lan màu ── */
 .scell rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 1; }
 .scell text { text-anchor: middle; font-size: 22px; font-weight: 600; pointer-events: none; }

@@ -42,10 +42,11 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Trò chơi đổi dấu](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-tuyen-quang-2026-c5) | Tuyên Quang, 2025–2026, Câu 5 | Hàng hay cột nào có tổng âm thì được đổi dấu. Có thể đổi mãi không? |
 | [Thay hai số tới khi còn một số](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-thai-nguyen-2026-b6) | Thái Nguyên, 2025–2026, Bài 6 | Thay a và b bằng ab/(a + b + 1). Thứ tự chọn có làm số cuối cùng khác đi không? |
 | [Thay hai số bằng hiệu của chúng](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-lang-son-2026-c5) | Lạng Sơn, 2025–2026, Câu 5 | Thay a và b bằng \|a − b\|. Vì sao số cuối cùng luôn lẻ? |
+| [Tô màu các số, tránh hiệu chính phương](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-lam-dong-2026-c5) | Lâm Đồng, 2026–2027, Câu 5 | Hai số cùng màu không được hơn kém nhau 1, 4, 9, 16… Với ba màu, tô được tới số mấy? |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 
-Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, và đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, và từ một đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
 
 ## Chạy trên máy nhà
 
