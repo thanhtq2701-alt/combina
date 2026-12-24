@@ -49,10 +49,19 @@ button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
 .num-tile.chosen { box-shadow: 0 0 0 3px var(--pen); }
 .num-tile.arriving { animation: pop .45s var(--ease) both; }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.num-tile.wide { min-width: 84px; min-height: 60px; font-size: 1.5rem; }
 .num-tile small { font-size: .78rem; font-weight: 400; color: var(--muted); }
 .arrow { color: var(--muted); font-size: 1.3rem; }
 .frac { display: inline-grid; justify-items: center; line-height: 1.12; font-size: .95em; }
 .frac span:first-child { padding: 0 3px 1px; border-bottom: 1.5px solid currentcolor; }
+
+/* ── Bảng thắng/thua của mọi cặp số (bớt đi một ước) ── */
+.pairs { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 480px; }
+.pairs > * { display: grid; place-items: center; aspect-ratio: 1; }
+.pair-no { font-size: .75rem; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pair { border-radius: 4px; background: var(--win-soft); }
+.pair.lose { background: var(--lose-soft); }
+.pair.lose::before { content: ''; width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--lose); }
 
 /* ── Thẻ số ── */
 .deck { justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; container-type: inline-size; }

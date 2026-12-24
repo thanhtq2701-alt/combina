@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { Solver } from '../web/js/core/solver.js';
 import { makeCandyGame } from '../web/js/games/candy.js';
 import { cards, cardsStart, partner } from '../web/js/games/cards.js';
+import { divisorGame } from '../web/js/games/divisor.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
@@ -635,6 +636,41 @@ const CASES = [
     assert.deepEqual(await lost(), [0, 7, 14, 21], 'đổi luật thì bảng về lại lúc chưa có số bị cấm');
     await v.press('Hiện quy luật');
     assert.ok((await text(v, '.rule')).startsWith('Bảng lặp lại với chu kì 7.'));
+  }],
+
+  ['bớt đi một ước: đi đúng hết thì được điểm 10, chơi được cặp số của đề, bảng xếp lại theo quy luật', async (open) => {
+    const v = await open({ path: '#/bai/ts10-ha-noi-2022-c5' });
+    const solver = new Solver(divisorGame);
+    /** Hai số đang có trên bảng. */
+    const now = () => v.page.run(() => [...document.querySelectorAll('.board .num-tile')].map((e) => Number(e.textContent)));
+    /** Đi đúng cho tới hết ván. */
+    const playRight = async () => {
+      while (!(await count(v, '.verdict'))) {
+        const m = solver.winningMoves(await now())[0];
+        await v.page.click(`.board [data-k="tile-${m.i}"]`);
+        await v.page.click(`.board [data-k="way-${m.d}"]`);
+        await appears(v, '.verdict, .board .take-btn:not(:disabled)');
+      }
+      assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+      assert.equal(await count(v, '.top-mark'), 1);
+    };
+    assert.deepEqual(await now(), [12, 7]);
+    await v.page.click('.board [data-k="tile-1"]');
+    assert.equal(await count(v, '.board .take-btn'), 2, '7 chỉ có hai ước');
+    await playRight();
+
+    await v.press('Đổi cài đặt');
+    await v.press('Đề thi: {a} và {b}', { a: 2022, b: 1981 });
+    assert.deepEqual(await now(), [2022, 1981]);
+    assert.equal(await v.page.run(() => [...document.querySelectorAll('.setup input')].map((e) => /** @type {HTMLInputElement} */ (e).value).join()), '2022,1981');
+    await playRight();
+
+    const row = () => v.page.run(() => [...document.querySelectorAll('.pairs .pair')].slice(0, 16).map((e) => (e.classList.contains('lose') ? 1 : 0)).join(''));
+    assert.equal(await row(), '1010101010101010');
+    await v.press('Hiện quy luật');
+    assert.equal(await row(), '1111111100000000', 'tám số lẻ dồn về một phía');
+    await v.press('Hiện quy luật');
+    assert.equal(await row(), '1010101010101010');
   }],
 
   ['trò chơi thẻ: mở đầu đúng rồi chép nước thì được điểm 10, sang bộ 99 thẻ chơi tiếp được', async (open) => {
