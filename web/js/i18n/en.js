@@ -87,6 +87,22 @@ export const EN = {
   'n = {n}: {verdict}': 'n = {n}: {verdict}',
   'Số viên sỏi': 'Number of stones',
 
+  // Bớt đi một ước
+  'trừ {a} đi {d} (còn {b})': 'subtract {d} from {a} ({b} left)',
+  'Trên bảng: {a} và {b}': 'On the board: {a} and {b}',
+  'Bắt đầu từ {a} và {b}': 'Starting from {a} and {b}',
+  'Số thứ nhất': 'First number',
+  'Số thứ hai': 'Second number',
+  'Đề thi: {a} và {b}': 'Exam: {a} and {b}',
+  'Bảng thắng thua của hai số từ 1 đến {N}': 'Winning and losing positions for two numbers from 1 to {N}',
+  'Hàng là số thứ nhất, cột là số thứ hai, từ 1 đến {N}. Ô có chấm là thế thua của người đến lượt. Bạn thấy quy luật gì không?':
+    'Rows are the first number and columns the second, from 1 to {N}. A dotted square is a losing position for the player to move. Can you see a pattern?',
+  'Thế thua là khi hai số chia hết cho cùng một luỹ thừa cao nhất của 2.': 'A position is losing when the highest power of 2 that divides each number is the same for both.',
+  'Bảng đã xếp lại: các số lẻ đứng trước, rồi tới các số chia hết cho 2 mà không chia hết cho 4, và cứ thế tiếp.':
+    'The table is now rearranged: odd numbers come first, then numbers divisible by 2 but not by 4, and so on.',
+  'Cặp {a} và {b}: {a} = {p} × {u}, còn {b} = {q} × {v}. Hai luỹ thừa {p} và {q} khác nhau nên người đi trước thắng.':
+    'The pair {a} and {b}: {a} = {p} × {u} and {b} = {q} × {v}. The powers {p} and {q} are different, so the first player wins.',
+
   // Bốc kẹo, không lặp số vừa bốc
   '{n} viên kẹo': 'Candies: {n}',
   'vừa bốc': 'just taken',

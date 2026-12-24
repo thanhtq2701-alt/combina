@@ -80,6 +80,13 @@ const STATES = [
     await choose(v, '.explore select', '3');
     await v.press('Hiện quy luật');
   }],
+  ['het-van', 'ts10-ha-noi-2022-c5', (v) => playOut(v, '.board .take-btn:not(:disabled)')],
+  ['de-thi', 'ts10-ha-noi-2022-c5', async (v) => {
+    await v.press('Đổi cài đặt');
+    await v.press('Đề thi: {a} và {b}', { a: 2022, b: 2023 });
+    await v.press('Gợi ý');
+    await v.press('Hiện quy luật');
+  }],
   ['hai-nguoi', 'chomp', async (v) => {
     await v.press('Đổi cài đặt');
     await v.press('Hai người');

@@ -39,14 +39,14 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Số lặp lại trên bảng 20×20 | HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026, Phần II, Câu 5, ý 2 | Ảnh scan đề chính thức (mã đề 194) · đã duyệt 24/12/2026. Đề hỏi 11 lần; trang chứng minh thêm luôn có số lặp ít nhất 20 lần, và 20 là tốt nhất |
 | Bốc kẹo, không lặp số vừa bốc | Tuyển sinh lớp 10 Hà Nội 2021–2022, môn Toán (chuyên Tin), thi 14/6/2021, Bài V | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Đề hỏi n = 7 và n = 22; trang chứng minh thêm người đi trước thua đúng khi n chia 13 dư 0 hoặc 7 |
 | Bật sáng cả tòa nhà | HSG cấp tỉnh lớp 12 Gia Lai 2021–2022, bảng A (thi 22/12/2021), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Hiểu dây nối là hai chiều (đề không nói rõ); dây một chiều thì có phản ví dụ 3 phòng |
+| Bớt đi một ước | Tuyển sinh lớp 10 Hà Nội 2022–2023, môn Toán (chuyên Tin), thi 20/6/2022, Bài V | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Đề hỏi (2022; 2023) và (2022; 1981); trang chứng minh thêm: hai số dương thì người đi trước thua đúng khi cả hai chia hết cho cùng một luỹ thừa cao nhất của 2 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
 Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
 ### Ứng viên tiếp theo
-Ba đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề có tên Sở và "Đề chính thức" (24/12/2026):
-- Hà Nội 2022–2023, chuyên Tin (20/6/2022), Bài V (1,0 điểm): hai số trên bảng, mỗi lượt bớt một số đi một ước của nó; hỏi cách thắng với (2022; 2023) và (2022; 1981). https://thcs.toanmath.com/2022/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-tin-nam-2022-2023-so-gddt-ha-noi.html
+Hai đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề có tên Sở và "Đề chính thức" (24/12/2026):
 - Hà Nội 2024–2025, chuyên Toán (10/6/2024), Câu V (1,0 điểm): bảng 6×6, tô trước k ô, ô kề ít nhất hai ô đỏ thì đỏ theo; tìm k nhỏ nhất. Gần giống bài lan màu Cần Thơ và Gia Lai. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-ha-noi.html
 - Sóc Trăng 2024–2025 (chuyên), Bài 7 (0,5 điểm): 2024 viên kẹo, mỗi lượt lấy 1 đến 4 viên. Bộ máy một đống làm được ngay, nhưng quá giống bài đã có. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-soc-trang.html
 
