@@ -3,6 +3,7 @@
 //
 // Dùng: npm run e2e [-- lọc-tên-ca]
 import assert from 'node:assert/strict';
+import { cards, cardsStart, partner } from '../web/js/games/cards.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { inParallel, sleep, until } from './browser.js';
 import { withSite, word } from './site.js';
@@ -85,6 +86,21 @@ async function playPile(v, take) {
 /** Nước đúng của trò bốc 1 đến 3; ở thế thua thì bốc 1. @param {number} n */
 const right = (n) => n % 4 || 1;
 
+/** Trò chơi thẻ: giữ một thẻ, bỏ thẻ liền kề, rồi đợi máy đáp. @param {Visitor} v @param {number} keep @param {number} drop */
+async function pickUp(v, keep, drop) {
+  for (const x of [keep, drop]) await v.page.click(`.board [data-k="c${x}"]`);
+  await appears(v, '.verdict, .board button.tcard');
+}
+
+/** Các nước đã đi trong trò chơi thẻ, đọc từ nhật kí dưới bàn. @param {Visitor} v @returns {Promise<{ keep: number, drop: number }[]>} */
+const cardLog = (v) =>
+  v.page.run(() =>
+    [...document.querySelectorAll('.log li')].map((li) => {
+      const [keep, drop] = (li.textContent?.match(/\d+/g) ?? []).map(Number);
+      return { keep, drop };
+    }),
+  );
+
 /** Máy chọn ngẫu nhiên giữa các nước ngang nhau; cố định lại để ca nào cũng ra cùng một ván. @param {Visitor} v */
 const noLuck = (v) => v.page.run(() => void (Math.random = () => 0));
 
@@ -92,6 +108,7 @@ const noLuck = (v) => v.page.run(() => void (Math.random = () => 0));
 
 const PILE = '#/bai/mot-dong';
 const RECT = '#/bai/hsg9-thanh-hoa-2025-c10';
+const CARDS = '#/bai/thpt-binh-phuoc-2023-c4';
 
 /** @type {[string, (open: Open) => Promise<void>][]} */
 const CASES = [
@@ -159,7 +176,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -513,6 +530,89 @@ const CASES = [
     await v.press('Đã đủ mọi hàng');
     assert.match(await text(v, '.status strong'), /^Đủ rồi/);
     assert.equal(await count(v, '.top-mark'), 0, 'có máy giúp thì chưa được điểm');
+  }],
+
+  ['trò chơi thẻ: mở đầu đúng rồi chép nước thì được điểm 10, sang bộ 99 thẻ chơi tiếp được', async (open) => {
+    const v = await open({ path: CARDS });
+    const say = () => text(v, '.board .deck-say');
+    await v.page.click('.board [data-k="c15"]');
+    assert.equal(await say(), 'Giữ 15. Giờ bấm thẻ liền kề muốn bỏ.');
+    assert.equal(await count(v, '.board .tcard.on'), 3, 'thẻ sắp giữ và hai thẻ bỏ được');
+    await v.page.click('.board [data-k="c15"]');
+    assert.equal(await count(v, '.board .tcard.on'), 0, 'bấm lại thì thôi chọn');
+    await pickUp(v, 15, 16);
+    await v.page.click('.board [data-k="c6"]');
+    assert.equal(await say(), 'Thẻ 6 bị cấm: 6 + 15 = 21, mà thẻ 15 đang có người giữ.');
+    assert.equal((await cardLog(v)).length, 2, 'bấm thẻ bị cấm thì không mất lượt');
+    await v.press('Hiện thẻ ghép đôi');
+    assert.equal(await text(v, '.board [data-k="c11"] small'), '→17');
+    while (!(await count(v, '.verdict'))) {
+      const last = (await cardLog(v)).at(-1);
+      assert.ok(last);
+      await pickUp(v, partner(20, last.keep), partner(20, last.drop));
+    }
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Chơi với đủ 99 thẻ như trong đề');
+    assert.equal(await count(v, '.verdict'), 0);
+    assert.equal(await count(v, '.board button.tcard'), 100);
+    assert.equal((await focused(v)).key, 'c1', 'tiêu điểm về bàn');
+    assert.ok((await text(v, '.explore .note')).startsWith('Nước mở đầu: giữ 95, bỏ 96'));
+    await pickUp(v, 95, 96);
+    assert.equal((await cardLog(v)).length, 2, 'máy đáp ở bộ 99 thẻ');
+  }],
+
+  ['trò chơi thẻ: xem lại ván đánh dấu nước đã đi và nước nên đi, danh sách kéo tới nước sai', async (open) => {
+    const v = await open({ path: CARDS });
+    await v.press('Đổi cài đặt');
+    await v.press('Hai người');
+    // Hai người cùng đi bừa tới hết ván: lần nào cũng nhặt cặp cuối danh sách.
+    let s = cardsStart(20);
+    for (let m = cards.moves(s).at(-1); m; m = cards.moves(s).at(-1)) {
+      await pickUp(v, m.keep, m.drop);
+      s = cards.play(s, m);
+    }
+    assert.ok((await text(v, '.verdict')).includes('Nước sai đầu tiên của Người 1: nước 1, chọn giữ 20 (bỏ 19); nên giữ 15 (bỏ 16)'), await text(v, '.verdict'));
+    assert.deepEqual([await count(v, '.viewer .tcard.chosen'), await count(v, '.viewer .tcard.good')], [2, 2]);
+    assert.equal(await text(v, '.board .deck-say'), 'Không còn cặp nào nhặt được.');
+    await v.page.run(() => /** @type {HTMLElement} */ ([...document.querySelectorAll('.advantage .touch')].at(-1)).dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await until(
+      () =>
+        v.page.run(() => {
+          const [list, item] = ['.plies', '.plies .sel'].map((sel) => /** @type {Element} */ (document.querySelector(sel)).getBoundingClientRect());
+          return item.top >= list.top && item.bottom <= list.bottom + 1;
+        }),
+      'danh sách kéo tới nước đang xem',
+    );
+  }],
+
+  ['trò chơi thẻ trên điện thoại: thẻ đủ to, phím mũi tên theo đúng hình, bàn rộng giữ nguyên chỗ đang xem', async (open) => {
+    const v = await open({ path: CARDS, phone: true });
+    const tile = await v.page.run(() => {
+      const b = /** @type {Element} */ (document.querySelector('.board .tcard')).getBoundingClientRect();
+      return Math.min(b.width, b.height);
+    });
+    assert.ok(tile >= 40, `thẻ ${tile}px`);
+    await v.page.run(() => /** @type {HTMLElement} */ (document.querySelector('.board [data-k="c1"]')).focus());
+    for (const [key, card] of [['ArrowRight', 'c20'], ['ArrowDown', 'c19'], ['ArrowLeft', 'c2'], ['ArrowUp', 'c1']]) {
+      await v.page.key(key);
+      assert.equal((await focused(v)).key, card, key);
+    }
+    await v.press('Đổi cài đặt');
+    await v.page.click('.setup .seg button', '1–100');
+    const frame = () =>
+      v.page.run(() => {
+        const box = /** @type {Element} */ (document.querySelector('.board .scroll'));
+        const [b, last] = [box.getBoundingClientRect(), document.querySelector('.board .tcard.last.keep')?.getBoundingClientRect()];
+        return { left: box.scrollLeft, room: box.scrollWidth - box.clientWidth, seen: Boolean(last && last.left >= b.left && last.right <= b.right) };
+      });
+    const { room } = await frame();
+    assert.ok(room > 50, 'bàn 99 thẻ rộng hơn màn hình');
+    await v.page.run((x) => void (/** @type {Element} */ (document.querySelector('.board .scroll')).scrollLeft = x), room);
+    for (const x of [45, 44]) await v.page.click(`.board [data-k="c${x}"]`);
+    assert.ok(Math.abs((await frame()).left - room) < 2, 'đi xong thì bàn không nhảy về đầu');
+    await appears(v, '.log li:nth-child(2)');
+    await until(async () => (await frame()).seen, 'bàn kéo tới nước máy vừa đi');
   }],
 
   ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {

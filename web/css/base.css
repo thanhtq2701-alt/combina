@@ -163,6 +163,7 @@ main:focus, main:focus-visible { outline: none; }
   .thumb { height: auto; min-height: 120px; padding: 12px; }
   .thumb svg { max-height: 100px; }
   .thumb .num-row, .thumb .signs { zoom: .52; }
+  .thumb .piece { zoom: .41; }
   .thumb-groups { flex-wrap: wrap; gap: 6px; }
   .thumb-groups svg { max-height: 42px; }
   .card-body { gap: 4px; padding: 12px 16px 14px; }

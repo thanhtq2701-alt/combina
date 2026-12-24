@@ -36,9 +36,9 @@ const place = (el) => [Number(el.getAttribute('data-r')), Number(el.getAttribute
 /**
  * Bàn nhiều ô chỉ là một điểm dừng của phím Tab; phím mũi tên đi giữa các ô.
  * @template {Element} E
- * @param {E} box @returns {E}
+ * @param {E} box @param {() => boolean} [turned] bàn đang được xếp xoay, hàng thành cột và cột thành hàng @returns {E}
  */
-export function arrowKeys(box) {
+export function arrowKeys(box, turned = () => false) {
   const cells = /** @type {SVGElement[]} */ ([...box.querySelectorAll('[data-r][tabindex]')]);
   /** @param {Element} [el] */
   const rove = (el) => cells.forEach((c) => c.setAttribute('tabindex', c === el ? '0' : '-1'));
@@ -49,10 +49,11 @@ export function arrowKeys(box) {
   });
   box.addEventListener('keydown', (ev) => {
     const e = /** @type {KeyboardEvent} */ (ev);
-    const dir = ARROWS[e.key];
+    const arrow = ARROWS[e.key];
     const from = cells.find((c) => c === document.activeElement);
-    if (!dir || !from) return;
+    if (!arrow || !from) return;
     e.preventDefault();
+    const dir = turned() ? [arrow[1], arrow[0]] : arrow;
     const [r, c] = place(from);
     let best = from;
     let least = Infinity;

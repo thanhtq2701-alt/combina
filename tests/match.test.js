@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Match } from '../web/js/core/match.js';
 import { Solver } from '../web/js/core/solver.js';
+import { cards, cardsStart } from '../web/js/games/cards.js';
 import { chomp, chompStart } from '../web/js/games/chomp.js';
 import { nim } from '../web/js/games/nim.js';
 import { makePileGame } from '../web/js/games/pile.js';
@@ -119,6 +120,7 @@ describe('Nước máy chọn', () => {
   machineTests('Nim', nim, [[3, 4, 5], [2, 4, 6], [1, 1]]);
   machineTests('Chomp', chomp, [chompStart(4, 5), chompStart(3, 3)]);
   machineTests('tách số', split, [[7], [10], [13]]);
+  machineTests('trò chơi thẻ', cards, [cardsStart(20), { n: 20, kept: [], dropped: [] }]);
 
   it('ở thế thua, mức Khó đi nước khó đáp nhất', () => {
     // Nim 1, 3, 5, 7 là thế thua. Mỗi nước đều có đáp án, nhưng số nước đáp đúng nhiều ít khác nhau.
