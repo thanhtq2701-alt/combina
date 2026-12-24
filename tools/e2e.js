@@ -4,7 +4,9 @@
 // Dùng: npm run e2e [-- lọc-tên-ca]
 import assert from 'node:assert/strict';
 import { cards, cardsStart, partner } from '../web/js/games/cards.js';
+import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
+import { provenStart } from '../web/js/puzzles/numberSpread.js';
 import { inParallel, sleep, until } from './browser.js';
 import { withSite, word } from './site.js';
 
@@ -176,7 +178,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -613,6 +615,39 @@ const CASES = [
     assert.ok(Math.abs((await frame()).left - room) < 2, 'đi xong thì bàn không nhảy về đầu');
     await appears(v, '.log li:nth-child(2)');
     await until(async () => (await frame()).seen, 'bàn kéo tới nước máy vừa đi');
+  }],
+
+  ['lan màu trên bảng số: kẹt thì giải thích, bớt dần ô tô trước tới khi còn một ô thì được điểm 10', async (open) => {
+    const v = await open({ path: '#/bai/hsg9-gia-lai-2026-c5' });
+    const key = provenStart(GIA_LAI);
+    const other = GIA_LAI.indexOf(16);
+    const cell = (/** @type {number} */ i) => `.board [data-k="${i}"]`;
+    const says = (/** @type {string} */ what) => until(async () => (await text(v, '.status strong')).startsWith(what), what);
+    await v.page.click(cell(other));
+    await v.press('Chạy');
+    await says('Màu dừng lại.');
+    assert.equal(await count(v, '.top-mark'), 0);
+    // Thêm ô đúng: đỏ hết nhưng thừa ô; bỏ ô thừa thì còn k = 1.
+    await v.page.click(cell(key));
+    await v.press('Chạy');
+    await says('Cả bảng đỏ! Số ô tô trước: k = 2.');
+    assert.equal(await count(v, '.top-mark'), 0);
+    await v.page.click(cell(other));
+    assert.ok((await text(v, '.status')).includes('Ít nhất bạn đã làm được: k = 2.'));
+    await v.press('Chạy');
+    await says('Cả bảng đỏ! Số ô tô trước: k = 1.');
+    assert.deepEqual([await count(v, '.top-mark'), await count(v, '.scell:not(.red):not(.seed)')], [1, 0]);
+    await v.press('Hiện số lớn nhất mỗi cột');
+    await v.press('Máy vét cạn');
+    assert.deepEqual([await count(v, '.scell.top'), await count(v, '.scell.good')], [4, 1]);
+    // Bảng khác: xoá sạch lượt cũ, vẫn chỉ có một ô đúng; bảng ngẫu nhiên thì ít nhất một.
+    await v.press('Bảng khác');
+    assert.deepEqual([await count(v, '.scell.seed'), await count(v, '.scell.top'), await count(v, '.scell.good')], [0, 0, 0]);
+    await v.press('Máy vét cạn');
+    assert.equal(await count(v, '.scell.good'), 1);
+    await v.press('Ngẫu nhiên');
+    await v.press('Máy vét cạn');
+    assert.ok((await count(v, '.scell.good')) >= 1);
   }],
 
   ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {

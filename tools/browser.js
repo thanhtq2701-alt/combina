@@ -93,19 +93,28 @@ export class Page {
   }
 
   /**
-   * Toạ độ giữa của phần tử đầu tiên khớp selector (và chữ, nếu có), sau khi cuộn tới nó.
+   * Toạ độ giữa của phần tử đầu tiên khớp selector (và chữ, nếu có), sau khi cuộn tới nó và nó đã đứng yên:
+   * hết ván thì trang tự cuộn mượt, bấm lúc nút còn đang trôi là bấm trượt.
    * @param {string} selector @param {string} [text] @returns {Promise<Point>}
    */
   async center(selector, text) {
     const at = await this.run(
-      (sel, txt) => {
-        const el = [...document.querySelectorAll(sel)].find((x) => !txt || x.textContent?.trim() === txt);
-        if (el) {
+      async (sel, txt) => {
+        const find = () => [...document.querySelectorAll(sel)].find((x) => !txt || x.textContent?.trim() === txt);
+        const STILL = 5;
+        let old = { x: NaN, y: NaN };
+        for (let frame = 0, same = 0; frame < 120 && same < STILL; frame++) {
+          const el = find();
+          if (!el) return null;
+          const seen = el.getBoundingClientRect();
+          if (seen.top < 0 || seen.bottom > innerHeight) el.scrollIntoView({ block: 'center', behavior: 'instant' });
           const b = el.getBoundingClientRect();
-          if (b.top < 0 || b.bottom > innerHeight) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const now = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+          same = now.x === old.x && now.y === old.y ? same + 1 : 0;
+          old = now;
+          await new Promise((next) => requestAnimationFrame(next));
         }
-        const b = el?.getBoundingClientRect();
-        return b && { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+        return old;
       },
       selector,
       text ?? null,

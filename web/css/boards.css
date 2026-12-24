@@ -149,7 +149,11 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 .scell.red rect { fill: var(--lose-soft); stroke: var(--c0); }
 .scell.red text { fill: var(--lose-ink); }
 .scell.seed rect { fill: var(--c0); stroke: var(--c0); }
-.scell.seed circle { fill: var(--on-c0); }
+.scell.seed circle, .scell.seed text { fill: var(--on-c0); }
+.scell .when { font-size: 14px; font-weight: 400; }
+/* Trên bảng số: số lớn nhất mỗi cột, và ô một mình lan được khắp bảng. */
+.scell.top rect { stroke: var(--accent); stroke-width: 4; }
+.scell.good rect { stroke: var(--sun-edge); stroke-width: 5; }
 .scell.hit:hover rect { stroke: var(--accent); stroke-width: 3; }
 .scell.hit:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
 .scell.arriving { animation: pop .4s var(--ease) both; }
