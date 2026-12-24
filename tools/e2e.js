@@ -3,6 +3,8 @@
 //
 // Dùng: npm run e2e [-- lọc-tên-ca]
 import assert from 'node:assert/strict';
+import { Solver } from '../web/js/core/solver.js';
+import { makeCandyGame } from '../web/js/games/candy.js';
 import { cards, cardsStart, partner } from '../web/js/games/cards.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
@@ -553,6 +555,41 @@ const CASES = [
     await v.press('Đã đủ mọi hàng');
     assert.match(await text(v, '.status strong'), /^Đủ rồi/);
     assert.equal(await count(v, '.top-mark'), 0, 'có máy giúp thì chưa được điểm');
+  }],
+
+  ['bốc kẹo: số vừa bốc bị khoá, đi đúng hết thì được điểm 10, đổi luật thì bảng thắng/thua đổi theo', async (open) => {
+    const v = await open({ path: '#/bai/ts10-ha-noi-2021-c5' });
+    const solver = new Solver(makeCandyGame(5));
+    /** Thế đang chơi, đọc từ hình và nút bị khoá. */
+    const now = () => v.page.run(() => ({ n: document.querySelectorAll('.board .candy:not(.leaving)').length, last: Number(document.querySelector('.board .take-btn.banned')?.getAttribute('data-k')?.slice(5) ?? 0) }));
+    assert.deepEqual(await now(), { n: 22, last: 0 });
+    let locked = 0;
+    while (!(await count(v, '.verdict'))) {
+      const s = await now();
+      // Kẹo còn ít hơn số vừa bốc thì không cần khoá: đằng nào cũng không bốc được.
+      if (s.last) {
+        locked++;
+        assert.equal(await v.page.run((k) => /** @type {HTMLButtonElement} */ (document.querySelector(`.board [data-k="take-${k}"]`)).disabled, s.last), true);
+        await v.page.run((i) => void [...document.querySelectorAll('.board .candy:not(.leaving)')].at(-i)?.dispatchEvent(new MouseEvent('click', { bubbles: true })), s.last);
+        assert.deepEqual(await now(), s, 'bấm thẳng vào kẹo cũng không bốc được số bị cấm');
+      }
+      await v.page.click(`.board [data-k="take-${solver.winningMoves(s)[0]}"]`);
+      await appears(v, '.verdict, .board .take-btn:not(:disabled)');
+    }
+    assert.ok(locked, 'có lúc nút của số máy vừa bốc bị khoá');
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    const lost = () => v.page.run(() => [...document.querySelectorAll('.wl-cell.lose b')].slice(0, 4).map((e) => Number(e.textContent)));
+    assert.deepEqual(await lost(), [0, 7, 13, 20]);
+    await choose(v, '.explore select', '3');
+    assert.deepEqual(await lost(), [0, 3, 6, 7]);
+    await v.press('Đổi cài đặt');
+    await choose(v, '.setup select', '6');
+    assert.equal(await count(v, '.board .take-btn'), 6);
+    assert.deepEqual(await lost(), [0, 7, 14, 21], 'đổi luật thì bảng về lại lúc chưa có số bị cấm');
+    await v.press('Hiện quy luật');
+    assert.ok((await text(v, '.rule')).startsWith('Bảng lặp lại với chu kì 7.'));
   }],
 
   ['trò chơi thẻ: mở đầu đúng rồi chép nước thì được điểm 10, sang bộ 99 thẻ chơi tiếp được', async (open) => {

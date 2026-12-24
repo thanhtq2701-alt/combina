@@ -1,4 +1,4 @@
-/* Bàn chơi: sỏi, Nim, Chomp, tách số, thẻ số, tô màu, lan màu, điền số, đèn, đồng xu, đổi dấu, thay hai số. */
+/* Bàn chơi: sỏi, kẹo, Nim, Chomp, tách số, thẻ số, tô màu, lan màu, điền số, đèn, đồng xu, đổi dấu, thay hai số. */
 
 svg text { font-family: var(--font); fill: var(--ink); }
 .hit { cursor: pointer; }
@@ -9,12 +9,14 @@ svg text { font-family: var(--font); fill: var(--ink); }
 .stone, .cell, .scell, .lamp, .coin, .gcell { transform-box: fill-box; transform-origin: center; }
 
 /* ── Sỏi ── */
-.stone circle { fill: var(--stone); stroke: var(--stone-edge); stroke-width: 1.5; transition: fill .14s ease-out; }
+.stone :is(circle, .body) { fill: var(--stone); stroke: var(--stone-edge); stroke-width: 1.5; stroke-linejoin: round; transition: fill .14s ease-out; }
+.candy :is(circle, .body) { fill: var(--candy); stroke: var(--candy-edge); }
 .stone .shine, .bulb + .shine { fill: var(--shine); pointer-events: none; }
 .hole { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
-.stone.take circle, .nim-cell.take .stone circle { fill: var(--accent); stroke: var(--accent-hover); }
-.stone.good circle { fill: var(--sun); stroke: var(--sun-edge); stroke-width: 2.5; }
-.stone.chosen circle { stroke: var(--pen); stroke-width: 4; }
+.stone.take :is(circle, .body), .nim-cell.take .stone circle { fill: var(--accent); stroke: var(--accent-hover); }
+.stone.good :is(circle, .body) { fill: var(--sun); stroke: var(--sun-edge); stroke-width: 2.5; }
+.stone.chosen :is(circle, .body) { stroke: var(--pen); stroke-width: 4; }
+.candy.chosen :is(circle, .body) { stroke-width: 3; }
 .stone.leaving { animation: leave .38s ease-in both; }
 @keyframes leave { to { opacity: 0; transform: translateY(-14px) scale(.86); } }
 

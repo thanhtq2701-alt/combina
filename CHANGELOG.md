@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 24/12/2026 · Bản 1.0
+- Bài mới từ đề thi, bài tuyển sinh lớp 10 đầu tiên: bốc kẹo, không lặp số vừa bốc (chuyên Tin, Hà Nội 2021–2022, Bài V). Số đối thủ vừa bốc thì bạn không được bốc lại, nên mẹo quen "bù cho đủ 6" có lúc hỏng; đổi số bị cấm trong bảng thắng/thua để tự tìm quy luật.
 - Bài mới từ đề thi: số lặp lại trên bảng 20×20 (HSG tỉnh Bắc Ninh 2025–2026, Phần II, Câu 5, ý 2). Điền kín bảng nhỏ sao cho hai ô cạnh nhau hơn kém không quá 1 mà không số nào lặp quá nhiều; máy khoanh đỏ số đầu tiên điền sai đường, và điền được cách ít lặp nhất thì được điểm 10.
 - Bài mới từ đề thi: màu lan trên bảng 2026×2026 (HSG tỉnh Gia Lai 2025–2026, Câu 5). Chọn vài ô tô trước rồi xem màu lan theo số lớn, số nhỏ; kẹt thì máy nói vì sao, và bớt được tới ít ô nhất thì được điểm 10.
 - Bài mới từ đề thi: trò chơi 99 tấm thẻ (lập đội tuyển dự thi HSG quốc gia, Bình Phước 2023–2024, Câu 4). Đấu với máy từ bộ 20 thẻ tới đủ 99 thẻ như trong đề; khi bí, bấm nút để thấy thẻ nào ghép đôi với thẻ nào.

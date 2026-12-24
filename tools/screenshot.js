@@ -70,6 +70,16 @@ const STATES = [
   }],
   ['quy-luat', 'mot-dong', (v) => v.press('Hiện quy luật')],
   ['quy-luat', 'ts10-hai-phong-2017', (v) => v.press('Hiện quy luật')],
+  ['dang-choi', 'ts10-ha-noi-2021-c5', async (v) => {
+    await v.press('Bốc {n}', { n: 2 });
+    await until(async () => v.page.run(() => document.querySelectorAll('.log li').length === 2), 'máy đáp');
+    await v.press('Gợi ý');
+  }],
+  ['het-van', 'ts10-ha-noi-2021-c5', (v) => playOut(v, '.board .take-btn:not(:disabled)')],
+  ['quy-luat', 'ts10-ha-noi-2021-c5', async (v) => {
+    await choose(v, '.explore select', '3');
+    await v.press('Hiện quy luật');
+  }],
   ['hai-nguoi', 'chomp', async (v) => {
     await v.press('Đổi cài đặt');
     await v.press('Hai người');

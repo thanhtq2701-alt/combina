@@ -37,12 +37,23 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Trò chơi 99 tấm thẻ | Lập đội tuyển dự thi HSG quốc gia THPT Bình Phước 2023–2024 (ngày thi thứ nhất 14/9/2023), Câu 4 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
 | Màu lan trên bảng 2026×2026 | HSG cấp tỉnh THCS Gia Lai 2025–2026 (thi 24/3/2026), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Chữ "tùy ý" trong đề được hiểu là tự chọn ô |
 | Số lặp lại trên bảng 20×20 | HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026, Phần II, Câu 5, ý 2 | Ảnh scan đề chính thức (mã đề 194) · đã duyệt 24/12/2026. Đề hỏi 11 lần; trang chứng minh thêm luôn có số lặp ít nhất 20 lần, và 20 là tốt nhất |
+| Bốc kẹo, không lặp số vừa bốc | Tuyển sinh lớp 10 Hà Nội 2021–2022, môn Toán (chuyên Tin), thi 14/6/2021, Bài V | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Đề hỏi n = 7 và n = 22; trang chứng minh thêm người đi trước thua đúng khi n chia 13 dư 0 hoặc 7 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
 Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
 ### Ứng viên tiếp theo
+Ba đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề có tên Sở và "Đề chính thức" (24/12/2026):
+- Hà Nội 2022–2023, chuyên Tin (20/6/2022), Bài V (1,0 điểm): hai số trên bảng, mỗi lượt bớt một số đi một ước của nó; hỏi cách thắng với (2022; 2023) và (2022; 1981). https://thcs.toanmath.com/2022/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-tin-nam-2022-2023-so-gddt-ha-noi.html
+- Hà Nội 2024–2025, chuyên Toán (10/6/2024), Câu V (1,0 điểm): bảng 6×6, tô trước k ô, ô kề ít nhất hai ô đỏ thì đỏ theo; tìm k nhỏ nhất. Gần giống bài lan màu Cần Thơ và Gia Lai. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-ha-noi.html
+- Sóc Trăng 2024–2025 (chuyên), Bài 7 (0,5 điểm): 2024 viên kẹo, mỗi lượt lấy 1 đến 4 viên. Bộ máy một đống làm được ngay, nhưng quá giống bài đã có. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-soc-trang.html
+
+Chưa thấy tờ đề, cần tìm: Hà Nội 2023–2024 (hai túi kẹo 18 và 21 viên; ảnh trên trang là đề chuyên Toán, không có bài này, có lẽ thuộc đề chuyên Tin) và Huế 2026–2027 (2n chồng vở, bỏ k chồng rồi tách k chồng).
+
+- HSG cấp tỉnh lớp 12 Gia Lai 2021–2022, bảng A (thi 22/12/2021), Câu 5 (3,0 điểm): mỗi phòng có một đèn và một công tắc; bấm công tắc thì đổi đèn phòng đó và các phòng được nối với nó; chứng minh từ tắt hết luôn làm sáng hết được. Đã xem ảnh scan trang đề có tên Sở và "Đề thi chính thức" (24/12/2026). Máy xét mọi cách nối tới 6 phòng: luôn được. Phải hiểu nối là hai chiều: nối một chiều thì có phản ví dụ từ 3 phòng. https://toanmath.com/2021/12/de-thi-chon-hoc-sinh-gioi-toan-12-cap-tinh-nam-2021-2022-so-gddt-gia-lai.html
+- Chọn đội tuyển dự thi HSG quốc gia Hà Tĩnh 2022–2023, ngày thứ nhất 22/9/2022, Bài 4 (5 điểm): m bi đen, n bi trắng trong m + n hộp; mỗi bước đẩy một bi đen sang phải và một bi trắng sang trái, hai hộp cách nhau một số chẵn; hỏi khi nào đổi chỗ được hai màu. Đã xem ảnh scan trang đề có "Đề thi chính thức" (24/12/2026). Máy thử với m tới 4, n tới 5: được đúng khi m · n chẵn (chưa chứng minh). https://toanmath.com/2022/09/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-nam-2022-2023-so-gddt-ha-tinh.html
+- Lập đội tuyển dự thi HSG quốc gia Tiền Giang 2024–2025 (17/9/2024), Bài 4 (5,0 điểm): bảng 10×10 viết mỗi chữ số 10 lần; có thể để mỗi hàng, mỗi cột có không quá bốn chữ số khác nhau không, và chứng minh luôn có hàng hoặc cột có ít nhất bốn. Đã xem ảnh scan trang đề có "Đề chính thức" (24/12/2026). https://toanmath.com/2024/09/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2024-2025-so-gddt-tien-giang.html
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.
 - HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
 - HSG THCS cấp tỉnh Sóc Trăng 2024–2025, Bài 5b: 2026 thẻ số, tổng chẵn thì thắng. Cũng mới có file chữ.

@@ -23,6 +23,28 @@ const R = 15.5;
 const MAX_DRAWN = 150;
 
 /**
+ * Thứ nằm trong đống: cách vẽ một viên quanh tâm (x, y), cỡ của chỗ trống khi viên đó đã bốc, và lời tả cả đống.
+ * @typedef {{ draw: (x: number, y: number, state: string) => SVGElement, hole: number, label: (n: number) => string }} Piece
+ */
+
+/** @type {Piece} */
+const STONE = { draw: (x, y, state) => stone(x, y, R, state), hole: R - 1, label: (n) => tr('{n} viên sỏi', { n }) };
+
+/** Viên kẹo gói giấy: thân tròn, hai đầu giấy xoè ra. @type {Piece} */
+export const CANDY = {
+  draw: (x, y, state) =>
+    s(
+      'g',
+      { class: cls('stone', 'candy', state) },
+      ...[-1, 1].map((d) => s('path', { d: `M${x + d * 9} ${y}L${x + d * 18} ${y - 8.5}Q${x + d * 15} ${y} ${x + d * 18} ${y + 8.5}Z`, class: 'body' })),
+      s('circle', { cx: x, cy: y, r: 11 }),
+      s('ellipse', { cx: x - 3, cy: y - 4.6, rx: 4.2, ry: 2.2, class: 'shine' }),
+    ),
+  hole: 10,
+  label: (n) => tr('{n} viên kẹo', { n }),
+};
+
+/**
  * Cách xếp đống sỏi: vị trí của từng viên, theo thứ tự ngược với thứ tự bốc (viên cuối danh sách được bốc trước).
  * @typedef {(total: number) => { w: number, h: number, at: { x: number, y: number }[] }} Layout
  */
@@ -44,34 +66,46 @@ export const triangle = (total) => {
 /**
  * Hình đống sỏi: n viên còn lại, và chỗ trống của các viên đã bốc.
  * @param {number} n @param {number} [total] @param {Layout} [layout] @param {(i: number) => string} [state] lớp CSS thêm cho viên thứ i
+ * @param {Piece} [piece]
  */
-export function stonesSvg(n, total = n, layout = rowsOfTen, state = () => '') {
+export function stonesSvg(n, total = n, layout = rowsOfTen, state = () => '', piece = STONE) {
   const shown = Math.min(total, MAX_DRAWN);
   const left = Math.min(n, shown);
   const { w, h: height, at } = layout(shown);
-  const svg = svgBox('svg', w, height, 1, { class: 'stones', role: 'img', 'aria-label': tr('{n} viên sỏi', { n }) });
+  const svg = svgBox('svg', w, height, 1, { class: 'stones', role: 'img', 'aria-label': piece.label(n) });
   at.forEach(({ x, y }, i) => {
-    if (i >= left) svg.append(s('circle', { cx: x, cy: y, r: R - 1, class: 'hole' }));
+    if (i >= left) svg.append(s('circle', { cx: x, cy: y, r: piece.hole, class: 'hole' }));
     const extra = state(i);
-    if (i < left || extra) svg.append(stone(x, y, R, extra));
+    if (i < left || extra) svg.append(piece.draw(x, y, extra));
   });
   return svg;
 }
 
 /**
- * Bàn một đống: hình đống sỏi và một nút cho mỗi số viên được bốc. Bấm thẳng vào sỏi cũng được.
- * @param {number[]} S @param {() => number} full số viên lúc đầu, để giữ chỗ trống của sỏi đã bốc @param {Layout} [layout]
- * @returns {Board<number, number>}
+ * Bàn một đống sỏi, thế là số viên còn lại.
+ * @param {number[]} S @param {() => number} full @param {Layout} [layout] @returns {Board<number, number>}
  */
-export function pileBoard(S, full, layout = rowsOfTen) {
+export const pileBoard = (S, full, layout) => takeBoard(S, { full, layout, read: (n) => ({ n, banned: 0 }) });
+
+/**
+ * Bàn bốc từ một đống: hình cả đống và một nút cho mỗi số viên được bốc. Bấm thẳng vào hình cũng được.
+ * @template St
+ * @param {number[]} S
+ * @param {{ full: () => number, read: (s: St) => { n: number, banned: number }, layout?: Layout, piece?: Piece }} opt
+ *   full: số viên lúc đầu, để giữ chỗ trống của viên đã bốc; read: đọc từ thế chơi số viên còn lại và số đang bị cấm bốc (0 là không có)
+ * @returns {Board<St, number>}
+ */
+export function takeBoard(S, { full, read, layout = rowsOfTen, piece = STONE }) {
   return {
-    render(n, o) {
+    render(state, o) {
+      const { n, banned } = read(state);
       const total = Math.max(n, full());
       const left = Math.min(n, total, MAX_DRAWN);
       const good = o.highlight?.length ? Math.min(...o.highlight) : 0;
       const gone = o.last?.move ?? 0;
       const svg = stonesSvg(n, total, layout, (i) =>
         cls(i < left && i >= left - good && 'good', i < left && o.chosen !== undefined && i >= left - o.chosen && 'chosen', o.fresh && i >= left && i < left + gone && 'leaving'),
+        piece,
       );
       const pic = h('div', { class: 'pic' }, svg);
       const note = total > MAX_DRAWN ? h('p', { class: 'src' }, tr('{n} viên (hình chỉ vẽ {max} viên)', { n, max: MAX_DRAWN })) : null;
@@ -83,7 +117,7 @@ export function pileBoard(S, full, layout = rowsOfTen) {
       if (move)
         stones.forEach((el, i) => {
           const k = left - i;
-          if (!S.includes(k)) return;
+          if (!S.includes(k) || k === banned) return;
           el.classList.add('hit');
           el.addEventListener('click', () => move(k));
           el.addEventListener('pointerenter', () => preview(k));
@@ -92,8 +126,9 @@ export function pileBoard(S, full, layout = rowsOfTen) {
       const buttons = S.map((k) => {
         const b = h(
           'button',
-          { type: 'button', class: cls('take-btn', o.highlight?.includes(k) && 'good'), 'data-k': `take-${k}`, disabled: !move || k > n, onclick: () => move?.(k) },
-          tr('Bốc {n}', { n: k }),
+          { type: 'button', class: cls('take-btn', o.highlight?.includes(k) && 'good', k === banned && 'banned'), 'data-k': `take-${k}`, disabled: !move || k > n || k === banned, onclick: () => move?.(k) },
+          k === banned ? h('s', {}, tr('Bốc {n}', { n: k })) : tr('Bốc {n}', { n: k }),
+          k === banned ? h('small', {}, tr('vừa bốc')) : null,
         );
         for (const type of ['pointerenter', 'focus']) b.addEventListener(type, () => preview(k));
         for (const type of ['pointerleave', 'blur']) b.addEventListener(type, () => preview(0));
