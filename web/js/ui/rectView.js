@@ -2,6 +2,7 @@ import { countingBound, emptyGrid, findRects, freeGrid, largestFirst } from '../
 import { btn, clear, field, h, noteBox, press, s, segmented, selectBox, svgBox } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
 import { arrowKeys, keepFocus } from './keys.js';
+import { paintable } from './paint.js';
 import { topMark } from './redPen.js';
 
 /** @typedef {import('../puzzles/rectangle.js').Grid} Grid */
@@ -66,10 +67,6 @@ export function mountRectPuzzle(root, opt) {
   let grid = emptyGrid(size, size);
   let which = 0;
   let counting = false;
-  /** Màu đang quét khi giữ chuột hoặc ngón tay; null là không quét. @type {number | null} */
-  let brush = null;
-  /** Ô vừa chạm ngón tay và chỗ chạm, chưa tô: người dùng có thể chỉ định kéo trang. @type {(Spot & { x: number, y: number }) | null} */
-  let touched = null;
   let svg = gridSvg(grid);
 
   const status = h('div', { class: 'status', 'aria-live': 'polite' });
@@ -110,63 +107,9 @@ export function mountRectPuzzle(root, opt) {
       cell.setAttribute('role', 'button');
       relabel(cell);
     });
-    svg.addEventListener('pointerdown', (ev) => {
-      const e = /** @type {PointerEvent} */ (ev);
-      const at = cellUnder(e);
-      if (!at || e.button) return; // chỉ chuột trái, ngón tay hoặc đầu bút
-      svg.setPointerCapture(e.pointerId);
-      brush = grid[at.r][at.c] === color ? -1 : color;
-      if (e.pointerType === 'touch') touched = { ...at, x: e.clientX, y: e.clientY };
-      else paint(at, brush);
-    });
-    svg.addEventListener('pointermove', (ev) => {
-      const e = /** @type {PointerEvent} */ (ev);
-      const at = brush === null ? null : cellUnder(e);
-      if (!at || at.el === touched?.el) return;
-      // Ngón tay đi dọc nhiều hơn đi ngang là đang kéo trang; trình duyệt sẽ giành cú chạm này ngay sau đó.
-      if (touched && Math.abs(e.clientY - touched.y) >= Math.abs(e.clientX - touched.x)) return;
-      paintTouched();
-      if (brush !== null) paint(at, brush);
-    });
-    svg.addEventListener('pointerup', () => {
-      paintTouched();
-      brush = null;
-    });
-    // Trình duyệt đã dùng cú chạm này để kéo trang.
-    svg.addEventListener('pointercancel', () => (brush = touched = null));
-    // Trình đọc màn hình gửi click không kèm con trỏ (detail = 0); click thật thì pointerdown đã xử lí.
-    svg.addEventListener('click', (e) => {
-      const at = spot(/** @type {Element} */ (e.target));
-      if (at && /** @type {MouseEvent} */ (e).detail === 0) toggle(at);
-    });
-    svg.addEventListener('keydown', (e) => {
-      const { key } = /** @type {KeyboardEvent} */ (e);
-      const at = spot(document.activeElement);
-      if (!at) return;
-      if (key === 'Enter' || key === ' ') toggle(at);
-      else if (/^[1-3]$/.test(key)) paint(at, Number(key) - 1);
-      else if (key === 'Backspace' || key === 'Delete') paint(at, -1);
-      else return;
-      e.preventDefault();
-    });
+    paintable(svg, { pick: ({ r, c }) => (grid[r][c] === color ? -1 : color), paint, digit: (d) => (COLORS[d - 1] ? d - 1 : undefined), blank: -1 });
     clear(board, h('div', { class: 'pic' }, arrowKeys(svg)));
     draw();
-  }
-
-  /** @typedef {{ r: number, c: number, el: Element }} Spot */
-  /** @param {Element | null} el @returns {Spot | null} */
-  const spot = (el) => {
-    const cell = el?.closest('.gcell');
-    return cell && svg.contains(cell) ? { r: Number(cell.getAttribute('data-r')), c: Number(cell.getAttribute('data-c')), el: cell } : null;
-  };
-  /** @param {PointerEvent} e */
-  const cellUnder = (e) => spot(document.elementFromPoint(e.clientX, e.clientY));
-  /** @param {Spot} at */
-  const toggle = (at) => paint(at, grid[at.r][at.c] === color ? -1 : color);
-
-  function paintTouched() {
-    if (touched && brush !== null) paint(touched, brush);
-    touched = null;
   }
 
   /** @param {Element} cell */
@@ -176,7 +119,7 @@ export function mountRectPuzzle(root, opt) {
     cell.setAttribute('aria-label', tr('Ô hàng {r}, cột {c}: {color}', { r: r + 1, c: c + 1, color: x >= 0 ? COLORS[x].name() : tr('chưa tô') }));
   }
 
-  /** @param {Spot} at @param {number} x */
+  /** @param {import('./paint.js').Spot} at @param {number} x */
   function paint({ r, c, el }, x) {
     if (grid[r][c] === x) return;
     grid[r][c] = x;

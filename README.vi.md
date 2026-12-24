@@ -46,6 +46,7 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Tô 21 ô đen trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-can-tho-2025-c5) | Cần Thơ, 2025–2026, Câu 5 | Không có 2 ô đen liền nhau, không quá 2 ô trắng liền nhau. Có bao nhiêu cách tô? |
 | [Trò chơi 99 tấm thẻ](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-binh-phuoc-2023-c4) | Bình Phước, 2023–2024, Câu 4 | Mỗi lượt nhặt hai thẻ liên tiếp, giữ một, bỏ một. Ai phạm vào tổng 101 thì thua. |
 | [Màu lan trên bảng 2026×2026](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-gia-lai-2026-c5) | Gia Lai, 2025–2026, Câu 5 | Màu lan theo số lớn, số nhỏ. Cần tô trước ít nhất mấy ô để cả bảng đỏ? |
+| [Số lặp lại trên bảng 20×20](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-bac-ninh-2026-c5-2) | Bắc Ninh, 2025–2026, Phần II, Câu 5, ý 2 | Hai ô kề nhau hơn kém không quá 1. Làm sao để không số nào lặp lại quá nhiều? |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 

@@ -213,8 +213,14 @@ export async function launch() {
     kill();
     await Promise.race([new Promise((r) => (proc.exitCode === null ? proc.once('exit', r) : r(0))), sleep(3000)]);
     process.off('exit', kill);
-    // Windows giữ khoá file thêm một lúc sau khi trình duyệt tắt.
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    // Windows giữ khoá file thêm một lúc sau khi trình duyệt tắt. Quá 5 giây vẫn khoá thì để lại trong thư mục tạm của máy.
+    for (let i = 0; i < 25; i++) {
+      try {
+        return rmSync(profile, { recursive: true, force: true });
+      } catch {
+        await sleep(200);
+      }
+    }
   }
 
   try {

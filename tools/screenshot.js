@@ -37,6 +37,15 @@ async function pickUp(v) {
   await tap(v, '.board .tcard.on.drop');
 }
 
+/** Điền số theo bậc: rows là các hàng của bảng, dấu chấm là để trống, ô cho sẵn thì bỏ qua. @param {Visitor} v @param {string} rows */
+async function fillIn(v, rows) {
+  for (const [i, x] of [...rows.replaceAll(' ', '')].entries()) {
+    if (x === '.') continue;
+    await tap(v, '.scale button', Number(x) - 1);
+    await tap(v, '.board .tcell', i);
+  }
+}
+
 /** @param {Visitor} v @param {string} selector @param {string} value */
 const choose = (v, selector, value) =>
   v.page.run(
@@ -174,6 +183,25 @@ const STATES = [
     await until(() => v.page.run(() => !document.querySelector('.actions .btn:disabled')), 'màu lan xong');
     await v.press('Máy vét cạn');
   }],
+  ['pham-luat', 'hsg9-bac-ninh-2026-c5-2', (v) => fillIn(v, '.24. .1.. ..3. ....')],
+  ['sai-duong', 'hsg9-bac-ninh-2026-c5-2', async (v) => {
+    await fillIn(v, '.22. 233. .33. ....');
+    await v.press('Máy xem giúp');
+  }],
+  ['chua-tot', 'hsg9-bac-ninh-2026-c5-2', async (v) => {
+    await fillIn(v, '.22. 2334 2334 .44.');
+    await v.press('Số nào phải lặp?');
+  }],
+  ['xong', 'hsg9-bac-ninh-2026-c5-2', async (v) => {
+    await fillIn(v, '.22. 1234 2345 .45.');
+    await v.press('Số nào phải lặp?');
+  }],
+  ['bang-5x5', 'hsg9-bac-ninh-2026-c5-2', async (v) => {
+    await choose(v, '.play select', '5');
+    await v.press('Khó');
+    await v.press('Máy điền tiếp');
+  }],
+  ['bang-20x20', 'hsg9-bac-ninh-2026-c5-2', (v) => v.press('Xem bảng 20×20')],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 
