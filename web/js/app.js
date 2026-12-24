@@ -1,6 +1,6 @@
 import { PROBLEMS } from './problems/index.js';
 import { clear, h } from './lib/dom.js';
-import { getLang, setLang, tr } from './lib/i18n.js';
+import { getLang, pickLang, setLang, tr } from './lib/i18n.js';
 import { homePage } from './pages/home.js';
 import { SOURCE_URL, howPage } from './pages/how.js';
 import { failedPage, missingPage } from './pages/messages.js';
@@ -34,7 +34,7 @@ const main = /** @type {HTMLElement} */ (document.getElementById('main'));
 
 /* ── Ngôn ngữ ─────────────────────────────────────────────── */
 
-/** Ngôn ngữ lúc mở trang: ?lang=en|vi trên địa chỉ, rồi lựa chọn đã lưu, mặc định tiếng Việt. */
+/** Chọn ngôn ngữ lúc mở trang (pickLang). Chỉ lưu khi người xem tự chọn; đoán theo trình duyệt thì không lưu. */
 function initLang() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
   let saved = null;
@@ -43,8 +43,8 @@ function initLang() {
   } catch {
     // Trình duyệt chặn lưu trữ: vẫn chạy, chỉ không nhớ lựa chọn.
   }
-  setLang(fromUrl ?? saved ?? 'vi');
-  if (fromUrl) saveLang();
+  setLang(pickLang(fromUrl, saved, navigator.languages ?? []));
+  if (fromUrl === getLang()) saveLang();
 }
 
 function saveLang() {

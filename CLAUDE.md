@@ -22,7 +22,7 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 - Thêm file JS (trừ file bài) thì thêm dòng `modulepreload` tương ứng vào `web/index.html`; `tests/site.test.js` báo dòng thiếu hoặc thừa.
 
 ## Hai ngôn ngữ
-- Giao diện có tiếng Việt (mặc định) và tiếng Anh; nút đổi ngôn ngữ ở đầu trang. Lựa chọn lấy từ `?lang=en|vi` trên địa chỉ, rồi từ localStorage `combina.lang`.
+- Giao diện có tiếng Việt (bản gốc) và tiếng Anh; nút đổi ngôn ngữ ở đầu trang. Lựa chọn lấy từ `?lang=en|vi` trên địa chỉ, rồi localStorage `combina.lang`, rồi ngôn ngữ trình duyệt: có tiếng Việt thì tiếng Việt, không thì tiếng Anh (`pickLang()`). Đoán theo trình duyệt thì không lưu.
 - Câu tiếng Việt là khoá dịch: trong JS bọc `tr('câu')` (`web/js/lib/i18n.js`), rồi thêm bản tiếng Anh vào `web/js/i18n/en.js`. Không ghép câu từ nhiều mảnh; dùng `{tên}` để chèn. Tránh câu tiếng Anh phụ thuộc số ít/số nhiều ("Stones: {n}" thay vì "{n} stones").
 - Nội dung bài (tên, đề, lời giải, nguồn) có bản tiếng Anh trong khối `en: {…}` của từng file bài; lấy ra bằng `loc()` và `sourceOf()`.
 - `tests/i18n.test.js` báo câu thiếu/thừa, chỗ `{tên}` lệch, chữ tiếng Việt chưa bọc `tr()`, và bài thiếu bản tiếng Anh. Dòng cố ý giữ nguyên chữ (tên ngôn ngữ, lỗi cho lập trình viên) ghi chú `// không dịch`.

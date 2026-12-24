@@ -1,5 +1,5 @@
 /**
- * Hai ngôn ngữ: tiếng Việt (mặc định) và tiếng Anh.
+ * Hai ngôn ngữ: tiếng Việt (bản gốc) và tiếng Anh.
  * Câu tiếng Việt là khoá dịch: bọc trong tr('câu'), rồi thêm bản tiếng Anh vào web/js/i18n/en.js.
  * Không ghép câu từ nhiều mảnh; dùng {tên} để chèn số hay chữ. tests/i18n.test.js báo câu thiếu.
  * Logic thuần, không đụng DOM, nên dùng được cả trong web/js/games.
@@ -17,6 +17,17 @@ export const getLang = () => lang;
 /** @param {string} l */
 export function setLang(l) {
   lang = l === 'en' ? 'en' : 'vi';
+}
+
+/**
+ * Ngôn ngữ lúc mở trang: theo ?lang trên địa chỉ, rồi lựa chọn đã lưu, rồi ngôn ngữ của trình duyệt.
+ * Danh sách của trình duyệt có tiếng Việt ở bất kì chỗ nào thì chọn tiếng Việt, vì nhiều người Việt để máy tiếng Anh.
+ * @param {string | null} fromUrl @param {string | null} saved @param {readonly string[]} browser như navigator.languages
+ * @returns {Lang}
+ */
+export function pickLang(fromUrl, saved, browser) {
+  for (const l of [fromUrl, saved]) if (l === 'vi' || l === 'en') return l;
+  return !browser.length || browser.some((l) => /^vi\b/i.test(l)) ? 'vi' : 'en';
 }
 
 /**

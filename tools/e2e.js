@@ -188,6 +188,21 @@ const CASES = [
     assert.equal(await text(v, 'h1'), 'Combinatorics you can play', 'địa chỉ không có ?lang thì theo lựa chọn đã lưu');
   }],
 
+  ['lần đầu mở trang: chọn tiếng theo trình duyệt mà không lưu, bấm nút thì mới nhớ', async (open) => {
+    const v = await open();
+    const userAgent = await v.page.run(() => navigator.userAgent);
+    const seen = () => v.page.run(() => ({ lang: document.documentElement.lang, stored: localStorage.length }));
+    for (const [acceptLanguage, lang] of [['en-US,en', 'en'], ['fr-FR', 'en'], ['vi-VN,vi', 'vi'], ['en-US,vi', 'vi']]) {
+      await v.page.send('Emulation.setUserAgentOverride', { userAgent, acceptLanguage });
+      await v.page.run(() => localStorage.clear());
+      await v.page.goto(v.base('localhost'));
+      assert.deepEqual(await seen(), { lang, stored: 0 }, acceptLanguage);
+    }
+    await v.page.click('.lang-btn');
+    await v.page.goto(v.base('localhost'));
+    assert.deepEqual(await seen(), { lang: 'en', stored: 1 }, 'lựa chọn đã bấm thắng ngôn ngữ trình duyệt');
+  }],
+
   ['trang chủ nhớ chỗ đang đọc khi quay lại', async (open) => {
     const v = await open();
     await v.page.run(() => document.querySelectorAll('.card')[5]?.scrollIntoView({ block: 'center', behavior: 'instant' }));

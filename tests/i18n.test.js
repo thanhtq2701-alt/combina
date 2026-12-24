@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { EN } from '../web/js/i18n/en.js';
-import { loc, setLang, tr } from '../web/js/lib/i18n.js';
+import { loc, pickLang, setLang, tr } from '../web/js/lib/i18n.js';
 import { PROBLEMS, sourceOf } from '../web/js/problems/index.js';
 import { makePileGame } from '../web/js/games/pile.js';
 import { nim } from '../web/js/games/nim.js';
@@ -103,6 +103,18 @@ describe('Đổi ngôn ngữ', () => {
     assert.equal(tr('Còn {n} viên', { n: 5 }), 'Stones left: 5');
     setLang('xx');
     assert.equal(tr('Bạn'), 'Bạn', 'ngôn ngữ lạ thì về tiếng Việt');
+  });
+
+  it('lúc mở trang: theo địa chỉ, rồi lựa chọn đã lưu, rồi ngôn ngữ của trình duyệt', () => {
+    assert.equal(pickLang('vi', 'en', ['en-US']), 'vi');
+    assert.equal(pickLang(null, 'vi', ['en-US']), 'vi');
+    assert.equal(pickLang(null, 'en', ['vi-VN']), 'en');
+    assert.equal(pickLang(null, null, ['en-US', 'en']), 'en');
+    assert.equal(pickLang(null, null, ['fr-FR']), 'en', 'không có tiếng Việt thì dùng tiếng Anh');
+    assert.equal(pickLang(null, null, ['vi']), 'vi');
+    assert.equal(pickLang(null, null, ['en-US', 'en', 'vi-VN']), 'vi', 'máy tiếng Anh của người Việt');
+    assert.equal(pickLang(null, null, []), 'vi', 'trình duyệt không cho biết');
+    assert.equal(pickLang('xx', 'yy', ['en']), 'en', 'giá trị lạ thì bỏ qua');
   });
 
   it('mô tả nước đi của mọi trò đổi theo ngôn ngữ', () => {
