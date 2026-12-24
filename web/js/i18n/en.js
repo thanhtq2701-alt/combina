@@ -360,7 +360,7 @@ export const EN = {
   'Số {n}: {color}': 'Number {n}: {color}',
   'Số màu': 'Colours',
   'Hiện màu còn dùng được': 'Show colours still allowed',
-  'Máy xem giúp': 'Check my colouring',
+  'Máy xem giúp': 'Check my work',
   'Máy tô tiếp': 'Let the computer continue',
   'Tô màu các số từ 1 trở đi, càng xa càng tốt.': 'Colour the numbers from 1 upwards, as far as you can.',
   'Bấm một số để đổi màu. Hai số cùng màu không được hơn kém nhau một số chính phương: 1, 4, 9, 16, 25.':
@@ -388,6 +388,42 @@ export const EN = {
   'Số cuối cùng của các lần chơi: {list}.': 'Last number in each game so far: {list}.',
   'Từ đây có {k} thứ tự chọn cặp. Máy đã xét hết, và số cuối cùng luôn là {x}.':
     'Possible orders from here: {k}. The computer checked them all, and the last number is always {x}.',
+
+  // Điền số theo bậc
+  'Câu đố': 'Puzzle',
+  'Vừa': 'Medium',
+  'Tự do': 'Free',
+  'Số đang điền': 'Number to write',
+  'Máy điền tiếp': 'Let the computer continue',
+  'Số nào phải lặp?': 'Which number must repeat?',
+  'Xem bảng 20×20': 'Show a 20×20 grid',
+  'Điền kín bảng, đừng để số nào lặp nhiều quá.': 'Fill the grid without repeating any number too often.',
+  'Hai ô chung cạnh hơn kém không quá 1. Chọn số rồi bấm hoặc quét vào ô.': 'Neighbours differ by at most 1. Pick a number, then click or drag.',
+  'Ô trống: {k}.': 'Empty squares: {k}.',
+  'Lặp nhiều nhất: {m} lần (số {list}). Hai ô chung cạnh hơn kém nhau không quá 1.': 'Most repeated: {list} (×{m}). Neighbours differ by at most 1.',
+  '{a} và {b} ở hai ô chung cạnh mà hơn kém nhau {d}.': '{a} and {b} share a side but differ by {d}.',
+  'Chỉ được hơn kém nhau không quá 1. Số cặp ô phạm luật: {k}.': 'They may differ by at most 1. Pairs breaking the rule: {k}.',
+  'Đúng luật. Lặp nhiều nhất: {m} lần (số {list}).': 'Legal. Most repeated: {list} ({m} times).',
+  'Vẫn còn cách điền ít lặp hơn.': 'It can still be done with fewer repeats.',
+  'Kín bảng mà không số nào lặp quá {m} lần!': 'Grid full, and no number appears more than {m} times!',
+  'Trong {legal} cách điền đúng luật, chỉ {ways} cách làm được vậy.': 'Legal ways to fill this grid: {legal}. As good as this one: {ways}.',
+  'Số cho sẵn không đổi được.': 'Given numbers cannot be changed.',
+  'Số sai đường đầu tiên là số {x} ở hàng {r}, cột {c}. Trước khi điền nó, bạn vẫn còn cách đạt mức tốt nhất.':
+    'The first number to go wrong is the {x} in row {r}, column {c}. Before you wrote it, the best result was still within reach.',
+  'Chưa sai: từ đây vẫn còn cách đạt mức tốt nhất.': 'Nothing wrong so far: from here the best result is still within reach.',
+  'Đã tốt nhất rồi: bảng nào cũng có số lặp ít nhất {n} lần.': 'Already the best: in every grid some number appears at least {n} times.',
+  'Máy giữ các số còn đúng đường của bạn (số ô: {k}) rồi điền nốt.': 'The computer kept your numbers that had not gone wrong (squares kept: {k}) and filled in the rest.',
+  'Máy điền một cách đạt mức tốt nhất.': 'The computer filled in one of the best possible grids.',
+  'Hãy điền kín bảng cho đúng luật trước, rồi máy chỉ ra số đó.': 'Fill the whole grid legally first, then the computer will point the number out.',
+  'Số {x} (ô vàng) có ở {where}, nên lặp ít nhất {n} lần. Bảng nào điền kín đúng luật cũng có một số như vậy.':
+    'The number {x} (yellow) is in {where}, so it appears at least {n} times. Every full legal grid has a number like this.',
+  'Một bảng 20×20 đúng luật, máy điền ngẫu nhiên. Số {x} (ô vàng) có ở {where}, nên lặp ít nhất 20 lần. Ở bảng này nó lặp {k} lần.':
+    'A legal 20×20 grid, filled at random by the computer. The number {x} (yellow) is in {where}, so it appears at least 20 times. In this grid it appears {k} times.',
+  'mọi hàng': 'every row',
+  'mọi cột': 'every column',
+  'Ô trống, hàng {r}, cột {c}': 'Empty square, row {r}, column {c}',
+  'Số {x}, hàng {r}, cột {c}, cho sẵn': 'Number {x}, row {r}, column {c}, given',
+  'Số {x}, số ô đã có: {m}': 'Number {x}, squares so far: {m}',
 
   // Đồng xu
   'Đồng sấp: {k}/{n}. Lượt đã chơi: {t}.': 'Tails: {k}/{n}. Turns played: {t}.',

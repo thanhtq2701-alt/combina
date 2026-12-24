@@ -103,6 +103,22 @@ const cardLog = (v) =>
     }),
   );
 
+/** Điền bảng số bằng phím: đi qua mọi ô theo từng hàng, dấu chấm là bỏ qua. @param {Visitor} v @param {string} rows ví dụ '.22. 1234 2345 .45.' */
+async function typeGrid(v, rows) {
+  const lines = rows.split(' ');
+  await v.page.run(() => /** @type {SVGElement} */ (document.querySelector('.board .tcell')).focus());
+  for (const [r, line] of lines.entries()) {
+    if (r) for (const key of ['ArrowDown', ...Array(line.length - 1).fill('ArrowLeft')]) await v.page.key(key);
+    for (const [c, x] of [...line].entries()) {
+      if (c) await v.page.key('ArrowRight');
+      if (x !== '.') await v.page.key(x);
+    }
+  }
+}
+
+/** Các số đang có trên bảng điền số, đọc theo hàng; ô trống là dấu chấm. @param {Visitor} v */
+const gridNow = (v) => v.page.run(() => [...document.querySelectorAll('.board .with-scale .tcell')].map((e) => e.textContent || '.').join(''));
+
 /** Máy chọn ngẫu nhiên giữa các nước ngang nhau; cố định lại để ca nào cũng ra cùng một ván. @param {Visitor} v */
 const noLuck = (v) => v.page.run(() => void (Math.random = () => 0));
 
@@ -111,6 +127,7 @@ const noLuck = (v) => v.page.run(() => void (Math.random = () => 0));
 const PILE = '#/bai/mot-dong';
 const RECT = '#/bai/hsg9-thanh-hoa-2025-c10';
 const CARDS = '#/bai/thpt-binh-phuoc-2023-c4';
+const TERRAIN = '#/bai/hsg9-bac-ninh-2026-c5-2';
 
 /** @type {[string, (open: Open) => Promise<void>][]} */
 const CASES = [
@@ -178,9 +195,9 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2']) {
       await v.walk(`#/bai/${id}`);
-      assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
+      assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
       const from = await focused(v);
       await v.page.key('ArrowRight');
@@ -188,7 +205,7 @@ const CASES = [
       assert.equal(to.c, from.c + 1, `${id}: mũi tên phải sang cột kế tiếp`);
       await v.page.key('ArrowLeft');
       assert.equal((await focused(v)).c, from.c, `${id}: mũi tên trái quay lại`);
-      assert.equal(await count(v, '.board [tabindex="0"]'), 1, id);
+      assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
     }
   }],
 
@@ -305,11 +322,15 @@ const CASES = [
       [{ width: 1280, height: 720 }, { phone: true }].map(async (look) => {
         const v = await open(look);
         await playPile(v, (n) => (n === 15 ? 1 : right(n)));
-        const seen = await v.page.run(() => {
-          const box = (/** @type {string} */ sel) => /** @type {Element} */ (document.querySelector(sel)).getBoundingClientRect();
-          return { top: box('.outcome').top, bottom: box('.advantage .pen').bottom, height: window.innerHeight };
-        });
-        assert.ok(seen.top >= 0 && seen.bottom <= seen.height, JSON.stringify(seen));
+        // Máy bận thì trang có thể chưa kịp bắt đầu cuộn, nên đợi chứ không đo một lần.
+        await until(
+          () =>
+            v.page.run(() => {
+              const box = (/** @type {string} */ sel) => /** @type {Element} */ (document.querySelector(sel)).getBoundingClientRect();
+              return box('.outcome').top >= 0 && box('.advantage .pen').bottom <= window.innerHeight;
+            }),
+          'kết luận và vòng khoanh nằm trong màn hình',
+        );
         await until(() => count(v, '.advantage-box.writing'), 'bút đỏ khoanh nước sai');
       }),
     );
@@ -675,6 +696,64 @@ const CASES = [
     await v.page.click('.board .take-btn');
     await appears(v, '.log li:nth-child(2)');
     assert.equal(await count(v, '.board .num-tile'), 3, 'hai lần tách thì bảng có ba số');
+  }],
+
+  ['điền số: máy chỉ cặp phạm luật và số sai đường đầu tiên, tự điền ít lặp nhất thì được điểm 10', async (open) => {
+    const v = await open({ path: TERRAIN });
+    assert.equal(await gridNow(v), '1..3........3..5');
+    await typeGrid(v, '435.');
+    assert.equal(await gridNow(v), '1353........3..5', 'số cho sẵn ở góc không đổi được');
+    assert.equal(await text(v, '.status strong'), '1 và 3 ở hai ô chung cạnh mà hơn kém nhau 2.');
+    assert.equal(await count(v, '.board .wall:not(.halo)'), 1);
+    await v.page.key('Backspace');
+    assert.equal(await gridNow(v), '1353........3..5', 'phím xoá ở góc cũng không');
+
+    await v.press('Làm lại');
+    await typeGrid(v, '.2.. .3..');
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Số sai đường đầu tiên là số 3 ở hàng 2, cột 2\./);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    await v.press('Máy điền tiếp');
+    assert.equal((await gridNow(v)).slice(0, 2), '12', 'giữ số còn đúng đường');
+    assert.equal(await text(v, '.status strong'), 'Kín bảng mà không số nào lặp quá 4 lần!');
+    assert.equal(await count(v, '.top-mark'), 0, 'máy điền thì người chơi chưa được điểm');
+
+    await v.press('Làm lại');
+    await v.press('Số nào phải lặp?');
+    assert.match(await text(v, '.note'), /^Hãy điền kín bảng/);
+    await typeGrid(v, '.22. 2334 2334 .44.');
+    assert.match(await text(v, '.status strong'), /^Đúng luật\. Lặp nhiều nhất: 6 lần/);
+    assert.equal(await count(v, '.top-mark'), 0);
+    await v.press('Số nào phải lặp?');
+    assert.ok((await count(v, '.board .tcell.must')) >= 4);
+
+    await v.press('Làm lại');
+    await typeGrid(v, '.22. 1234 2345 .45.');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Đã tốt nhất rồi/);
+
+    await v.press('Xem bảng 20×20');
+    assert.equal(await count(v, '.map-box .tcell'), 400);
+    assert.ok((await count(v, '.map-box .tcell.must')) >= 20);
+    await v.press('Xem bảng 20×20');
+    assert.equal(await count(v, '.map-box .tcell'), 0);
+  }],
+
+  ['điền số: quét chuột hay ngón tay để điền cả vệt, bảng đứng yên khi dòng trạng thái đổi', async (open) => {
+    await Promise.all(
+      [false, true].map(async (phone) => {
+        const v = await open({ path: TERRAIN, phone });
+        await v.page.click('.scale button', '2');
+        const [from, to] = [await v.page.center('.board .tcell[data-k="5"]'), await v.page.center('.board .tcell[data-k="6"]')];
+        const across = [0, 0.5, 1].map((k) => ({ x: from.x + k * (to.x - from.x), y: from.y }));
+        await v.page.drag(across, phone);
+        assert.equal(await gridNow(v), '1..3.22.....3..5');
+        assert.deepEqual(await v.page.center('.board .tcell[data-k="5"]'), from, 'bảng không nhảy');
+        await v.page.drag(across, phone);
+        assert.equal(await gridNow(v), '1..3........3..5', 'quét lại thì xoá');
+      }),
+    );
   }],
 ];
 

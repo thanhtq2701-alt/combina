@@ -7,10 +7,10 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Dạng | Người chơi làm gì | Máy làm gì | Trạng thái |
 |---|---|---|---|
 | Trò chơi hai người (bốc sỏi, Nim, trò trên bảng) | Đấu máy hoặc đấu bạn | Thế thắng/thua, nước sai đầu tiên, chu kì có chứng minh | Có: `core/`, `ui/play.js` |
-| Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật (tô được tới 10×10) |
+| Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật (tô được tới 10×10), tô màu các số, điền số ít lặp nhất |
 | Quá trình theo luật (lan màu, biến đổi bảng) | Chọn bước đi, xem chạy | Vét cạn mọi lựa chọn với bảng nhỏ | Có: lan màu |
 | Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Xét hết các cách, chỉ cách ngắn nhất hoặc báo không được | Có: bảng đèn, lật đồng xu, đổi dấu, thay hai số |
-| Đếm (có bao nhiêu cách) | Dựng từng cách với n nhỏ | Đếm, hiện dãy số để đoán công thức | Chưa làm |
+| Đếm (có bao nhiêu cách) | Dựng từng cách với n nhỏ | Đếm, hiện dãy số để đoán công thức | Có: tô ô đen trắng |
 | Trò chơi có điểm (một bên muốn lớn, một bên muốn nhỏ) | Đấu máy | Minimax theo giá trị, không chỉ thắng/thua | Chưa làm |
 
 ## Quy trình lấy đề
@@ -36,6 +36,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Tô 21 ô đen trắng | Chọn đội tuyển HSG THPT dự thi quốc gia Cần Thơ 2025–2026 (khoá 22/8/2025), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
 | Trò chơi 99 tấm thẻ | Lập đội tuyển dự thi HSG quốc gia THPT Bình Phước 2023–2024 (ngày thi thứ nhất 14/9/2023), Câu 4 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
 | Màu lan trên bảng 2026×2026 | HSG cấp tỉnh THCS Gia Lai 2025–2026 (thi 24/3/2026), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Chữ "tùy ý" trong đề được hiểu là tự chọn ô |
+| Số lặp lại trên bảng 20×20 | HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026, Phần II, Câu 5, ý 2 | Ảnh scan đề chính thức (mã đề 194) · đã duyệt 24/12/2026. Đề hỏi 11 lần; trang chứng minh thêm luôn có số lặp ít nhất 20 lần, và 20 là tốt nhất |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -46,7 +47,6 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
 - HSG THCS cấp tỉnh Sóc Trăng 2024–2025, Bài 5b: 2026 thẻ số, tổng chẵn thì thắng. Cũng mới có file chữ.
 - HSG cấp tỉnh lớp 9 Lạng Sơn 2024–2025, Câu 5 (2,0 điểm): bảng 8×8 điền các số từ 1 đến 8, hai ô chung cạnh hoặc chung đỉnh nguyên tố cùng nhau; chứng minh có số xuất hiện ít nhất 11 lần. Đã xem ảnh scan có dòng "Đề thi chính thức" (24/12/2026). Phải điền 64 ô nên chơi hơi lâu; máy thử nhanh tìm được bảng có số xuất hiện nhiều nhất 12 lần, chưa rõ có bảng 11 không. https://thcs.toanmath.com/2025/03/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2024-2025-so-gddt-lang-son.html
-- HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026, Phần II Câu 5 ý 2: bảng 20×20 điền số nguyên, hai ô chung cạnh hơn kém nhau không quá 1; chứng minh có số xuất hiện ít nhất 11 lần. Đã xem ảnh scan có dòng "Đề thi chính thức", mã đề 194 (24/12/2026). Máy vét cạn bảng n×n với n = 2 đến 5: luôn có số xuất hiện ít nhất n lần, và n là tốt nhất; nếu đúng với n = 20 thì mạnh hơn hẳn số 11 của đề. https://thcs.toanmath.com/2026/01/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-bac-ninh.html
 - Chọn đội tuyển dự thi HSG quốc gia Hà Tĩnh 2025–2026, ngày thi thứ hai: trò chơi trên bảng 8×8, một người đánh dấu ô, một người đặt domino. Ảnh scan chỉ có ngày thứ nhất, bài này mới thấy bản gõ lại nên chưa dùng được. https://toanmath.com/2025/09/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2025-2026-so-gddt-ha-tinh.html
 - Chọn đội tuyển HSG quốc gia Sơn La 2021–2022, ngày 19/9/2021, Câu 6 (7,0 điểm): trên bảng có mọi ước của N, An xoá N trước, rồi mỗi lượt xoá một ước hoặc bội của số vừa bị xoá, ai không đi được thì thua. Máy giải: An thắng đúng khi N là số chính phương (thử tới 400), nên sau 2022 là 2025. PDF có tên Sở và "Đề chính thức" nhưng là ảnh sạch như chụp từ file chữ, chưa thấy bản scan giấy. https://toanmath.com/2021/10/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-nam-2022-so-gddt-son-la.html
 - Tìm thêm đề HSG lớp 10–12 và đề chọn đội tuyển tỉnh.

@@ -39,6 +39,9 @@ export function tr(text, vars = {}) {
   return base.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
+/** Số lớn có dấu ngăn cách hàng nghìn, theo ngôn ngữ đang chọn: 11.099 hay 11,099. @param {number} n */
+export const big = (n) => n.toLocaleString(lang);
+
 /**
  * Trường chữ theo ngôn ngữ: obj.en[field] khi đang chọn tiếng Anh, nếu không thì obj[field].
  * @param {Record<string, any> & { en?: Record<string, any> }} obj @param {string} field @returns {string}

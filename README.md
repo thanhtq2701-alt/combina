@@ -69,6 +69,7 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Colour 21 squares black and white](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-can-tho-2025-c5) | Cần Thơ, 2025–2026, Question 5 | No 2 black squares in a row, and no more than 2 white ones. How many colourings are there? |
 | [The 99-card game](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-binh-phuoc-2023-c4) | Bình Phước, 2023–2024, Question 4 | Each turn pick up two consecutive cards, keep one and drop the other. Hit the sum 101 and you lose. |
 | [Red spreading on a 2026×2026 grid](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-gia-lai-2026-c5) | Gia Lai, 2025–2026, Question 5 | Red spreads by larger and smaller numbers. How few starting squares can turn the whole grid red? |
+| [Repeated numbers on a 20×20 grid](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-bac-ninh-2026-c5-2) | Bắc Ninh, 2025–2026, Part II, Question 5, part 2 | Neighbouring squares differ by at most 1. Can you keep every number from repeating too often? |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 

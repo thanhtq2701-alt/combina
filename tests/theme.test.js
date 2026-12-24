@@ -40,7 +40,7 @@ const TEXT = `
   ink/desk ink/sheet ink/well ink/accent-soft ink/sun-soft muted/desk muted/sheet muted/well muted/accent-soft
   accent/desk accent/sheet accent/accent-soft on-accent/accent on-accent/accent-hover pen/sheet
   win-ink/sheet win-ink/well win-ink/win-soft lose-ink/sheet lose-ink/well lose-ink/lose-soft lose-ink/accent-soft
-  on-c0/c0 on-c1/c1 on-c2/c2 on-coin/coin on-tail/tail`;
+  on-c0/c0 on-c1/c1 on-c2/c2 on-coin/coin on-tail/tail ink/hill`;
 
 /** Đường viền, nét vẽ, hình: ít nhất 3 : 1 với nền của nó. */
 const SHAPES = `
