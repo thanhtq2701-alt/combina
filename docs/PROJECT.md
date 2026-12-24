@@ -31,6 +31,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Lật 10 trong 2025 đồng xu | HSG cấp tỉnh lớp 9 Lai Châu 2024–2025 (thi 15/4/2025), Câu 5b | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
 | Trò chơi đổi dấu | HSG cấp tỉnh lớp 9 Tuyên Quang 2025–2026, vòng sơ loại cấp cụm, Câu 5 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
 | Thay hai số tới khi còn một số | HSG cấp tỉnh lớp 9 Thái Nguyên 2025–2026, Bài 6 | Ảnh scan đề chính thức · đã duyệt 22/12/2026 |
+| Thay hai số bằng hiệu của chúng | HSG cấp tỉnh lớp 9 THCS Lạng Sơn 2025–2026, Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -40,7 +41,6 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.
 - HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
 - HSG THCS cấp tỉnh Sóc Trăng 2024–2025, Bài 5b: 2026 thẻ số, tổng chẵn thì thắng. Cũng mới có file chữ.
-- HSG cấp tỉnh lớp 9 Lạng Sơn 2025–2026, Câu 5 (1 điểm): n lẻ, trên bảng có các số 1, 2, …, 2n; mỗi lần thay hai số a, b bằng |a − b|; chứng minh số cuối cùng là số lẻ. Đã xem ảnh scan. Dùng lại được khung của bài "Thay hai số"; bất biến là tính chẵn lẻ của tổng, tổng ban đầu n(2n + 1); với n = 3, số cuối có thể là 1, 3 hoặc 5. Nguồn: https://thcs.toanmath.com/2026/04/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-lang-son.html
 - HSG cấp tỉnh lớp 9 Lạng Sơn 2024–2025: bảng 8×8 điền các số từ 1 đến 8, hai ô chung cạnh hoặc chung góc nguyên tố cùng nhau; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2025/03/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2024-2025-so-gddt-lang-son.html
 - HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026: bảng 20×20 điền số nguyên, hai ô chung cạnh hơn kém nhau không quá 1; chứng minh có số xuất hiện ít nhất 11 lần. Chưa mở PDF. https://thcs.toanmath.com/2026/01/de-chon-hoc-sinh-gioi-tinh-toan-9-nam-2025-2026-so-gddt-bac-ninh.html
 - HSG cấp tỉnh THCS Gia Lai 2025–2026: bảng 2026×2026, màu lan theo cách so các số trong hàng và cột; tìm số ô ban đầu ít nhất. Chưa mở PDF. https://thcs.toanmath.com/2026/03/de-chon-hoc-sinh-gioi-tinh-toan-thcs-nam-2025-2026-so-gddt-gia-lai.html

@@ -64,6 +64,7 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Flip 10 of 2025 coins](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lai-chau-2025-c5b) | Lai Châu, 2024–2025, Question 5b | Can all the coins ever show tails? |
 | [The sign-flipping game](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-tuyen-quang-2026-c5) | Tuyên Quang, 2025–2026, Question 5 | Flip the signs of any row or column with a negative sum. Can this go on forever? |
 | [Replace two numbers until one is left](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-thai-nguyen-2026-b6) | Thái Nguyên, 2025–2026, Problem 6 | Replace a and b with ab/(a + b + 1). Does the order change the last number? |
+| [Replace two numbers by their difference](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lang-son-2026-c5) | Lạng Sơn, 2025–2026, Question 5 | Replace a and b with \|a − b\|. Why is the last number always odd? |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 

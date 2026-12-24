@@ -105,6 +105,12 @@ const STATES = [
     await v.press('Hiện 1 + 1/x');
     await v.press('Máy xét hết');
   }],
+  ['mot-buoc', 'hsg9-lang-son-2026-c5', async (v) => {
+    await tap(v, '.play .num-tile', 0);
+    await tap(v, '.play .num-tile', 2);
+    await v.press('Đánh dấu số lẻ');
+    await v.press('Máy xét hết');
+  }],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

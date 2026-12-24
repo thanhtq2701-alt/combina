@@ -110,6 +110,7 @@ describe('Công thức trong câu', () => {
   it('công thức ngắn không bị tách đôi khi xuống dòng, chữ thường thì vẫn tách được', () => {
     assert.equal(glue('viết ab/(a + b + 1), với n ≥ 3'), 'viết ab/\u2060(a\u00a0+\u00a0b\u00a0+\u00a01), với n\u00a0≥\u00a03');
     assert.equal(glue('đổi màu: xanh → vàng → đỏ.'), 'đổi màu: xanh\u00a0→\u00a0vàng\u00a0→\u00a0đỏ.');
+    assert.equal(glue('viết |a − b| lên bảng'), 'viết |a\u00a0−\u00a0b| lên bảng');
     const plain = 'Xoá a và b (hai số bất kì) rồi viết số mới';
     assert.equal(glue(plain), plain);
   });

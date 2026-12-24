@@ -425,6 +425,28 @@ const CASES = [
     assert.equal(await count(v, '.top-mark'), 0);
   }],
 
+  ['thay hai số bằng hiệu: gặp đủ mọi số cuối cùng thì được điểm 10', async (open) => {
+    const v = await open({ path: '#/bai/hsg9-lang-son-2026-c5' });
+    // Mỗi dãy là chỗ của hai ô được bấm ở từng bước; ô mới luôn đứng cuối.
+    const games = {
+      1: [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1]],
+      3: [[0, 1], [0, 1], [0, 2], [1, 2], [0, 1]],
+      5: [[0, 1], [0, 2], [0, 2], [1, 2], [0, 1]],
+    };
+    /** @type {string[]} */
+    const seen = [];
+    for (const steps of Object.values(games)) {
+      if (seen.length) await v.press('Chơi lại');
+      for (const pair of steps) for (const k of pair) await v.page.click(`.board [data-k="tile-${k}"]`);
+      seen.push(await text(v, '.status strong'));
+      if (seen.length < 3) assert.equal(await count(v, '.top-mark'), 0);
+    }
+    assert.deepEqual(seen, Object.keys(games).map((x) => `Số cuối cùng là ${x}.`));
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Lùi một bước');
+    assert.equal(await count(v, '.top-mark'), 0, 'lùi lại thì đang chơi tiếp');
+  }],
+
   ['các câu đố còn lại: đi một bước, lùi, làm lại', async (open) => {
     const v = await open({ path: '#/bai/hsg9-lai-chau-2025-c5b' });
     for (const k of [0, 1, 2, 3]) await v.page.click(`[data-k="${k}"]`);

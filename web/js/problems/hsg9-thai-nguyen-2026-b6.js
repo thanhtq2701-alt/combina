@@ -1,6 +1,29 @@
-import { h } from '../lib/dom.js';
-import { frac } from '../puzzles/merge.js';
-import { fraction, mountMerge } from '../ui/mergeView.js';
+import { glue, h } from '../lib/dom.js';
+import { tr } from '../lib/i18n.js';
+import { combine, finals, firstNumbers, frac, invariant, orders, plusInverse, text } from '../puzzles/merge.js';
+import { mountMerge } from '../ui/mergeView.js';
+
+/** @typedef {import('../puzzles/merge.js').Frac} Frac */
+
+/** Phân số viết tử trên, mẫu dưới; số nguyên viết thường. @param {Frac} x */
+const fraction = (x) =>
+  x.d === 1n ? h('span', {}, String(x.n)) : h('span', { class: 'frac', role: 'img', 'aria-label': text(x) }, h('span', {}, String(x.n)), h('span', {}, String(x.d)));
+
+/** @type {import('../ui/mergeView.js').MergeRule<Frac>} */
+const rule = {
+  first: firstNumbers,
+  combine,
+  text,
+  face: fraction,
+  prompt: () => glue(tr('Bấm hai số để thay chúng bằng ab/(a + b + 1).')),
+  question: () => tr('Thử nhiều thứ tự khác nhau: bạn có làm cho số cuối cùng khác đi được không?'),
+  ask: (s) => tr('Từ đây có {k} thứ tự chọn cặp. Máy đã xét hết, và số cuối cùng luôn là {x}.', { k: orders(s.length), x: finals(s).join(', ') }),
+  peek: {
+    label: () => tr('Hiện 1 + 1/x'),
+    small: (x) => text(plusInverse(x)),
+    info: (boards) => tr('Số nhỏ bên dưới là 1 + 1/x. Tích của các số nhỏ này bằng {p}.', { p: text(invariant(boards[boards.length - 1])) }),
+  },
+};
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -104,5 +127,5 @@ On this page: press "Show 1 + 1/x" to see that the product never changes. Press 
       h('span', { class: 'arrow' }, '→'),
       h('span', { class: 'num-tile big on' }, fraction(frac(3n, 2n))),
     ),
-  mount: (root) => mountMerge(root, { N: 5 }),
+  mount: (root) => mountMerge(root, { rule, N: 5, sizes: [3, 4, 5, 6, 7, 8] }),
 };
