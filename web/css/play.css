@@ -117,8 +117,10 @@ select option { background: var(--sheet); color: var(--ink); }
 .climb .end { text-anchor: end; }
 
 .replay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
-@media (min-width: 720px) { .replay { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); } }
+@media (min-width: 720px) { .replay:not(.wide) { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); } }
 .plies { list-style: none; display: grid; gap: 4px; max-height: 440px; padding: 3px; overflow: auto; }
+/* Lộ nửa dòng thứ sáu, để thấy là còn kéo xuống được. */
+.wide .plies { max-height: 268px; }
 .plybtn { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: center; width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: var(--radius-s); background: transparent; text-align: left; cursor: pointer; line-height: 1.35; transition: background-color .16s ease-out; }
 .plybtn:hover { background: var(--accent-soft); }
 .plies .sel .plybtn { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }

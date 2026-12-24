@@ -1,4 +1,4 @@
-/* Bàn chơi: sỏi, Nim, Chomp, tách số, tô màu, lan màu, đèn, đồng xu, đổi dấu, thay hai số. */
+/* Bàn chơi: sỏi, Nim, Chomp, tách số, thẻ số, tô màu, lan màu, đèn, đồng xu, đổi dấu, thay hai số. */
 
 svg text { font-family: var(--font); fill: var(--ink); }
 .hit { cursor: pointer; }
@@ -51,6 +51,46 @@ button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
 .arrow { color: var(--muted); font-size: 1.3rem; }
 .frac { display: inline-grid; justify-items: center; line-height: 1.12; font-size: .95em; }
 .frac span:first-child { padding: 0 3px 1px; border-bottom: 1.5px solid currentcolor; }
+
+/* ── Thẻ số ── */
+.deck { justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; container-type: inline-size; }
+/* Dòng hướng dẫn trống trong lúc máy nghĩ vẫn giữ chỗ, để bàn thẻ không nhảy lên xuống. */
+.deck-say { min-height: 1.62em; font-weight: 600; }
+.bands { display: grid; gap: 14px; max-width: 540px; margin-inline: auto; }
+.band { display: grid; grid-template-columns: repeat(var(--cols, 10), minmax(0, 1fr)); grid-auto-rows: 48px; gap: 4px; }
+/* Khung hẹp: dựng đứng từng dải, hai thẻ đối diện nằm cạnh nhau. */
+@container (max-width: 460px) {
+  .deck:not(.still) .bands { grid-template-columns: repeat(var(--bands), minmax(84px, 1fr)); gap: 10px; max-width: calc(var(--bands) * 124px); }
+  .deck:not(.still) .band { grid: repeat(10, 44px) / auto-flow minmax(0, 1fr); }
+}
+
+.tcard { --line: transparent; display: grid; place-content: center; justify-items: center; min-width: 0; padding: 0; border: 2px solid var(--line); border-radius: 8px; background: var(--sheet); box-shadow: 0 0 0 1px var(--ring); color: var(--ink); font: 600 1.05rem/1.1 var(--font); font-variant-numeric: tabular-nums; touch-action: manipulation; }
+.tcard small { font-size: .75rem; font-weight: 400; }
+.tcard.free { box-shadow: 0 0 0 1px var(--edge); }
+.tcard.lone, .tcard.banned { color: var(--muted); }
+.tcard.banned, .tcard.gone { background: transparent; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.tcard.banned b { text-decoration: line-through; text-decoration-thickness: 2px; }
+.tcard.held { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+button.tcard.free { cursor: pointer; }
+button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
+/* Nước vừa đi, nước nên đi, nước đã đi khi xem lại, nước đang chọn: viền liền là giữ, viền đứt là bỏ. */
+.tcard.drop { border-style: dashed; }
+.tcard.last { --line: var(--accent); color: var(--ink); }
+.tcard.last.held { color: var(--on-accent); box-shadow: 0 0 0 2px var(--well), 0 0 0 4px var(--accent); }
+.tcard.good { --line: var(--sun-edge); background: var(--sun-soft); }
+.tcard.chosen { --line: var(--pen); }
+.tcard.on { --line: var(--accent); background: var(--accent-soft); }
+.tcard.arriving { animation: pop .45s var(--ease) both; }
+
+.deck.still .bands { width: 100%; gap: 8px; }
+.deck.still .band { grid-auto-rows: 26px; gap: 2px; }
+.deck.still .tcard { border-radius: 5px; font-size: .7rem; }
+@container (min-width: 440px) {
+  .deck.still .band { grid-auto-rows: 36px; gap: 3px; }
+  .deck.still .tcard { border-radius: 7px; font-size: .92rem; }
+}
+.deck.piece { justify-self: center; width: 236px; container-type: normal; }
+.piece .band { grid-auto-rows: 54px; }
 
 /* ── Tô ba màu ── */
 .paintable svg { touch-action: pan-y; }

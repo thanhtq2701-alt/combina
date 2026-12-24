@@ -15,6 +15,18 @@ export function reveal(first, last) {
 }
 
 /**
+ * Kéo một khung cuộn vừa đủ để thấy phần tử el nằm trong nó, còn trang thì đứng yên.
+ * @param {Element} box @param {Element} el
+ */
+export function revealInside(box, el) {
+  const GAP = 20;
+  const [frame, at] = [box.getBoundingClientRect(), el.getBoundingClientRect()];
+  const left = Math.min(0, at.left - GAP - frame.left) || Math.max(0, at.right + GAP - frame.right);
+  const top = Math.min(0, at.top - GAP - frame.top) || Math.max(0, at.bottom + GAP - frame.bottom);
+  if (left || top) box.scrollBy({ left, top, behavior: still() ? 'auto' : 'smooth' });
+}
+
+/**
  * Các ô trượt từ chỗ cũ sang chỗ mới sau khi change() xếp lại bố cục.
  * @param {HTMLElement[]} els @param {() => void} change
  */

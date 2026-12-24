@@ -67,10 +67,11 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Replace two numbers by their difference](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lang-son-2026-c5) | Lạng Sơn, 2025–2026, Question 5 | Replace a and b with \|a − b\|. Why is the last number always odd? |
 | [Colour the numbers, avoid square differences](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-lam-dong-2026-c5) | Lâm Đồng, 2026–2027, Question 5 | Two numbers of one colour may not differ by 1, 4, 9, 16… How far can three colours go? |
 | [Colour 21 squares black and white](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-can-tho-2025-c5) | Cần Thơ, 2025–2026, Question 5 | No 2 black squares in a row, and no more than 2 white ones. How many colourings are there? |
+| [The 99-card game](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-binh-phuoc-2023-c4) | Bình Phước, 2023–2024, Question 4 | Each turn pick up two consecutive cards, keep one and drop the other. Hit the sum 101 and you lose. |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 
-The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
+The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ, Bình Phước). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
 
 ## How the computer thinks
 
@@ -121,7 +122,7 @@ npm run images    # rebuilds the images in this README from the site itself
 ```
 web/                the whole site; this folder is what gets deployed
   js/core/          Game interface, solver, match, first-mistake review
-  js/games/         rules: one pile, Nim, Chomp, splitting numbers
+  js/games/         rules: one pile, Nim, Chomp, splitting numbers, the card game
   js/puzzles/       rules: rectangles, spreading, lamps, coins, signs, merging
   js/ui/            boards, the shared game interface, charts, the red pen, keyboard support
   js/pages/         home, problem page, how the computer thinks, messages

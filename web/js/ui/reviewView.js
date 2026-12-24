@@ -4,6 +4,7 @@ import { btn, clear, h } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
 import { advantageView } from './advantage.js';
 import { cls } from './boards.js';
+import { revealInside } from './motion.js';
 import { topMark } from './redPen.js';
 
 /** @typedef {import('../core/game.js').Player} Player */
@@ -111,9 +112,13 @@ export function reviewView(o) {
     );
   });
 
+  const plies = h('ol', { class: 'plies' }, ...items);
+
   /** @param {number} i */
   function select(i) {
     chart.select(i);
+    // Ván dài thì danh sách phải kéo mới thấy nước này; lần đầu còn phải đợi danh sách được gắn vào trang.
+    queueMicrotask(() => revealInside(plies, items[i]));
     items.forEach((li, j) => {
       li.classList.toggle('sel', i === j);
       if (i === j) li.firstElementChild?.setAttribute('aria-current', 'true');
@@ -147,9 +152,11 @@ export function reviewView(o) {
    */
   function sandbox(from, me, back) {
     let st = from;
+    /** @type {{ before: S, move: M } | undefined} nước máy vừa đáp */
+    let last;
     const msg = h('p', { 'aria-live': 'polite' }, tr('Bạn đi thay {opp}: bấm một nước bất kì, máy sẽ đáp thay {me}.', { opp: name(other(me)), me: name(me) }));
     const view = h('div', {});
-    const show = () => clear(view, board.render(st, { onMove: game.moves(st).length ? reply : undefined }), h('p', { class: 'src' }, statusOf(st)));
+    const show = () => clear(view, board.render(st, { onMove: game.moves(st).length ? reply : undefined, last }), h('p', { class: 'src' }, statusOf(st)));
     /** @param {M} m */
     function reply(m) {
       const t = game.play(st, m);
@@ -158,9 +165,11 @@ export function reviewView(o) {
       if (answer === undefined) {
         // Chỉ xảy ra khi đã hết nước đi: sau một nước đúng, thế nào của đối thủ cũng có nước đáp thắng.
         clear(msg, opp, ' ', tr('Hết nước đi.'));
+        last = { before: st, move: m };
         st = t;
       } else {
         clear(msg, opp, ' ', tr('Máy đáp: {move}, lại đưa đối thủ vào thế thua.', { move: game.describe(answer, t) }));
+        last = { before: t, move: answer };
         st = game.play(t, answer);
       }
       show();
@@ -176,6 +185,6 @@ export function reviewView(o) {
     head,
     a.plies.length ? chart.el : null,
     o.compact ? null : h('h3', {}, tr('Xem lại ván')),
-    o.compact ? null : h('div', { class: 'replay' }, h('ol', { class: 'plies' }, ...items), viewer),
+    o.compact ? null : h('div', { class: cls('replay', board.wide && 'wide') }, plies, viewer),
   );
 }

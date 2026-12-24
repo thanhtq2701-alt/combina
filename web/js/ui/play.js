@@ -23,7 +23,9 @@ import { reviewView } from './reviewView.js';
 /**
  * Bàn chơi: chỉ biết vẽ một trạng thái; mọi luật nằm trong Game.
  * @template S, M
- * @typedef {{ render: (s: S, o: BoardOpts<S, M>) => Element }} Board
+ * @typedef {object} Board
+ * @property {(s: S, o: BoardOpts<S, M>) => Element} render
+ * @property {boolean} [wide] Bàn rộng: phần xem lại ván dành cho nó cả bề ngang.
  */
 
 /**
@@ -36,7 +38,7 @@ import { reviewView } from './reviewView.js';
  * @property {HTMLElement[]} [settings] Các điều khiển riêng của trò (số viên, kích thước…).
  * @property {() => string} [summary] Tóm tắt cài đặt riêng, ví dụ "21 viên, bốc 1 đến 3".
  * @property {boolean} [compact] Bản gọn cho trang chủ: không cài đặt, không nhật kí nước đi.
- * @property {() => Element} [more] Thêm vào cuối phần kết luận sau mỗi ván.
+ * @property {() => Element | null} [more] Thêm vào cuối phần kết luận sau mỗi ván.
  */
 
 /** Máy đợi một chút rồi mới đi, để kịp thấy nước của người. */
@@ -106,6 +108,12 @@ export function mountPlay(root, cfg) {
     machineTurn();
   }
 
+  /** Đưa mắt và tiêu điểm về lại bàn, khi nút vừa bấm nằm trong phần xem lại và biến mất theo nó. */
+  function backToBoard() {
+    status.scrollIntoView({ block: 'center' });
+    focusBoard(boardBox);
+  }
+
   /** Quay về một thế cũ của ván này rồi chơi tiếp. @param {() => void} back */
   function resume(back) {
     gen++;
@@ -170,11 +178,6 @@ export function mountPlay(root, cfg) {
 
   /** @param {boolean} scroll cuộn cho thấy cả kết luận lẫn vòng khoanh đỏ, vì chúng thường nằm dưới mép màn hình */
   function showReview(scroll) {
-    // Nút vừa bấm nằm trong phần xem lại và biến mất theo nó, nên đưa mắt và tiêu điểm về lại bàn.
-    const backToBoard = () => {
-      status.scrollIntoView({ block: 'center' });
-      focusBoard(boardBox);
-    };
     clear(
       review,
       reviewView({
@@ -202,5 +205,5 @@ export function mountPlay(root, cfg) {
   }
 
   restart();
-  return { restart };
+  return { restart, redraw: () => draw(), playAgain: () => (restart(), backToBoard()) };
 }

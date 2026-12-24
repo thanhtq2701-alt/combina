@@ -3,6 +3,8 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 24/12/2026 · Bản 1.0
+- Bài mới từ đề thi: trò chơi 99 tấm thẻ (lập đội tuyển dự thi HSG quốc gia, Bình Phước 2023–2024, Câu 4). Đấu với máy từ bộ 20 thẻ tới đủ 99 thẻ như trong đề; khi bí, bấm nút để thấy thẻ nào ghép đôi với thẻ nào.
+- Xem lại ván dài: danh sách nước đi tự kéo tới nước bạn đang xem.
 - Bài mới từ đề thi, bài đếm đầu tiên: tô 21 ô đen trắng (chọn đội tuyển dự thi HSG quốc gia, Cần Thơ 2025–2026, Câu 5). Tìm cho đủ mọi cách tô một hàng ngắn và tự quyết định khi nào là đủ, rồi xem máy đếm tới 21 ô.
 - Bài mới từ đề thi, bài THPT đầu tiên: tô màu các số, tránh hiệu chính phương (chọn đội tuyển dự thi HSG quốc gia, Lâm Đồng 2026–2027, Câu 5). Tô các số từ 1 trở đi càng xa càng tốt; máy khoanh đỏ số đầu tiên tô sai đường.
 - Bài mới từ đề thi: thay hai số bằng hiệu của chúng (HSG tỉnh Lạng Sơn 2025–2026, Câu 5). Mỗi lần chơi cho ra một số cuối cùng; tìm đủ mọi số có thể có thì được điểm 10.

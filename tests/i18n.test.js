@@ -7,6 +7,7 @@ import { loc, pickLang, setLang, tr } from '../web/js/lib/i18n.js';
 import { PROBLEMS, sourceOf } from '../web/js/problems/index.js';
 import { makePileGame } from '../web/js/games/pile.js';
 import { nim } from '../web/js/games/nim.js';
+import { cards, cardsStart } from '../web/js/games/cards.js';
 import { chomp } from '../web/js/games/chomp.js';
 
 /** @param {string} dir @returns {string[]} */
@@ -122,10 +123,12 @@ describe('Đổi ngôn ngữ', () => {
     assert.equal(pile.describe(3, 10), 'bốc 3 viên');
     assert.equal(nim.describe({ pile: 0, take: 2 }, [3, 4]), 'bốc 2 viên ở đống 1 (còn 1)');
     assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'ăn ô hàng 2, cột 3');
+    assert.equal(cards.describe({ keep: 15, drop: 16 }, cardsStart(20)), 'giữ 15 (bỏ 16)');
     setLang('en');
     assert.equal(pile.describe(3, 10), 'take 3');
     assert.equal(nim.describe({ pile: 0, take: 2 }, [3, 4]), 'take 2 from pile 1 (1 left)');
     assert.equal(chomp.describe({ r: 1, c: 2 }, [3, 3]), 'bite at row 2, column 3');
+    assert.equal(cards.describe({ keep: 15, drop: 16 }, cardsStart(20)), 'keep 15 (drop 16)');
   });
 
   it('nguồn đề đổi theo ngôn ngữ, đường link giữ nguyên', () => {

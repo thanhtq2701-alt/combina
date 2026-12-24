@@ -31,6 +31,12 @@ async function playOut(v, selector, i) {
   }, 'ván kết thúc', 30_000);
 }
 
+/** Trò chơi thẻ: giữ thẻ nhặt được đầu tiên, bỏ một thẻ liền kề. @param {Visitor} v */
+async function pickUp(v) {
+  await tap(v, '.board .tcard.free');
+  await tap(v, '.board .tcard.on.drop');
+}
+
 /** @param {Visitor} v @param {string} selector @param {string} value */
 const choose = (v, selector, value) =>
   v.page.run(
@@ -131,6 +137,22 @@ const STATES = [
     await v.press('Đã đủ mọi hàng');
     await v.press('Xếp theo ô cuối');
     await v.press('Máy đếm tới 21 ô');
+  }],
+  ['thua-co-sai', 'thpt-binh-phuoc-2023-c4', (v) =>
+    until(async () => {
+      await pickUp(v);
+      return v.page.run(() => Boolean(document.querySelector('.verdict')));
+    }, 'ván kết thúc').then(() => undefined)],
+  ['the-ghep-doi', 'thpt-binh-phuoc-2023-c4', async (v) => {
+    for (const x of [15, 16]) await tap(v, `[data-k="c${x}"]`);
+    await v.press('Hiện thẻ ghép đôi');
+    await until(() => v.page.run(() => Boolean(document.querySelector('.log li:nth-child(2)'))), 'máy đáp');
+    await tap(v, '.board .tcard.free', 3);
+  }],
+  ['99-the', 'thpt-binh-phuoc-2023-c4', async (v) => {
+    await v.press('Đổi cài đặt');
+    await v.page.click('.setup .seg button', '1–100');
+    await v.press('Gợi ý');
   }],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];

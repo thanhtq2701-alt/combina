@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { Match } from '../web/js/core/match.js';
 import { Solver } from '../web/js/core/solver.js';
+import { cards, cardsStart } from '../web/js/games/cards.js';
 import { chomp, chompStart } from '../web/js/games/chomp.js';
 import { nim } from '../web/js/games/nim.js';
 import { makePileGame, pileTable, range } from '../web/js/games/pile.js';
@@ -19,6 +20,7 @@ import { PROBLEMS, dotted, shortSource } from '../web/js/problems/index.js';
 import { START as ONE_PILE } from '../web/js/problems/mot-dong.js';
 import { START as NIM } from '../web/js/problems/nim.js';
 import { START as HAI_PHONG } from '../web/js/problems/ts10-hai-phong-2017.js';
+import { START as CARDS } from '../web/js/problems/thpt-binh-phuoc-2023-c4.js';
 import { START as THAI_NGUYEN } from '../web/js/problems/ts10-thai-nguyen-2012-c3b.js';
 import { pathToAllTails } from '../web/js/puzzles/coins.js';
 
@@ -36,6 +38,7 @@ describe('Ván lúc mở trang', () => {
     assert.ok(new Solver(nim).wins(NIM), 'Nim');
     assert.ok(new Solver(chomp).wins(chompStart(CHOMP.rows, CHOMP.cols)), 'Chomp');
     assert.ok(new Solver(split).wins([SPLIT]), 'tách số');
+    assert.ok(new Solver(cards).wins(cardsStart(CARDS.n)), 'trò chơi thẻ');
   });
 
   it('đồng xu: ván đầu lật hết được, bản thu nhỏ của đề thì không, giống 2025 đồng lật 10', () => {
