@@ -64,9 +64,9 @@ Chưa thấy tờ đề, cần tìm: Hà Nội 2023–2024 (hai túi kẹo 18 v�
 
 ## Ý tưởng tiếp theo
 - Bộ máy đếm (bảng trên).
-- Lọc trang chủ theo dạng bài và theo lớp.
 
 ## Đã làm
+- Trang chủ lọc bài theo dạng và cấp thi (`web/js/lib/filter.js`), lựa chọn nằm trên địa chỉ (`#/?dang=tro-choi&cap=thpt`). Bài mới có `type` mới thì thêm vào một nhóm ở đó; test báo nếu quên.
 - Lõi chung cho trò hai người: bộ giải có ghi nhớ, xem lại ván (nước sai đầu tiên từng người; thua mà không sai thì không chúc mừng; mức Dễ chỉ ra nước máy sai), thử nước của đối thủ sau một nước đúng.
 - Một đống với tập nước đi S bất kì, luật thường và luật "ai bốc cuối thì thua"; tìm chu kì kèm chứng minh (đoạn trùng dài max S); test vét cạn.
 - Nim (XOR, đối chiếu vét cạn), Chomp (người đi trước thắng mọi bảng trừ 1×1, vét cạn đến 6×6).

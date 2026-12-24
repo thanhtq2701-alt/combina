@@ -7,6 +7,7 @@ import { Solver } from '../web/js/core/solver.js';
 import { makeCandyGame } from '../web/js/games/candy.js';
 import { cards, cardsStart, partner } from '../web/js/games/cards.js';
 import { divisorGame } from '../web/js/games/divisor.js';
+import { matches } from '../web/js/lib/filter.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
@@ -257,6 +258,49 @@ const CASES = [
     await v.page.run(() => history.back());
     await appears(v, '.at-home');
     assert.ok(Math.abs((await v.page.run(() => window.scrollY)) - y) < 3, 'về đúng chỗ cũ');
+  }],
+
+  ['lọc bài: theo dạng và cấp thi, giữ trên địa chỉ, vào bài rồi quay lại vẫn còn', async (open) => {
+    const v = await open({ host: '127.0.0.2' });
+    const live = PROBLEMS.filter((p) => p.status === 'da-duyet');
+    /** @param {import('../web/js/lib/filter.js').Filter} f */
+    const size = (f) => live.filter((p) => matches(p, f)).length;
+    const shown = () => v.page.run(() => [...document.querySelectorAll('.card')].filter((e) => e.getClientRects().length > 0).length);
+    const hash = () => v.page.run(() => location.hash);
+    const radio = (/** @type {number} */ row, /** @type {number} */ i) => `.filters .field:nth-child(${row}) button:nth-child(${i})`;
+    const games = size({ kind: 'tro-choi', level: 'tat-ca' });
+    const both = size({ kind: 'tro-choi', level: 'lop-9' });
+
+    await v.page.click(radio(1, 2));
+    assert.equal(await shown(), games);
+    assert.equal(await hash(), '#/?dang=tro-choi');
+    assert.equal(await text(v, radio(2, 2)), `Lớp 9 (${both})`, 'số trên nút tính cả lựa chọn ở hàng kia');
+    await v.page.click(radio(2, 2));
+    assert.equal(await shown(), both);
+    assert.equal(await text(v, '.found span'), `Đang hiện ${both}/${live.length} bài.`);
+    assert.equal(await v.page.run(() => document.querySelectorAll('.shelf:not([hidden])').length), 1, 'mục Kinh điển trống thì ẩn');
+
+    await v.page.run(() => /** @type {HTMLElement} */ (document.querySelector('.card:not([hidden])')).click());
+    await appears(v, '.at-problem');
+    assert.equal(await text(v, '.crumb a'), '← Các bài đang lọc');
+    await v.page.click('.crumb a');
+    await appears(v, '.at-home');
+    assert.equal(await shown(), both, 'quay lại bằng link vẫn còn lọc');
+    await v.page.click('.lang-btn');
+    assert.equal(await shown(), both, 'đổi ngôn ngữ vẫn còn lọc');
+    await v.page.click('.lang-btn');
+
+    await v.press('Bỏ lọc');
+    assert.equal(await shown(), live.length);
+    assert.equal(await hash(), '#/');
+    assert.equal((await focused(v)).text, `Tất cả (${live.length})`, 'tiêu điểm không rơi mất khi nút Bỏ lọc biến mất');
+    await v.page.key('ArrowRight');
+    assert.equal(await shown(), games, 'phím mũi tên đổi được nhóm');
+
+    await v.walk('#/?dang=bien-doi&cap=vao-10');
+    assert.equal(await shown(), size({ kind: 'bien-doi', level: 'vao-10' }));
+    await v.page.click('#nav a');
+    await until(async () => (await shown()) === live.length, 'bấm "Các bài" thì về danh sách đầy đủ');
   }],
 
   ['trang thật: chỉ hiện bài đã duyệt, địa chỉ lạ thì báo không tìm thấy', async (open) => {

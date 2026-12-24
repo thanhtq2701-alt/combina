@@ -1,5 +1,6 @@
 import { PROBLEMS } from './problems/index.js';
 import { clear, h } from './lib/dom.js';
+import { filterHash, readFilter } from './lib/filter.js';
 import { getLang, pickLang, setLang, tr } from './lib/i18n.js';
 import { homePage } from './pages/home.js';
 import { SOURCE_URL, howPage } from './pages/how.js';
@@ -107,17 +108,30 @@ function chrome() {
 
 /** Chỗ đang đọc ở trang chủ, để quay lại đúng chỗ đó. */
 let homeScroll = 0;
+/** Địa chỉ trang chủ lần gần nhất, kèm bộ lọc: link quay lại ở trang bài dẫn về đây. */
+let homeHash = '#/';
 let current = '';
+
+/** Người xem đổi bộ lọc: sửa địa chỉ tại chỗ, không thêm bước cho nút lùi. @param {import('./lib/filter.js').Filter} f */
+function onFilter(f) {
+  homeHash = filterHash(f);
+  history.replaceState(history.state, '', homeHash);
+}
 
 /** @returns {{ name: string, page: () => Page }} */
 function match() {
   const id = location.hash.match(/^#\/bai\/([a-z0-9-]+)$/)?.[1];
   if (id) {
     const p = visible.find((x) => x.id === id);
-    return p ? { name: 'problem', page: () => problemPage(p, visible) } : { name: 'missing', page: missingPage };
+    return p ? { name: 'problem', page: () => problemPage(p, visible, homeHash) } : { name: 'missing', page: missingPage };
   }
   if (location.hash === '#/may-nghi-the-nao') return { name: 'how', page: howPage };
-  return /^(#\/?)?$/.test(location.hash) ? { name: 'home', page: () => homePage(visible) } : { name: 'missing', page: missingPage };
+  const filter = readFilter(location.hash);
+  if (!filter) return { name: 'missing', page: missingPage };
+  // Sang một danh sách khác thì đọc từ đầu trang.
+  if (filterHash(filter) !== homeHash) homeScroll = 0;
+  homeHash = filterHash(filter);
+  return { name: 'home', page: () => homePage(visible, filter, onFilter) };
 }
 
 /** Dựng trang theo địa chỉ hiện tại. */
