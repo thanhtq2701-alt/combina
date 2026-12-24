@@ -11,6 +11,7 @@ export default {
   title: '16 bóng đèn đổi ba màu',
   blurb: 'Bấm một ô thì cả hàng và cột của nó đổi màu. Đưa được cả bảng về màu vàng không?',
   source: {
+    place: 'Huế',
     exam: 'Kỳ thi chọn học sinh giỏi thành phố trung học cơ sở, Sở GD&ĐT thành phố Huế, năm học 2025–2026, môn Toán',
     item: 'Câu 6 (2,0 điểm)',
     checked: 'ban-scan',
@@ -63,7 +64,7 @@ When a square is pressed, all 4 lamps in its row change, so that row's sum goes 
 
 At the start all four sums are 0, so the four rows always have equal remainders. If only the top-left lamp were yellow, the first row would have sum 1 and the other three would have sum 0. These remainders differ, so that state is impossible.
 
-On this page: press "Show row and column remainders" to see that the numbers on the edges are always equal. Press "Computer solves" to get the fewest presses. The computer has checked every way and confirms that part a cannot be done in fewer than 4 presses.`,
+On this page: press "Show row and column remainders" to see that the numbers on the edges are always equal. Press "Ask the computer" to get the fewest presses. The computer has checked every way and confirms that part a cannot be done in fewer than 4 presses.`,
     source: {
       exam: 'Huế city gifted-student contest for lower secondary, school year 2025–2026, Mathematics',
       item: 'Question 6 (2.0 points)',

@@ -1,18 +1,21 @@
 {
   "name": "combina",
-  "version": "0.5.0",
-  "description": "Toán tổ hợp chơi được: trò chơi và câu đố lấy từ đề thi Toán lớp 9-12. Không cần build, không phụ thuộc gói ngoài.",
+  "version": "1.0.0",
+  "description": "Combinatorics you can play: closing questions of Vietnamese maths exams as games and puzzles. No build step, no dependencies.",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node tools/serve.js",
     "test": "node --test \"tests/*.test.js\"",
-    "shot": "node tools/screenshot.js"
+    "e2e": "node tools/e2e.js",
+    "shot": "node tools/screenshot.js",
+    "images": "node tools/images.js"
   },
   "engines": {
     "node": ">=22"
   },
   "license": "Apache-2.0",
+  "homepage": "https://combina-m17o.onrender.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/thanhtq2701-alt/combina.git"

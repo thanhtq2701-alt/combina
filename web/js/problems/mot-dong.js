@@ -1,5 +1,8 @@
-import { stonesSvg } from '../ui/boards.js';
+import { stonesSvg, triangle } from '../ui/boards.js';
 import { mountPileProblem } from '../ui/pileProblem.js';
+
+/** Ván lúc mở trang: thế thắng cho người đi trước (tests/problems.test.js kiểm). */
+export const START = { kChoices: [1, 2, 3, 4, 5, 6], k: 3, n: 21 };
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -38,6 +41,6 @@ For which n and k can the first player force a win? How should they play?`,
 
 So the first player wins exactly when n is not a multiple of k + 1. The strategy: first take r stones (r is the remainder of n divided by k + 1). After that, whenever the opponent takes x stones, take k + 1 − x. After each of your turns the number left is a multiple of k + 1, and in the end it is 0.`,
   },
-  thumb: () => stonesSvg(17),
-  mount: (root) => mountPileProblem(root, { kChoices: [1, 2, 3, 4, 5, 6], k: 3, n: 21 }),
+  thumb: () => stonesSvg(15, 15, triangle, (i) => (i >= 12 ? 'take' : '')),
+  mount: (root) => mountPileProblem(root, START),
 };

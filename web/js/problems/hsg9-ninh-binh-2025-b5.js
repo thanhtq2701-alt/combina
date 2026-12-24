@@ -1,8 +1,13 @@
 import { split } from '../games/split.js';
 import { clear, field, h, numberInput } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
+import { scroller } from '../ui/keys.js';
+import { wlCell, wlLegend } from '../ui/pileTable.js';
 import { mountPlay } from '../ui/play.js';
-import { splitBoard } from '../ui/splitBoard.js';
+import { numberRow, splitBoard } from '../ui/splitBoard.js';
+
+/** Số viết trên bảng lúc mở trang: thế thắng cho người đi trước (tests/problems.test.js kiểm). */
+export const START = 10;
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -14,6 +19,7 @@ export default {
   title: 'Tách số cho tới khi chỉ còn 1 và 2',
   blurb: 'Mỗi lượt tách một số thành hai. Ai làm bảng chỉ còn 1 và 2 thì thắng.',
   source: {
+    place: 'Ninh Bình',
     exam: 'Đề thi chọn học sinh giỏi lớp 9 THCS cấp tỉnh, Sở GD&ĐT tỉnh Ninh Bình, năm học 2024–2025 (thi ngày 18/02/2025), môn Toán',
     item: 'Bài 5 (3,0 điểm)',
     checked: 'ban-scan',
@@ -83,26 +89,28 @@ The argument works for every n: the second player wins when n is odd and n ≥ 5
       note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
     },
   },
-  // Thẻ bài là một đường link, nên hình không được chứa nút bấm.
-  thumb: () => h('div', { class: 'num-row' }, ...[7, 5, 4, 2, 1].map((v) => h('span', { class: `num-tile${v > 2 ? ' big' : ''}` }, v))),
+  thumb: () => numberRow([7, 5, 4, 2, 1]),
   mount(root) {
-    let n = 10;
+    let n = START;
     const playBox = h('div', {});
-    const row = h(
-      'ul',
-      { class: 'wl-row' },
-      ...Array.from({ length: 18 }, (_, i) => i + 3).map((k) =>
-        h('li', { class: `chip ${split.oracle?.([k]) ? 'win' : 'lose'}` }, `${k}: `, split.oracle?.([k]) ? tr('T') : tr('B')),
-      ),
-    );
+    const table = Array.from({ length: 18 }, (_, i) => i + 3).map((k) => wlCell(k, split.oracle?.([k]) ?? false));
     clear(
       root,
-      h('div', { class: 'controls' }, field(tr('Số lúc đầu'), numberInput(n, 3, 24, (v) => ((n = v), play.restart()), tr('Số lúc đầu')))),
       playBox,
-      h('h2', {}, tr('Bảng thắng/thua')),
-      h('p', {}, tr('Với mỗi số lúc đầu từ 3 đến 20: T là người đi trước chắc thắng, B là người đi trước thua nếu đối thủ đi đúng.')),
-      row,
+      h(
+        'section',
+        { class: 'explore' },
+        h('h2', {}, tr('Bảng thắng/thua')),
+        h('div', { class: 'table-view' }, h('p', {}, tr('Mỗi ô là một số lúc đầu, từ 3 đến 20: ai thắng nếu cả hai đi đúng?')), scroller(h('div', { class: 'wl' }, ...table)), wlLegend()),
+      ),
     );
-    const play = mountPlay(playBox, { game: split, board: splitBoard, start: () => [n], status: (s) => tr('Còn {n} số lớn hơn 2', { n: s.filter((x) => x > 2).length }) });
+    const play = mountPlay(playBox, {
+      game: split,
+      board: splitBoard,
+      start: () => [n],
+      status: (s) => tr('Còn {n} số lớn hơn 2', { n: s.filter((x) => x > 2).length }),
+      settings: [field(tr('Số lúc đầu'), numberInput(n, 3, 24, (v) => ((n = v), play.restart()), tr('Số lúc đầu')))],
+      summary: () => tr('Bắt đầu từ số {n}', { n }),
+    });
   },
 };

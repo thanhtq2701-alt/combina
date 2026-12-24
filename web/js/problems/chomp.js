@@ -1,8 +1,12 @@
 import { chomp, chompStart } from '../games/chomp.js';
-import { clear, field, h } from '../lib/dom.js';
+import { field, selectBox } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
 import { chompBoard } from '../ui/boards.js';
 import { mountPlay } from '../ui/play.js';
+
+/** Cỡ thanh sô-cô-la lúc mở trang (thế thắng cho người đi trước; tests/problems.test.js kiểm). */
+export const START = { rows: 4, cols: 5 };
+const SIZES = [2, 3, 4, 5, 6, 7];
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -41,28 +45,19 @@ This argument shows that a winning move exists, but it does not say which one. O
 
 After a right move, open "Game review" and press "Try an opponent's move" to play for your opponent and see how the computer replies.`,
   },
-  thumb: () => chompBoard(() => 6).render([6, 6, 5, 3], {}),
+  thumb: () => chompBoard(() => 6).render([6, 6, 5, 3], { still: true }),
   mount(root) {
-    let rows = 4;
-    let cols = 5;
-    /** @param {string} label @param {number} v @param {(x: number) => void} set */
-    const sel = (label, v, set) => {
-      const el = h('select', { 'aria-label': label });
-      for (let i = 2; i <= 7; i++) el.append(h('option', { value: i, selected: i === v }, i));
-      el.addEventListener('change', () => (set(Number(el.value)), play.restart()));
-      return field(label, el);
-    };
-    const playBox = h('div', {});
-    clear(
-      root,
-      h('div', { class: 'controls' }, sel(tr('Số hàng'), rows, (x) => (rows = x)), sel(tr('Số cột'), cols, (x) => (cols = x))),
-      playBox,
-    );
-    const play = mountPlay(playBox, {
+    let { rows, cols } = START;
+    const play = mountPlay(root, {
       game: chomp,
       board: chompBoard(() => cols),
       start: () => chompStart(rows, cols),
       status: (r) => tr('Còn {n} ô', { n: r.reduce((a, x) => a + x, 0) }),
+      settings: [
+        field(tr('Số hàng'), selectBox(SIZES, rows, (x) => ((rows = x), play.restart()), tr('Số hàng'))),
+        field(tr('Số cột'), selectBox(SIZES, cols, (x) => ((cols = x), play.restart()), tr('Số cột'))),
+      ],
+      summary: () => tr('Thanh {rows}×{cols}', { rows, cols }),
     });
   },
 };

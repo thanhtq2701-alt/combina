@@ -1,51 +1,140 @@
-# Combina · Toán tổ hợp chơi được
+<div align="center">
 
-Bài cuối trong đề thi Toán lớp 9–12 thường là bài tổ hợp: trò chơi bốc sỏi, tô màu bảng, biến đổi theo luật. Combina biến từng bài thành thứ chơi được. Máy biết thế nào thắng, thế nào thua, và chỉ ra nước sai đầu tiên của bạn.
+<img src="web/favicon.svg" width="76" alt="">
 
-- **Trò chơi hai người**: đấu với máy (Khó/Dễ) hoặc với bạn. Hết ván thì xem lại: nước sai đầu tiên của từng người, nước đúng lúc đó, và thử đi thay đối thủ để xem máy đáp.
-- **Bảng thắng/thua**: máy tô mọi thế từ 0 đến 40, tìm chu kì và chứng minh chu kì đó lặp mãi, rồi áp vào số lớn trong đề (như n = 2012).
-- **Câu đố**: tô bảng, lan màu… Máy kiểm luật, vét cạn với bảng nhỏ, và chỉ ra lập luận đếm khi nó đủ để kết luận.
-- Hai ngôn ngữ: tiếng Việt và tiếng Anh, chọn ở đầu trang (hoặc `?lang=en` trên địa chỉ).
-- Mỗi bài đề thi được viết lại bằng lời của Combina, ghi rõ nguồn (kì thi, năm, số câu) và mức đối chiếu với đề gốc. Lời giải tự viết.
+# Combina
 
-## Chạy
+**Combinatorics you can play.**<br>
+Closing questions of Vietnamese maths exams, turned into games and puzzles.<br>
+The computer plays perfectly, then circles your first mistake in red.
 
-Cần Node ≥ 22. Không có gói phụ thuộc, không cần `npm install`.
+**[▶ Play in English](https://combina-m17o.onrender.com/?lang=en)** &nbsp;·&nbsp; [Chơi bằng tiếng Việt](https://combina-m17o.onrender.com/?lang=vi) &nbsp;·&nbsp; [README tiếng Việt](README.vi.md)
+
+[![CI](https://github.com/thanhtq2701-alt/combina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thanhtq2701-alt/combina/actions/workflows/ci.yml)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-12806f)](package.json)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-2459c5)](LICENSE)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/play-dark-still.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/play-light-still.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/play-dark.png">
+  <img src="docs/images/play-light.png" width="560" alt="A short game with 15 stones. The player takes 1 stone when taking 3 was right, and loses. A chart then shows the win passing to the computer at move 3, and a red pen circles that move.">
+</picture>
+
+</div>
+
+## Why
+
+Maths exams in Vietnam often end with a combinatorics question: stones to take, a grid to colour, lamps to switch. On paper you can only write a proof. Here you play the question first, lose to a computer that never slips, and see exactly where the win got away.
+
+- **It finds your first mistake.** Before every move, one of the two players can force a win. After the game a chart follows that advantage from move to move, and the red pen circles the move where you gave it away. You can play on from that exact position.
+- **It is honest about lost games.** If you started in a losing position and the computer made no mistake, it tells you that nobody beats correct play from there, and offers to swap who starts.
+- **It proves patterns.** From a small table of wins and losses it finds the period, shows why the pattern must repeat forever, and applies it far beyond the table, to n = 2025 for example.
+- **It knows what is possible.** For puzzles it checks every case on small boards, gives the shortest solution, or explains why there is none.
+
+Everything works in English and Vietnamese, on a phone, with a keyboard, in light and dark.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/period-dark.png">
+  <img src="docs/images/period-light.png" alt="A table of winning and losing positions for 0 to 43 stones, lined up in rows of 11 so that the losing positions form columns, followed by a short proof that the pattern repeats forever.">
+</picture>
+<br><b>A pattern with its proof.</b> Take 4, 5 or 7 stones; if you cannot move, you lose. The table repeats every 11 stones.
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/grid-dark.png">
+  <img src="docs/images/grid-light.png" alt="A 10 by 10 grid coloured red, yellow and blue with no rectangle whose four corners share a colour. The page gives it full marks.">
+</picture>
+<br><b>The exact boundary.</b> Three colours, and no rectangle with four corners of one colour. It can be done on 10×10. From 11×11 up, a counting argument rules it out.
+</td>
+</tr>
+</table>
+
+## The problems
+
+| Play | From | The question |
+|---|---|---|
+| [A 12×12 grid in three colours](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-thanh-hoa-2025-c10) | Thanh Hóa, 2025–2026, Question 10 | Are there always four squares of one colour at the corners of a rectangle? |
+| [Red spreading on a 3×3 grid](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-can-tho-2026-c7) | Cần Thơ, 2025–2026, Question 7 | Red spreads to side neighbours. What is the fewest steps to fill the grid? |
+| [Split numbers until only 1s and 2s remain](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-ninh-binh-2025-b5) | Ninh Bình, 2024–2025, Problem 5 | Who can force a win when the game starts from 2025? |
+| [16 lamps in three colours](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-hue-2026-c6) | Huế, 2025–2026, Question 6 | A press changes a whole row and column. Can every lamp turn yellow? Can just one? |
+| [Flip 10 of 2025 coins](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lai-chau-2025-c5b) | Lai Châu, 2024–2025, Question 5b | Can all the coins ever show tails? |
+| [The sign-flipping game](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-tuyen-quang-2026-c5) | Tuyên Quang, 2025–2026, Question 5 | Flip the signs of any row or column with a negative sum. Can this go on forever? |
+| [Replace two numbers until one is left](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-thai-nguyen-2026-b6) | Thái Nguyên, 2025–2026, Problem 6 | Replace a and b with ab/(a + b + 1). Does the order change the last number? |
+
+Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
+
+The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
+
+## How the computer thinks
+
+There is no machine learning here, and nothing is guessed. Each two-player game is one small object:
+
+```js
+const takeOneToThree = {
+  moves: (n) => [1, 2, 3].filter((k) => k <= n), // an empty list means the game is over
+  play: (n, k) => n - k,
+  key: String,
+  moveKey: String,
+  describe: (k) => `take ${k}`,
+};
+```
+
+The solver, the game review and the whole interface are written once and work with any such object.
+
+1. **Work backwards.** A position is winning if some move leaves the opponent in a losing one. [`solver.js`](web/js/core/solver.js) searches once and remembers every position.
+2. **Find the first mistake.** With correct play the player who can force a win never changes. [`review.js`](web/js/core/review.js) walks through the finished game and marks each move where it did.
+3. **Prove the period.** Whether n stones is a winning position depends only on the positions n − s, where s is an allowed move. So once a stretch as long as the largest move repeats, everything after it repeats too ([`pile.js`](web/js/games/pile.js)).
+4. **Check the shortcuts.** Fast formulas, such as the XOR rule for Nim, are compared with a full search in the tests.
+5. **Find the boundary.** For the colouring puzzle, a stored 10×10 grid shows that avoiding rectangles is possible, and counting same-colour pairs shows that from 11×11 up it is not ([`rectangle.js`](web/js/puzzles/rectangle.js)).
+
+The site has an interactive version of this explanation: [How the computer thinks](https://combina-m17o.onrender.com/?lang=en#/may-nghi-the-nao).
+
+## Under the hood
+
+- **Plain JavaScript modules** with JSDoc types. No framework, no build step, no packages, for the site and for its tools.
+- **Tested mathematics.** Rules and search never touch the page, so they run under `node --test`. Answers and claims made on the site are checked there by brute force.
+- **Tested interface.** `npm run e2e` plays the real site in Chrome with a mouse, a keyboard and a finger. `npm run shot` captures every page in both languages, wide and narrow, light and dark, and fails on console errors, overflow, clipped text or small buttons. Both drive the browser directly through the DevTools protocol.
+- **Accessible by design.** A grid is a single Tab stop with arrow keys inside, focus survives every redraw, and a test measures the contrast of text and shapes in both themes (WCAG AA).
+- **Private.** No accounts, cookies or tracking, and nothing is loaded from other sites. A strict Content Security Policy enforces it. The browser stores one thing: the language you picked.
+
+## Run it
+
+You need Node 22 or later. There is nothing to install.
 
 ```sh
-npm start      # http://localhost:8080
-npm test       # test vét cạn cho lõi, câu đố, danh mục bài và bảo mật
-npm run shot   # (khi đang chạy npm start) chụp mọi trang vào var/shots/, báo lỗi console
+npm start         # http://localhost:8080
+npm test          # rules, solvers, puzzles, translations, contrast, security
+npm run e2e       # plays the site in Chrome or Edge
+npm run shot      # captures every page into var/shots/ and checks the layout
+npm run images    # rebuilds the images in this README from the site itself
 ```
 
-Bài nháp (chưa duyệt) chỉ hiện khi chạy trên máy nhà.
-
-## Cấu trúc
+## Project layout
 
 ```
-web/                 toàn bộ trang (Render chỉ đăng thư mục này)
-  index.html
-  css/style.css
-  js/app.js          trang chủ, trang bài, biển dẫn Thanh's City
-  js/core/           lõi chung: Game, bộ giải có ghi nhớ, xem lại ván
-  js/games/          luật từng trò: một đống (tập nước đi bất kì, luật thường/ai bốc cuối thua), Nim, Chomp
-  js/puzzles/        câu đố: tô màu tránh hình chữ nhật, lan màu
-  js/ui/             giao diện chơi chung, bàn vẽ SVG, bảng thắng/thua
-  js/problems/       mỗi bài một file; index.js là danh mục
-  js/lib/dom.js      dựng DOM an toàn (không dùng chuỗi HTML)
-  js/lib/i18n.js     tr()/loc(): hai ngôn ngữ
-  js/i18n/en.js      bản tiếng Anh của giao diện
-tests/               node --test
-tools/serve.js       server tĩnh cho máy nhà, cùng header bảo mật với render.yaml
-tools/screenshot.js  chụp màn hình bằng Chrome headless
-docs/PROJECT.md      kế hoạch, quy trình lấy đề, danh sách bài
+web/                the whole site; this folder is what gets deployed
+  js/core/          Game interface, solver, match, first-mistake review
+  js/games/         rules: one pile, Nim, Chomp, splitting numbers
+  js/puzzles/       rules: rectangles, spreading, lamps, coins, signs, merging
+  js/ui/            boards, the shared game interface, charts, the red pen, keyboard support
+  js/pages/         home, problem page, how the computer thinks, messages
+  js/problems/      one file per problem; index.js is the catalogue
+  js/lib/           safe DOM building, translation
+  js/i18n/en.js     English text of the interface
+  css/              tokens (colours, type), page, play area, boards
+tests/              node --test
+tools/              local server, browser driver, end-to-end checks, screenshots, images
+docs/PROJECT.md     plan, sources and candidates (in Vietnamese)
 ```
 
-## Thêm một bài
+**To add a problem**, create `web/js/problems/<id>.js` with its Vietnamese and English text, source, thumbnail and board, then import it in `index.js`. A new two-player game needs only the object shown above and a function that draws its board. The solver, hints, review and keyboard support come with it.
 
-1. Tạo `web/js/problems/<id>.js` theo kiểu `Problem` trong `web/js/problems/index.js` (xem một bài có sẵn cùng dạng), kèm khối `en: {…}` bản tiếng Anh.
-2. Thêm một dòng import vào `web/js/problems/index.js`.
-3. Luật mới: thêm logic thuần vào `web/js/games/` hoặc `web/js/puzzles/` kèm test vét cạn; trò hai người thì khai một `Game` và một `Board`, phần chơi và xem lại ván có sẵn.
-4. `npm test`, `npm start`, `npm run shot`.
+## Licence
 
-Quy tắc ghi nguồn và duyệt bài: xem `CLAUDE.md` và `docs/PROJECT.md`.
+Code: [Apache-2.0](LICENSE). Fonts: [Be Vietnam Pro](web/fonts/OFL-BeVietnamPro.txt) and [Barlow Condensed](web/fonts/OFL-BarlowCondensed.txt), SIL Open Font License 1.1.
+
+Combina is the school of [Thanh's City](https://thanhcity.onrender.com/#truong-hoc), a small city of web projects.

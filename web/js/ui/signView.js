@@ -1,6 +1,10 @@
 import { ceiling, explore, flipLine, lineSums, negatives, randomGrid, total } from '../puzzles/signs.js';
-import { clear, field, h } from '../lib/dom.js';
+import { btn, clear, field, h, noteBox, press, selectBox } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
+import { cls } from './boards.js';
+import { climbChart } from './climbChart.js';
+import { keepFocus } from './keys.js';
+import { topMark } from './redPen.js';
 
 /** @typedef {import('../puzzles/signs.js').Line} Line */
 
@@ -15,11 +19,11 @@ export const FIRST_GRID = [
 /** Dấu trừ dài cho dễ đọc. @param {number} x */
 const show = (x) => (x < 0 ? `−${-x}` : String(x));
 
-/** @param {number} x */
-const cell = (x) => h('td', { class: x < 0 ? 'neg' : 'pos' }, show(x));
+/** @param {number} x @param {boolean} [flipped] */
+const cell = (x, flipped) => h('td', { class: cls(x < 0 ? 'neg' : 'pos', flipped && 'flipped') }, show(x));
 
 /** Hình bảng số, không có nút. @param {number[][]} g */
-export const signTable = (g) => h('table', { class: 'signs' }, h('tbody', {}, ...g.map((row) => h('tr', {}, ...row.map(cell)))));
+export const signTable = (g) => h('table', { class: 'signs' }, h('tbody', {}, ...g.map((row) => h('tr', {}, ...row.map((x) => cell(x))))));
 
 /** Trò đổi dấu: bấm tổng âm ở rìa để đổi dấu cả hàng hoặc cột đó. @param {HTMLElement} root */
 export function mountSigns(root) {
@@ -31,34 +35,24 @@ export function mountSigns(root) {
   /** @type {Line | null} */
   let tip = null;
 
-  const sizeSel = h('select', { 'aria-label': tr('Kích thước bảng') });
-  for (let n = 3; n <= 8; n++) sizeSel.append(h('option', { value: n, selected: n === start.length }, `${n}×${n}`));
-  sizeSel.addEventListener('change', () => fresh());
-  const status = h('p', { class: 'status', 'aria-live': 'polite' });
+  let size = start.length;
+  const status = h('div', { class: 'status', 'aria-live': 'polite' });
   const board = h('div', { class: 'board sign-board' });
-  const history = h('p', { class: 'src' });
-  const note = h('p', { class: 'hint', 'aria-live': 'polite' });
-  const totalBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => ((showTotals = !showTotals), draw()) }, tr('Hiện tổng cả bảng'));
+  const history = h('div', {});
+  const note = noteBox();
+  const totalBtn = btn(tr('Hiện tổng cả bảng'), () => ((showTotals = !showTotals), draw()), 'ghost');
   clear(
     root,
-    h(
-      'div',
-      { class: 'controls' },
-      field(tr('Bảng'), sizeSel),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => fresh() }, tr('Bảng khác')),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => reset() }, tr('Làm lại')),
-      totalBtn,
-      h('button', { type: 'button', class: 'btn', onclick: () => ask() }, tr('Máy xét hết')),
-    ),
-    h('p', {}, tr('Thử thách: từ cùng một bảng, hãy kết thúc nhanh nhất có thể, rồi thử kéo dài lâu nhất có thể.')),
+    h('div', { class: 'controls' }, field(tr('Bảng'), selectBox([3, 4, 5, 6, 7, 8], size, (n) => ((size = n), fresh()), tr('Kích thước bảng'), (n) => `${n}×${n}`))),
     status,
     board,
-    history,
+    h('div', { class: 'actions' }, btn(tr('Máy xét hết'), () => ask(), 'ghost'), btn(tr('Làm lại'), () => reset(), 'ghost'), btn(tr('Bảng khác'), () => fresh(), 'ghost'), totalBtn),
     note,
+    history,
   );
 
   function fresh() {
-    start = randomGrid(Number(sizeSel.value));
+    start = randomGrid(size);
     reset();
   }
 
@@ -66,16 +60,19 @@ export function mountSigns(root) {
     g = start;
     totals = [total(g)];
     tip = null;
-    note.textContent = '';
+    clear(note);
     draw();
   }
 
   function ask() {
     const e = explore(g);
     tip = e.first;
-    note.textContent = tip
-      ? tr('Từ đây, đi cách nào cũng phải dừng: ít nhất {min} bước, nhiều nhất {max} bước. Tổng viền đậm là bước đầu của một cách nhanh nhất.', { min: e.min, max: e.max })
-      : tr('Không còn hàng hay cột nào có tổng âm.');
+    clear(
+      note,
+      tip
+        ? tr('Từ đây, đi cách nào cũng phải dừng: ít nhất {min} bước, nhiều nhất {max} bước. Tổng viền đậm là bước đầu của một cách nhanh nhất.', { min: e.min, max: e.max })
+        : tr('Không còn hàng hay cột nào có tổng âm.'),
+    );
     draw();
   }
 
@@ -84,54 +81,72 @@ export function mountSigns(root) {
     g = flipLine(g, line);
     totals.push(total(g));
     tip = null;
-    note.textContent = '';
-    draw();
+    clear(note);
+    draw(line);
   }
 
   /** @param {Line} line @param {number} sum */
   function sumButton(line, sum) {
     const vars = { i: line.i + 1, s: show(sum) };
-    const hot = tip?.kind === line.kind && tip.i === line.i;
+    const label = line.kind === 'row' ? tr('Hàng {i}, tổng {s}: đổi dấu', vars) : tr('Cột {i}, tổng {s}: đổi dấu', vars);
+    const good = tip?.kind === line.kind && tip.i === line.i;
     return h(
       'button',
       {
         type: 'button',
-        class: `sum-btn${sum < 0 ? ' neg' : ''}${hot ? ' good' : ''}`,
+        class: cls('sum-btn', sum < 0 && 'neg', good && 'good'),
+        'data-k': `${line.kind}-${line.i}`,
         disabled: sum >= 0,
-        'aria-label': line.kind === 'row' ? tr('Hàng {i}, tổng {s}: đổi dấu', vars) : tr('Cột {i}, tổng {s}: đổi dấu', vars),
+        'aria-label': good ? [label, tr('Máy gợi ý bước này.')].join('. ') : label,
         onclick: () => flip(line),
       },
       show(sum),
     );
   }
 
-  function draw() {
+  /** So số bước đã đi với cách nhanh nhất và lâu nhất từ bảng lúc đầu. @param {number} steps */
+  function compare(steps) {
+    const { min, max } = explore(start);
+    if (steps === min) return topMark(tr('Không thể dừng sớm hơn.'));
+    if (steps === max) return topMark(tr('Không thể kéo dài hơn.'));
+    return h('span', {}, tr('Từ cùng bảng này còn cách dừng sớm hơn, và cả cách kéo dài hơn.'));
+  }
+
+  /** @param {Line} [flipped] hàng hoặc cột vừa đổi dấu */
+  function draw(flipped) {
     const { rows, cols } = lineSums(g);
     const steps = totals.length - 1;
     const done = negatives(g).length === 0;
-    status.className = `status${done ? ' ok' : ''}`;
-    status.textContent = done
-      ? tr('Dừng sau {n} bước: mọi hàng, mọi cột đều có tổng không âm.', { n: steps })
-      : tr('Số bước: {n}. Bấm một tổng âm ở rìa để đổi dấu cả hàng hoặc cột đó.', { n: steps });
-    const scroll = board.scrollLeft;
     clear(
-      board,
-      h(
-        'table',
-        { class: 'signs' },
+      status,
+      h('strong', { class: done ? 'ok' : '' }, done ? tr('Dừng sau {n} bước: mọi hàng, mọi cột đều có tổng không âm.', { n: steps }) : tr('Số bước: {n}.', { n: steps })),
+      done ? compare(steps) : h('span', {}, tr('Bấm một tổng âm ở rìa để đổi dấu cả hàng hoặc cột đó. Thử kết thúc thật nhanh, rồi thử kéo thật dài.')),
+    );
+    const scroll = board.scrollLeft;
+    const isFlipped = (/** @type {number} */ r, /** @type {number} */ c) => flipped && (flipped.kind === 'row' ? r : c) === flipped.i;
+    keepFocus(board, () =>
+      clear(
+        board,
         h(
-          'tbody',
-          {},
-          ...g.map((row, i) => h('tr', {}, ...row.map(cell), h('td', { class: 'row-sum' }, sumButton({ kind: 'row', i }, rows[i])))),
-          h('tr', {}, ...cols.map((v, i) => h('td', {}, sumButton({ kind: 'col', i }, v)))),
+          'table',
+          { class: 'signs' },
+          h(
+            'tbody',
+            {},
+            ...g.map((row, r) => h('tr', {}, ...row.map((x, c) => cell(x, isFlipped(r, c))), h('td', { class: 'row-sum' }, sumButton({ kind: 'row', i: r }, rows[r])))),
+            h('tr', {}, ...cols.map((v, i) => h('td', {}, sumButton({ kind: 'col', i }, v)))),
+          ),
         ),
       ),
     );
     board.scrollLeft = scroll;
-    totalBtn.setAttribute('aria-pressed', String(showTotals));
-    history.textContent = showTotals
-      ? tr('Tổng cả bảng qua từng bước: {list}. Tổng này không thể vượt quá {max}, là tổng các số khi bỏ hết dấu trừ.', { list: totals.map(show).join(' → '), max: ceiling(g) })
-      : '';
+    press(totalBtn, showTotals);
+    const max = ceiling(g);
+    clear(
+      history,
+      showTotals ? climbChart(totals, max, show, board.clientWidth) : null,
+      showTotals ? h('p', { class: 'src' }, tr('Tổng cả bảng qua từng bước: {list}. Tổng này không thể vượt quá {max}, là tổng các số khi bỏ hết dấu trừ.', { list: totals.map(show).join(' → '), max })) : null,
+    );
   }
   draw();
 }

@@ -37,15 +37,35 @@ export class Solver {
   }
 
   /**
-   * Nước máy chọn. Mức khó: luôn đi đúng nếu có. Mức dễ: nửa số lần đi ngẫu nhiên.
+   * Ở thế thua, nước nào cũng thua nếu đối thủ đi đúng. Giữ lại những nước khó đáp nhất:
+   * tỉ lệ nước đáp đúng của đối thủ là nhỏ nhất. Nước làm mình thua ngay luôn xếp cuối.
+   * @param {S} s @param {M[]} ms @returns {M[]}
+   */
+  #hardestToAnswer(s, ms) {
+    const share = ms.map((m) => {
+      const t = this.game.play(s, m);
+      const replies = this.game.moves(t).length;
+      return replies ? this.winningMoves(t).length / replies : 2;
+    });
+    const least = Math.min(...share);
+    return ms.filter((_, i) => share[i] === least);
+  }
+
+  /**
+   * Nước máy chọn. Mức khó: luôn đi đúng nếu có, không có thì đi nước khó đáp nhất.
+   * Mức dễ: nửa số lần đi ngẫu nhiên.
    * @param {S} s @param {'kho' | 'de'} level @param {() => number} [rand]
    * @returns {M | undefined}
    */
   pick(s, level, rand = Math.random) {
     const all = this.game.moves(s);
     if (all.length === 0) return undefined;
-    const good = this.winningMoves(s);
-    const pool = level === 'kho' || rand() >= 0.5 ? (good.length ? good : all) : all;
+    let pool = all;
+    if (level === 'kho' || rand() >= 0.5) {
+      const good = this.winningMoves(s);
+      if (good.length) pool = good;
+      else if (level === 'kho') pool = this.#hardestToAnswer(s, all);
+    }
     return pool[Math.floor(rand() * pool.length)];
   }
 }

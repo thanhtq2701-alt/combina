@@ -33,6 +33,12 @@ export function findRects(g, max = Infinity) {
   return out;
 }
 
+/** Diện tích, tính theo số bước giữa các góc. @param {Rect} r */
+const area = (r) => (r.r2 - r.r1) * (r.c2 - r.c1);
+
+/** Hình to đứng trước: dễ thấy bốn góc hơn hẳn hình bốn ô sát nhau. @param {Rect[]} rects */
+export const largestFirst = (rects) => [...rects].sort((a, b) => area(b) - area(a));
+
 /** @param {number} x */
 const pairs = (x) => (x * (x - 1)) / 2;
 
@@ -50,6 +56,19 @@ export function countingBound(rows, cols, colors) {
   const rowPairs = pairs(rows);
   return { T, minPairs, rowPairs, forced: minPairs > rowPairs };
 }
+
+/**
+ * Một cách tô bảng 10×10 bằng ba màu mà không có hình chữ nhật nào bốn góc cùng màu.
+ * Tìm bằng luyện kim mô phỏng, chạy một lần ngoài trang; tests/puzzles.test.js kiểm lại.
+ * Lập luận đếm ép được từ 11×11 trở lên, nên 10 là cỡ bảng vuông lớn nhất còn tránh được.
+ */
+const FREE_10 = ['2201001102', '2102120110', '0210101220', '0121010022', '1221122000', '1100221021', '0002211212', '2011202011', '2020110201', '1012012120'];
+
+/**
+ * Cách tô tránh cho bảng n×n ba màu (góc trên trái của bảng 10×10 có sẵn), hoặc null nếu n > 10: khi đó không có cách nào.
+ * @param {number} n @returns {Grid | null}
+ */
+export const freeGrid = (n) => (n > FREE_10.length ? null : FREE_10.slice(0, n).map((row) => [...row].slice(0, n).map(Number)));
 
 /**
  * Tìm một cách tô không có hình chữ nhật cùng màu bằng quay lui, có giới hạn số bước.

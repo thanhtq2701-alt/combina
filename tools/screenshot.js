@@ -1,163 +1,193 @@
-// Chụp màn hình và bắt lỗi console bằng Chrome/Edge headless qua DevTools Protocol
-// (không cần gói ngoài, dùng WebSocket có sẵn của Node >= 22). Ảnh lưu vào var/shots/ (bị gitignore).
+// Chụp mọi trang và mọi trạng thái đáng xem vào var/shots/ (bị gitignore), rồi báo lỗi:
+// lỗi console, trang hay khung bị tràn ngang, nút nhỏ hơn 40px, chữ bị cắt. Có lỗi thì thoát với mã 1.
 //
-// Dùng: npm start (cổng 8080), rồi ở cửa sổ khác: npm run shot [baseUrl] [lọc tên cảnh]
-// Thoát với mã 1 nếu có lỗi console hoặc lỗi trang.
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+// Dùng: npm run shot [-- lọc-tên-cảnh] [-- http://địa-chỉ-khác/]
+// Bài mới trong web/js/problems/ tự có cảnh; chỉ thêm vào STATES khi muốn chụp một trạng thái phải bấm mới thấy.
+import { mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROBLEMS } from '../web/js/problems/index.js';
+import { until } from './browser.js';
+import { PHONE, withSite } from './site.js';
 
-const BASE = process.argv[2] || 'http://localhost:8080/';
-const ONLY = process.argv[3];
+/** @typedef {import('./site.js').Visitor} Visitor */
+
 const OUT = resolve(fileURLToPath(new URL('..', import.meta.url)), 'var', 'shots');
-// SHOT_PART=1/3 chỉ chụp phần 1 trong 3 phần, để chạy ba phần cùng lúc.
-const [PART, PARTS] = (process.env.SHOT_PART || '1/1').split('/').map(Number);
-const PORT = 9333 + PART;
-mkdirSync(OUT, { recursive: true });
+const args = process.argv.slice(2);
+const BASE = args.find((a) => /^https?:/.test(a));
+const ONLY = args.find((a) => !/^https?:/.test(a));
 
-const CANDIDATES = [
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-];
-const browser = process.env.CHROME || CANDIDATES.find((p) => existsSync(p));
-if (!browser) {
-  console.error('Không tìm thấy Chrome/Edge. Đặt biến CHROME=<đường dẫn>.');
-  process.exit(1);
+/* ── Các bước hay dùng ────────────────────────────────────── */
+
+/** Bấm vào phần tử thứ i trong bàn chơi (âm là đếm từ cuối). @param {Visitor} v @param {string} selector @param {number} [i] */
+const tap = (v, selector, i = 0) => v.page.run((sel, n) => void [...document.querySelectorAll(sel)].at(n)?.dispatchEvent(new MouseEvent('click', { bubbles: true })), selector, i);
+
+/** Đi hết ván: lượt nào cũng chọn nút thứ i khớp selector. @param {Visitor} v @param {string} selector @param {number} [i] */
+async function playOut(v, selector, i) {
+  await until(async () => {
+    if (await v.page.run(() => Boolean(document.querySelector('.verdict')))) return true;
+    await tap(v, selector, i);
+    return false;
+  }, 'ván kết thúc', 30_000);
 }
 
-// Bấm hết các nút "Bốc 1" cho tới hết ván (người chơi luôn bốc 1).
-const PLAY_ONES = `(async()=>{for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,520));const b=[...document.querySelectorAll('.take-btn')].find(x=>/^(Bốc|Take) 1$/.test(x.textContent)&&!x.disabled);if(!b)break;b.click();}})()`;
-const CLICK = (sel) => `document.querySelector(${JSON.stringify(sel)})?.click()`;
-
-/** [tên, hash, ms chờ, JS chạy trước khi chờ, rộng] */
-const SHOTS = [
-  ['home', '#/', 800],
-  ['home-mobile', '#/', 800, '', 390],
-  ['mot-dong', '#/bai/mot-dong', 800],
-  ['mot-dong-ket-thuc', '#/bai/mot-dong', 16000, PLAY_ONES],
-  ['nim', '#/bai/nim', 800],
-  ['chomp', '#/bai/chomp', 800],
-  ['ninh-binh', '#/bai/hsg9-ninh-binh-2025-b5', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Gợi ý').click()`],
-  ['ninh-binh-ket-thuc', '#/bai/hsg9-ninh-binh-2025-b5', 9000, `(async()=>{for(let i=0;i<30;i++){const b=document.querySelector('.board .take-btn:not(:disabled)');if(b)b.click();await new Promise(r=>setTimeout(r,250));}})()`],
-  ['hue', '#/bai/hsg9-hue-2026-c6', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
-  ['hue-khong-duoc', '#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .seg button')[1].click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
-  ['lai-chau', '#/bai/hsg9-lai-chau-2025-c5b', 800, `for(let i=0;i<4;i++)document.querySelectorAll('.coin')[i].dispatchEvent(new MouseEvent('click'));document.querySelector('.play .btn').click();[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Máy giải').click()`],
-  ['tuyen-quang', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `[...document.querySelectorAll('.btn')].filter(b=>/^(Hiện tổng|Máy xét)/.test(b.textContent)).forEach(b=>b.click())`],
-  ['tuyen-quang-ket-thuc', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `[...document.querySelectorAll('.btn')].find(b=>b.textContent==='Hiện tổng cả bảng').click();for(let i=0;i<40;i++)document.querySelector('.sum-btn:not(:disabled)')?.click()`],
-  ['tuyen-quang-8x8-mobile', '#/bai/hsg9-tuyen-quang-2026-c5', 800, `(()=>{const s=document.querySelector('.play select');s.value='8';s.dispatchEvent(new Event('change'))})()`, 390],
-  ['thai-nguyen-2026', '#/bai/hsg9-thai-nguyen-2026-b6', 800, `(()=>{const t=i=>document.querySelectorAll('.play .num-tile')[i].click();const b=x=>[...document.querySelectorAll('.btn')].find(e=>e.textContent===x).click();t(2);t(3);b('Hiện 1 + 1/x');b('Máy xét hết');t(0)})()`],
-  ['thai-nguyen-2026-xong-mobile', '#/bai/hsg9-thai-nguyen-2026-b6', 800, `(()=>{const t=i=>document.querySelectorAll('.play .num-tile')[i].click();const go=o=>{for(const [a,b] of o){t(a);t(b);}};go([[0,1],[0,1],[0,1],[0,1]]);[...document.querySelectorAll('.btn')].find(e=>e.textContent==='Chơi lại').click();go([[3,4],[0,3],[0,1],[0,1]])})()`, 390],
-  ['ba-bai-moi-mobile', '#/bai/hsg9-hue-2026-c6', 800, '', 390],
-  ['thai-nguyen', '#/bai/ts10-thai-nguyen-2012-c3b', 800],
-  ['hai-phong', '#/bai/ts10-hai-phong-2017', 800],
-  ['thanh-hoa', '#/bai/hsg9-thanh-hoa-2025-c10', 800],
-  ['thanh-hoa-ngau-nhien', '#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Tô ngẫu nhiên'||b.textContent==='Random colouring').click()`],
-  ['can-tho', '#/bai/hsg9-can-tho-2026-c7', 800],
-  ['can-tho-vet-can', '#/bai/hsg9-can-tho-2026-c7', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Máy vét cạn').click()`],
-  ['loi-giai', '#/bai/hsg9-can-tho-2026-c7', 800, CLICK('details.solution summary')],
-  ['mot-dong-mobile', '#/bai/mot-dong', 800, '', 390],
-  ['thanh-hoa-mobile', '#/bai/hsg9-thanh-hoa-2025-c10', 800, '', 390],
-  ['chomp-hai-nguoi', '#/bai/chomp', 1500, `[...document.querySelectorAll('.seg button')].find(b=>b.textContent==='Hai người').click();setTimeout(()=>{const c=()=>document.querySelector('.chomp .cell.hit');for(let i=0;i<20&&c();i++){const cs=[...document.querySelectorAll('.chomp .cell.hit')];cs[cs.length-1].dispatchEvent(new MouseEvent('click',{bubbles:true}));}},300)`],
-  ['khong-tim-thay', '#/bai/khong-co-bai-nay', 800],
-  // Tiếng Anh: soát câu sót và chữ tràn khung
-  ['en-home', '?lang=en#/', 800],
-  ['en-home-mobile', '?lang=en#/', 800, '', 390],
-  ['en-mot-dong-ket-thuc', '?lang=en#/bai/mot-dong', 16000, PLAY_ONES],
-  ['en-thanh-hoa', '?lang=en#/bai/hsg9-thanh-hoa-2025-c10', 800, `[...document.querySelectorAll('button')].find(b=>b.textContent==='Random colouring').click();document.querySelector('details.solution summary').click()`],
-  ['en-can-tho', '?lang=en#/bai/hsg9-can-tho-2026-c7', 800],
-  ['en-chomp', '?lang=en#/bai/chomp', 800],
-  ['en-ninh-binh', '?lang=en#/bai/hsg9-ninh-binh-2025-b5', 800],
-  ['en-hue', '?lang=en#/bai/hsg9-hue-2026-c6', 800, `document.querySelectorAll('.play .btn')[2].click()`],
-  ['en-tuyen-quang', '?lang=en#/bai/hsg9-tuyen-quang-2026-c5', 800, `document.querySelectorAll('.play .btn')[3].click();document.querySelector('.solution summary').click()`],
-  ['en-thai-nguyen-2026', '?lang=en#/bai/hsg9-thai-nguyen-2026-b6', 800, `document.querySelectorAll('.play .btn')[2].click();document.querySelectorAll('.play .btn')[3].click();document.querySelector('.solution summary').click()`],
-  ['en-lai-chau', '?lang=en#/bai/hsg9-lai-chau-2025-c5b', 800, `document.querySelectorAll('.play .btn')[2].click()`],
-  ['en-nim', '?lang=en#/bai/nim', 800],
-];
-
-const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms));
-
-async function main() {
-  const proc = spawn(
-    /** @type {string} */ (browser),
-    ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, '--window-size=1100,800', `--user-data-dir=${join(OUT, `.profile-${PART}`)}`, 'about:blank'],
-    { stdio: 'ignore' },
+/** @param {Visitor} v @param {string} selector @param {string} value */
+const choose = (v, selector, value) =>
+  v.page.run(
+    (sel, x) => {
+      const el = /** @type {HTMLSelectElement} */ (document.querySelector(sel));
+      el.value = x;
+      el.dispatchEvent(new Event('change'));
+    },
+    selector,
+    value,
   );
-  /** @type {any} */
-  let info;
-  for (let i = 0; i < 50 && !info; i++) {
-    try {
-      info = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();
-    } catch {
-      await sleep(200);
+
+/** Trạng thái phải bấm mới thấy: [tên, id bài hoặc '' cho trang chủ, các bước]. @type {[string, string, (v: Visitor) => Promise<void>][]} */
+const STATES = [
+  ['het-van', '', (v) => playOut(v, '.take-btn:not(:disabled)')],
+  ['thua-co-sai', 'mot-dong', (v) => playOut(v, '.take-btn:not(:disabled)')],
+  ['het-van', 'nim', (v) => playOut(v, '.nim .hit')],
+  ['het-van', 'hsg9-ninh-binh-2025-b5', (v) => playOut(v, '.board .take-btn:not(:disabled)')],
+  ['goi-y', 'mot-dong', async (v) => {
+    await v.press('Gợi ý');
+    await v.press('Đổi cài đặt');
+  }],
+  ['quy-luat', 'mot-dong', (v) => v.press('Hiện quy luật')],
+  ['quy-luat', 'ts10-hai-phong-2017', (v) => v.press('Hiện quy luật')],
+  ['hai-nguoi', 'chomp', async (v) => {
+    await v.press('Đổi cài đặt');
+    await v.press('Hai người');
+    await playOut(v, '.chomp .hit', -1);
+  }],
+  ['to-ngau-nhien', 'hsg9-thanh-hoa-2025-c10', async (v) => {
+    await choose(v, '.play select', '12');
+    await v.press('Tô ngẫu nhiên');
+    await v.press('Đếm cặp cùng màu');
+  }],
+  ['to-tranh', 'hsg9-thanh-hoa-2025-c10', async (v) => {
+    await choose(v, '.play select', '10');
+    await v.press('Máy tô tránh');
+  }],
+  ['vet-can', 'hsg9-can-tho-2026-c7', async (v) => {
+    await tap(v, '.scell', 0);
+    await tap(v, '.scell', 8);
+    await v.press('Chạy');
+    await v.press('Máy vét cạn');
+    await until(() => v.page.run(() => document.querySelectorAll('.scell.red').length === 7), 'màu lan hết');
+  }],
+  ['may-giai', 'hsg9-hue-2026-c6', (v) => v.press('Máy giải')],
+  ['khong-duoc', 'hsg9-hue-2026-c6', async (v) => {
+    await v.press('Chỉ đèn góc');
+    await v.press('Máy giải');
+  }],
+  ['xong', 'hsg9-hue-2026-c6', async (v) => {
+    for (const i of [0, 4, 8, 12]) await tap(v, '.lamp', i);
+  }],
+  ['khong-duoc', 'hsg9-lai-chau-2025-c5b', async (v) => {
+    await v.press('Thử kiểu đề thi: {n} đồng, lật {m}', { n: 9, m: 4 });
+    for (const i of [0, 1, 2, 3]) await tap(v, '.coin', i);
+    await v.press('Lật ({k}/{m})', { k: 4, m: 4 });
+    await v.press('Máy giải');
+  }],
+  ['xet-het', 'hsg9-tuyen-quang-2026-c5', async (v) => {
+    await v.press('Hiện tổng cả bảng');
+    await v.press('Máy xét hết');
+  }],
+  ['xong', 'hsg9-tuyen-quang-2026-c5', async (v) => {
+    await v.press('Hiện tổng cả bảng');
+    for (let i = 0; i < 25; i++) await tap(v, '.sum-btn:not(:disabled)');
+  }],
+  ['bang-8x8', 'hsg9-tuyen-quang-2026-c5', (v) => choose(v, '.play select', '8')],
+  ['mot-buoc', 'hsg9-thai-nguyen-2026-b6', async (v) => {
+    await tap(v, '.play .num-tile', 2);
+    await tap(v, '.play .num-tile', 3);
+    await v.press('Hiện 1 + 1/x');
+    await v.press('Máy xét hết');
+  }],
+  ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
+];
+
+/* ── Danh sách cảnh ───────────────────────────────────────── */
+
+/** @typedef {{ name: string, path: string, steps?: (v: Visitor) => Promise<void> }} Scene */
+
+/** @type {Scene[]} */
+const PAGES = [
+  { name: 'trang-chu', path: '#/' },
+  { name: 'may-nghi-the-nao', path: '#/may-nghi-the-nao' },
+  { name: 'khong-tim-thay', path: '#/bai/khong-co-bai-nay' },
+  ...PROBLEMS.map((p) => ({ name: p.id, path: `#/bai/${p.id}` })),
+];
+/** @type {Scene[]} */
+const MOMENTS = STATES.map(([state, id, steps]) => ({ name: `${id || 'trang-chu'}.${state}`, path: id ? `#/bai/${id}` : '#/', steps }));
+
+/** Bốn kiểu xem: hai ngôn ngữ, màn hình rộng và điện thoại, bản sáng và bản tối. @type {[string, import('./site.js').Visit][]} */
+const LOOKS = [
+  ['vi', { lang: 'vi' }],
+  ['en', { lang: 'en' }],
+  ['vi-dien-thoai', { lang: 'vi', phone: true }],
+  ['en-dien-thoai-toi', { lang: 'en', phone: true, dark: true }],
+];
+
+/* ── Kiểm bố cục ──────────────────────────────────────────── */
+
+/** Những lỗi mắt hay bỏ sót. @param {Visitor} v @param {number} width */
+const layoutProblems = (v, width) =>
+  v.page.run((w) => {
+    /** @type {string[]} */
+    const out = [];
+    const say = (/** @type {string} */ what, /** @type {Element} */ e) => out.push(`${what}: ${e.tagName.toLowerCase()}.${e.getAttribute('class') ?? ''} "${(e.textContent ?? '').trim().slice(0, 40)}"`);
+    const shown = (/** @type {string} */ sel) => [...document.querySelectorAll(sel)].map((e) => ({ e, b: e.getBoundingClientRect() })).filter(({ b }) => b.width && b.height);
+    for (const { e, b } of shown('body *')) if (b.right > w + 1 && !e.closest('.scroll, .sign-board, .shine')) say('tràn ngang', e);
+    for (const box of document.querySelectorAll('.sheet, .card')) {
+      const edge = box.getBoundingClientRect().right - parseFloat(getComputedStyle(box).paddingRight) + 1;
+      for (const e of box.querySelectorAll('*')) if (e.getBoundingClientRect().right > edge && !e.closest('.scroll, .sign-board, svg')) say('tràn khung', e);
     }
-  }
-  if (!info) {
-    proc.kill();
-    throw new Error('Không kết nối được DevTools');
-  }
-  const ws = new WebSocket(info.webSocketDebuggerUrl);
-  await new Promise((r) => (ws.onopen = r));
-  let id = 0;
-  /** @type {Map<number, (m: any) => void>} */
-  const pending = new Map();
-  /** @type {string[]} */
-  const errors = [];
-  ws.onmessage = (ev) => {
-    const m = JSON.parse(String(ev.data));
-    if (m.id && pending.has(m.id)) {
-      pending.get(m.id)?.(m);
-      pending.delete(m.id);
-    }
-    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((/** @type {any} */ a) => a.value || a.description).join(' '));
-    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push(`${m.params.entry.text} ${m.params.entry.url ?? ''}`);
-  };
-  /** @param {string} method @param {object} [params] @param {string} [sessionId] @returns {Promise<any>} */
-  const send = (method, params = {}, sessionId) =>
-    new Promise((res, rej) => {
-      const i = ++id;
-      const t = setTimeout(() => (pending.delete(i), rej(new Error(`DevTools không trả lời: ${method}`))), 20000);
-      pending.set(i, (m) => (clearTimeout(t), res(m)));
-      ws.send(JSON.stringify({ id: i, method, params, sessionId }));
-    });
+    for (const { e } of shown('.thumb')) if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) say('hình tràn thẻ', e.nextElementSibling ?? e);
+    for (const { e, b } of shown('button, .btn, select, summary, input, .nav a, .brand')) if (b.height < 40) say(`cao ${Math.round(b.height)}px`, e);
+    // Sỏi thì bỏ qua: mỗi nước đã có một nút to bên dưới, bấm thẳng vào sỏi chỉ là thêm.
+    for (const { e, b } of shown('.play .hit:not(.stone), .play .gcell')) if (Math.min(b.width, b.height) < 23) say(`ô bấm ${Math.round(Math.min(b.width, b.height))}px`, e);
+    for (const { e } of shown('button, .btn, .tag, .kicker, .field-name, h1, h2, h3')) if (e.scrollWidth > e.clientWidth + 1) say('chữ bị cắt', e);
+    return out.slice(0, 4);
+  }, width);
 
-  const { result } = await send('Target.createTarget', { url: 'about:blank' });
-  const { result: att } = await send('Target.attachToTarget', { targetId: result.targetId, flatten: true });
-  const sid = att.sessionId;
-  await send('Runtime.enable', {}, sid);
-  await send('Log.enable', {}, sid);
-  await send('Page.enable', {}, sid);
+/* ── Chạy ─────────────────────────────────────────────────── */
 
-  let failed = false;
-  for (const [i, [name, hash, wait, js, width]] of SHOTS.entries()) {
-    if (i % PARTS !== PART - 1 || (ONLY && !String(name).includes(ONLY))) continue;
-    errors.length = 0;
-    const w = Number(width) || 1100;
-    await send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: w < 500 }, sid);
-    await send('Page.navigate', { url: 'about:blank' }, sid);
-    // Cảnh không ghi ngôn ngữ thì chạy tiếng Việt (lựa chọn được nhớ giữa các cảnh).
-    const path = String(hash).startsWith('?') ? String(hash) : `?lang=vi${hash}`;
-    await send('Page.navigate', { url: BASE + path }, sid);
-    await sleep(700);
-    if (js) await send('Runtime.evaluate', { expression: String(js), awaitPromise: false }, sid);
-    await sleep(Number(wait));
-    const { result: shot } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }, sid);
-    writeFileSync(join(OUT, `${name}.png`), Buffer.from(shot.data, 'base64'));
-    const ok = errors.length === 0;
-    failed ||= !ok;
-    console.log(`${ok ? '✓' : '✗'} ${name}${ok ? '' : ': ' + errors.join(' | ')}`);
-  }
-  ws.close();
-  proc.kill();
-  process.exit(failed ? 1 : 0);
-}
-
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (!ONLY) rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+const started = Date.now();
+let count = 0;
+let failed = 0;
+await withSite(async (open) => {
+  // Mỗi kiểu xem một thẻ, đi qua lần lượt các trang như người dùng thật.
+  await Promise.all(
+    LOOKS.map(async ([look, o]) => {
+      const scenes = [...PAGES, ...MOMENTS].map((s) => ({ ...s, name: `${s.name}.${look}` })).filter((s) => !ONLY || s.name.includes(ONLY));
+      if (!scenes.length) return;
+      const v = await open({ still: true, ...o });
+      // Máy đáp ngay, khỏi chờ khoảng nghỉ giữa hai nước (e2e.js kiểm nhịp thật).
+      await v.page.run(() => {
+        const wait = window.setTimeout;
+        window.setTimeout = /** @type {typeof window.setTimeout} */ ((/** @type {any} */ fn) => wait(fn, 0));
+      });
+      for (const { name, path, steps } of scenes) {
+        /** @type {string[]} */
+        let bad;
+        try {
+          await v.walk(path);
+          await steps?.(v);
+          bad = [...v.page.errors, ...(await layoutProblems(v, o.phone ? PHONE.width : 1280))];
+          await v.page.shot(join(OUT, `${name}.png`));
+        } catch (e) {
+          bad = [String(e)];
+        }
+        count++;
+        if (bad.length) failed++;
+        console.log(`${bad.length ? '✗' : '✓'} ${name}${bad.map((x) => `\n    ${x}`).join('')}`);
+      }
+    }),
+  );
+}, BASE);
+console.log(`\n${count} cảnh, ${failed} cảnh có lỗi, ${((Date.now() - started) / 1000).toFixed(0)} giây. Ảnh ở var/shots/`);
+process.exit(failed ? 1 : 0);

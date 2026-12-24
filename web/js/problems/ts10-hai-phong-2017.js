@@ -1,5 +1,9 @@
-import { stonesSvg } from '../ui/boards.js';
+import { h } from '../lib/dom.js';
+import { stonesSvg, triangle } from '../ui/boards.js';
 import { mountPileProblem } from '../ui/pileProblem.js';
+
+/** Ván lúc mở trang: thế thắng cho người đi trước (tests/problems.test.js kiểm). */
+export const START = { S: [4, 5, 7], n: 26, nMax: 3000 };
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -11,6 +15,7 @@ export default {
   title: 'Mỗi lượt lấy 4, 5 hoặc 7 viên',
   blurb: 'Đến lượt mà không lấy được thì thua. Khi nào người đi sau thắng?',
   source: {
+    place: 'Hải Phòng',
     exam: 'Tuyển sinh lớp 10 THPT chuyên, Sở GD&ĐT Hải Phòng, năm học 2017–2018, môn Toán chuyên',
     item: 'Ý b của bài trò chơi (chưa rõ số bài)',
     checked: 'ban-danh-may',
@@ -70,6 +75,7 @@ On this page: the win/lose table shows period 11, and the computer proves that p
       note: 'The page only reposts part b), without part a) or the question number. The scanned paper is needed to give the correct number.',
     },
   },
-  thumb: () => stonesSvg(22),
-  mount: (root) => mountPileProblem(root, { S: [4, 5, 7], n: 24, nMax: 3000 }),
+  // Ba nhóm sỏi: 4, 5 và 7 viên, là ba số được lấy mỗi lượt.
+  thumb: () => h('div', { class: 'thumb-groups' }, ...[4, 5, 7].map((n) => stonesSvg(n, n, triangle))),
+  mount: (root) => mountPileProblem(root, START),
 };

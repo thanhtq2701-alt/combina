@@ -1,8 +1,12 @@
 import { nim } from '../games/nim.js';
-import { clear, field, h, numberInput } from '../lib/dom.js';
+import { btn, clear, field, h, numberInput } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
 import { nimBoard } from '../ui/boards.js';
+import { keepFocus } from '../ui/keys.js';
 import { mountPlay } from '../ui/play.js';
+
+/** Số viên mỗi đống lúc mở trang: thế thắng cho người đi trước (tests/problems.test.js kiểm). */
+export const START = [3, 4, 5];
 
 /** @type {import('./index.js').Problem} */
 export default {
@@ -41,27 +45,32 @@ Click a stone to take it together with every stone above it.`,
 
 Example with piles 3, 4, 5: 011 ⊕ 100 ⊕ 101 = 010, which is not 0, so the first player wins. The highest column of 010 is the column worth 2. Pile 3 = 011 has a 1 in that column; change it to 011 ⊕ 010 = 001, that is, take 2 stones from pile 1.`,
   },
-  thumb: () => nimBoard.render([3, 4, 5], {}),
+  thumb: () => nimBoard(() => START, { labels: false }).render(START, { still: true }),
   mount(root) {
-    let piles = [3, 4, 5];
-    const settings = h('div', { class: 'controls' });
-    const playBox = h('div', {});
-    clear(root, settings, playBox);
-    const play = mountPlay(playBox, {
+    const piles = START.slice();
+    const settings = h('div', { class: 'field-row' });
+    const play = mountPlay(root, {
       game: nim,
-      board: nimBoard,
+      board: nimBoard(() => piles),
       start: () => piles.slice(),
-      status: (ps) => tr('Còn {list}', { list: ps.join(' · ') }),
+      status: (ps) => tr('Các đống còn {list}', { list: ps.join(' · ') }),
+      settings: [settings],
+      summary: () => tr('Các đống {list}', { list: piles.join(' · ') }),
     });
-    const draw = () =>
+    /** @param {() => void} change */
+    const change = (change) => {
+      change();
+      keepFocus(settings, draw);
+      play.restart();
+    };
+    function draw() {
       clear(
         settings,
-        ...piles.map((n, i) =>
-          field(tr('Đống {i}', { i: i + 1 }), numberInput(n, 1, 9, (v) => ((piles[i] = v), play.restart()), tr('Số viên đống {i}', { i: i + 1 }))),
-        ),
-        piles.length < 5 ? h('button', { type: 'button', class: 'btn ghost', onclick: () => (piles.push(3), draw(), play.restart()) }, tr('Thêm đống')) : null,
-        piles.length > 2 ? h('button', { type: 'button', class: 'btn ghost', onclick: () => (piles.pop(), draw(), play.restart()) }, tr('Bớt đống')) : null,
+        ...piles.map((n, i) => field(tr('Đống {i}', { i: i + 1 }), numberInput(n, 1, 9, (v) => ((piles[i] = v), play.restart()), tr('Số viên đống {i}', { i: i + 1 })))),
+        piles.length < 5 ? btn(tr('Thêm đống'), () => change(() => piles.push(3)), 'ghost', { 'data-k': 'more' }) : null,
+        piles.length > 2 ? btn(tr('Bớt đống'), () => change(() => piles.pop()), 'ghost', { 'data-k': 'less' }) : null,
       );
+    }
     draw();
   },
 };

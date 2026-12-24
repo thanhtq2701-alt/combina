@@ -1,0 +1,74 @@
+<div align="center">
+
+<img src="web/favicon.svg" width="76" alt="">
+
+# Combina
+
+**Toán tổ hợp, chơi được.**<br>
+Bài cuối trong đề thi Toán, biến thành trò chơi và câu đố.<br>
+Máy luôn đi đúng, rồi khoanh đỏ nước sai đầu tiên của bạn.
+
+**[▶ Chơi ngay](https://combina-m17o.onrender.com/?lang=vi)** &nbsp;·&nbsp; [Play in English](https://combina-m17o.onrender.com/?lang=en) &nbsp;·&nbsp; [README in English](README.md)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/play-dark-still.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/play-light-still.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/play-dark.png">
+  <img src="docs/images/play-light.png" width="560" alt="Một ván ngắn với 15 viên sỏi (giao diện tiếng Anh). Người chơi bốc 1 viên trong khi nên bốc 3, rồi thua. Hình bên dưới cho thấy thế thắng sang tay máy ở nước 3, và bút đỏ khoanh đúng nước đó.">
+</picture>
+
+</div>
+
+## Để làm gì
+
+Bài cuối trong đề thi Toán thường là bài tổ hợp: bốc sỏi, tô bảng, bật đèn. Trên giấy bạn chỉ viết được lời chứng minh. Ở đây bạn chơi thử bài đó trước, thua một chiếc máy không bao giờ đi sai, rồi thấy đúng chỗ mình để tuột thế thắng.
+
+- **Tìm nước sai đầu tiên.** Trước mỗi nước luôn có đúng một người đang nắm thế thắng. Hết ván, một đường kẻ cho thấy thế thắng ở tay ai sau từng nước, và bút đỏ khoanh nước bạn đánh mất nó. Bạn chơi lại được từ đúng thế đó.
+- **Nói thật khi không thể thắng.** Nếu bạn bắt đầu ở thế thua và máy đi đúng hết, trang nói rõ là từ thế đó không ai thắng được người đi đúng, và mời đổi người đi trước.
+- **Chứng minh quy luật.** Từ một bảng thắng/thua nhỏ, máy tìm chu kì, chỉ ra vì sao chu kì chắc chắn lặp mãi, rồi áp vào số ở rất xa ngoài bảng, chẳng hạn n = 2025.
+- **Biết việc nào làm được.** Với câu đố, máy xét hết mọi trường hợp trên bảng nhỏ, đưa ra cách ngắn nhất, hoặc giải thích vì sao không có cách nào.
+
+Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên điện thoại, bằng bàn phím, ở cả bản sáng và bản tối.
+
+## Các bài
+
+| Bài | Nguồn | Câu hỏi |
+|---|---|---|
+| [Bảng 12×12 tô ba màu](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-thanh-hoa-2025-c10) | Thanh Hóa, 2025–2026, Câu 10 | Có phải lúc nào cũng có bốn ô cùng màu ở bốn góc một hình chữ nhật? |
+| [Màu đỏ lan trên bảng 3×3](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-can-tho-2026-c7) | Cần Thơ, 2025–2026, Câu 7 | Màu đỏ lan sang ô chung cạnh. Ít nhất mấy bước thì đỏ cả bảng? |
+| [Tách số cho tới khi chỉ còn 1 và 2](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-ninh-binh-2025-b5) | Ninh Bình, 2024–2025, Bài 5 | Bắt đầu từ số 2025 thì ai có cách chắc thắng? |
+| [16 bóng đèn đổi ba màu](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-hue-2026-c6) | Huế, 2025–2026, Câu 6 | Bấm một ô thì cả hàng và cột đổi màu. Đưa được cả bảng về màu vàng không? Còn riêng một đèn thì sao? |
+| [Lật 10 trong 2025 đồng xu](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-lai-chau-2025-c5b) | Lai Châu, 2024–2025, Câu 5b | Có lúc nào tất cả cùng sấp không? |
+| [Trò chơi đổi dấu](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-tuyen-quang-2026-c5) | Tuyên Quang, 2025–2026, Câu 5 | Hàng hay cột nào có tổng âm thì được đổi dấu. Có thể đổi mãi không? |
+| [Thay hai số tới khi còn một số](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-thai-nguyen-2026-b6) | Thái Nguyên, 2025–2026, Bài 6 | Thay a và b bằng ab/(a + b + 1). Thứ tự chọn có làm số cuối cùng khác đi không? |
+
+Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
+
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, và đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+
+## Chạy trên máy nhà
+
+Cần Node từ bản 22. Không phải cài gì thêm.
+
+```sh
+npm start         # http://localhost:8080
+npm test          # luật chơi, bộ giải, câu đố, bản dịch, độ tương phản, bảo mật
+npm run e2e       # bấm thử trang thật trong Chrome hoặc Edge
+npm run shot      # chụp mọi trang vào var/shots/ và kiểm bố cục
+npm run images    # tạo lại các ảnh trong README từ chính trang web
+```
+
+Bài nháp (chưa duyệt) chỉ hiện khi chạy trên máy nhà.
+
+## Đọc tiếp
+
+- Cách máy suy luận, có ví dụ bấm được: [Máy nghĩ thế nào](https://combina-m17o.onrender.com/?lang=vi#/may-nghi-the-nao)
+- Cấu trúc mã và các ghi chú kĩ thuật: [README tiếng Anh](README.md#under-the-hood)
+- Kế hoạch, quy trình lấy đề, danh sách bài và ứng viên: [docs/PROJECT.md](docs/PROJECT.md)
+- Thay đổi qua từng ngày: [CHANGELOG.md](CHANGELOG.md)
+
+## Giấy phép
+
+Mã nguồn: [Apache-2.0](LICENSE). Font [Be Vietnam Pro](web/fonts/OFL-BeVietnamPro.txt) và [Barlow Condensed](web/fonts/OFL-BarlowCondensed.txt): SIL Open Font License 1.1.
+
+Combina là công trình Trường học trong [Thanh's City](https://thanhcity.onrender.com/#truong-hoc).

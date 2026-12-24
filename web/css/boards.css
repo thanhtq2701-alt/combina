@@ -1,0 +1,128 @@
+/* Bàn chơi: sỏi, Nim, Chomp, tách số, tô màu, lan màu, đèn, đồng xu, đổi dấu, thay hai số. */
+
+svg text { font-family: var(--font); fill: var(--ink); }
+.hit { cursor: pointer; }
+.hit:focus { outline: none; }
+.touch { fill: transparent; }
+
+/* Hình trong SVG phồng, lật quanh tâm của chính nó. */
+.stone, .cell, .scell, .lamp, .coin, .gcell { transform-box: fill-box; transform-origin: center; }
+
+/* ── Sỏi ── */
+.stone circle { fill: var(--stone); stroke: var(--stone-edge); stroke-width: 1.5; transition: fill .14s ease-out; }
+.stone .shine, .bulb + .shine { fill: var(--shine); pointer-events: none; }
+.hole { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
+.stone.take circle, .nim-cell.take .stone circle { fill: var(--accent); stroke: var(--accent-hover); }
+.stone.good circle { fill: var(--sun); stroke: var(--sun-edge); stroke-width: 2.5; }
+.stone.chosen circle { stroke: var(--pen); stroke-width: 4; }
+.stone.leaving { animation: leave .38s ease-in both; }
+@keyframes leave { to { opacity: 0; transform: translateY(-14px) scale(.86); } }
+
+.nim .label { text-anchor: middle; font-size: 14px; font-weight: 600; }
+.nim-cell:focus-visible .touch { stroke: var(--accent); stroke-width: 2.5; rx: 8px; }
+
+/* ── Chomp ── */
+.chomp .base { fill: var(--choc); stroke: var(--choc-edge); stroke-width: 1.5; }
+.chomp .inner { fill: var(--choc-inner); }
+.chomp .eaten { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
+.chomp .poison .base { fill: var(--poison); stroke: var(--poison-edge); }
+.skull path { fill: #f6f1fb; }
+.skull .dark { fill: var(--poison); }
+.chomp .take .base, .chomp .take .inner { fill: var(--accent); }
+.chomp .take .inner { fill-opacity: .55; }
+.chomp .good .base { stroke: var(--sun); stroke-width: 5; }
+.chomp .chosen .base { stroke: var(--pen); stroke-width: 5; }
+.chomp .hit:focus-visible .base { stroke: var(--ink); stroke-width: 5; }
+.chomp .leaving { animation: leave .34s ease-in calc(var(--i) * 34ms) both; }
+
+/* ── Các số trên bảng (tách số, thay hai số) ── */
+.num-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.split { display: grid; gap: 16px; justify-items: center; }
+.num-tile { display: grid; place-items: center; align-content: center; min-width: 48px; min-height: 48px; padding: 4px 10px; border: 0; border-radius: var(--radius-s); background: var(--sheet); box-shadow: 0 0 0 1px var(--ring); color: var(--muted); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.num-tile.big { background: var(--accent-soft); color: var(--ink); }
+button.num-tile:not(:disabled) { cursor: pointer; box-shadow: 0 0 0 1px var(--edge); }
+button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
+.num-tile.good { background: var(--sun-soft); box-shadow: 0 0 0 2px var(--sun-edge) !important; }
+.num-tile.on { box-shadow: 0 0 0 3px var(--accent) !important; }
+.num-tile.chosen { box-shadow: 0 0 0 3px var(--pen); }
+.num-tile.arriving { animation: pop .45s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.num-tile small { font-size: .78rem; font-weight: 400; color: var(--muted); }
+.arrow { color: var(--muted); font-size: 1.3rem; }
+.frac { display: inline-grid; justify-items: center; line-height: 1.12; font-size: .95em; }
+.frac span:first-child { padding: 0 3px 1px; border-bottom: 1.5px solid currentcolor; }
+
+/* ── Tô ba màu ── */
+.paintable svg { touch-action: pan-y; }
+.gcell { cursor: pointer; }
+.thumb .gcell { cursor: inherit; }
+.gcell rect { fill: var(--sheet); stroke: var(--ring); stroke-width: 1; }
+.gcell text { text-anchor: middle; font-size: 15px; font-weight: 600; pointer-events: none; user-select: none; }
+.gcell:focus { outline: none; }
+.gcell:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+.c0 { --fill: var(--c0); --on: var(--on-c0); }
+.c1 { --fill: var(--c1); --on: var(--on-c1); }
+.c2 { --fill: var(--c2); --on: var(--on-c2); }
+.gcell:not(.blank) rect { fill: var(--fill); }
+.gcell:not(.blank) text { fill: var(--on); }
+.overlay { pointer-events: none; }
+.found { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 7 5; }
+.colorgrid .corner { fill: none; stroke: var(--ink); stroke-width: 3.5; }
+
+/* ── Lan màu ── */
+.scell rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 1; }
+.scell text { text-anchor: middle; font-size: 22px; font-weight: 600; pointer-events: none; }
+.scell.red rect { fill: var(--lose-soft); stroke: var(--c0); }
+.scell.red text { fill: var(--lose-ink); }
+.scell.seed rect { fill: var(--c0); stroke: var(--c0); }
+.scell.seed circle { fill: var(--on-c0); }
+.scell.hit:hover rect { stroke: var(--accent); stroke-width: 3; }
+.scell.hit:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.scell.arriving { animation: pop .4s var(--ease) both; }
+
+/* ── Bảng đèn ── */
+.lamp rect { fill: var(--sheet); stroke: var(--ring); }
+.lamp .bulb { fill: var(--fill); }
+.lamp text { text-anchor: middle; font-size: 16px; font-weight: 600; fill: var(--on); pointer-events: none; }
+.lamp.good rect { fill: var(--sun-soft); stroke: var(--sun-edge); stroke-width: 4; }
+.lamp.hit:hover rect { stroke: var(--accent); stroke-width: 3; }
+.lamp.hit:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.lamp.changed { animation: blink .42s var(--ease) calc(var(--i) * 45ms) backwards; }
+@keyframes blink { from { opacity: .25; transform: scale(.86); } }
+.lamps .sum { text-anchor: middle; font-size: 19px; font-weight: 600; fill: var(--muted); }
+
+/* ── Đồng xu ── */
+.coin .rim { fill: var(--coin); stroke: var(--coin-edge); stroke-width: 2; }
+.coin .face { fill: none; stroke: var(--coin-edge); stroke-width: 1; stroke-opacity: .55; }
+.coin text { text-anchor: middle; font-size: 16px; font-weight: 600; fill: var(--on-coin); pointer-events: none; }
+.coin.tails .rim { fill: var(--tail); stroke: var(--tail-edge); }
+.coin.tails .face { stroke: var(--tail-edge); }
+.coin.tails text { fill: var(--on-tail); }
+.coin.good .rim { stroke: var(--accent); stroke-width: 6; }
+.coin.hit:hover .rim { stroke: var(--accent); stroke-width: 4; }
+.coin.hit:focus-visible .rim { stroke: var(--ink); stroke-width: 6; }
+.coin.flipped { animation: flip .5s var(--ease) calc(var(--i) * 40ms) backwards; }
+@keyframes flip { from { transform: scaleX(-1); } 50% { transform: scaleX(.05) translateY(-10px); } }
+
+/* ── Đổi dấu ── */
+.sign-board { justify-items: start; overflow-x: auto; }
+.signs { border-collapse: separate; border-spacing: 4px; margin-inline: auto; }
+.signs td { width: 46px; height: 46px; padding: 0; text-align: center; border-radius: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.signs .pos { background: var(--win-soft); color: var(--win-ink); }
+.signs .neg { background: var(--lose-soft); color: var(--lose-ink); }
+.signs td.flipped { animation: flip .45s var(--ease) backwards; }
+/* Màn hình hẹp: bảng kéo ngang được, còn cột tổng của các hàng luôn nằm ở mép phải. */
+.signs .row-sum { position: sticky; right: 0; background: var(--well); border-radius: 0; box-shadow: -4px 0 0 var(--well), 16px 0 0 var(--well); }
+.sum-btn { width: 100%; min-width: 46px; height: 46px; padding: 0 4px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sum-btn.neg:not(:disabled) { background: var(--sheet); color: var(--lose-ink); box-shadow: inset 0 0 0 2px var(--lose); cursor: pointer; }
+.sum-btn.neg:hover { background: var(--lose-soft); }
+.sum-btn.good { background: var(--sun-soft) !important; box-shadow: inset 0 0 0 4px var(--sun-edge) !important; }
+.thumb .signs { border-spacing: 3px; font-size: .92rem; }
+.thumb .signs td { width: 40px; height: 32px; border-radius: 6px; }
+
+@media (max-width: 640px) {
+  .board { padding: 16px 10px; }
+  /* Ba nút Gợi ý, Lùi một nước, Ván mới vừa một hàng; nhóm nút chọn cũng vậy. */
+  .play .btn { padding-inline: 13px; }
+  .seg button { padding-inline: 10px; }
+}

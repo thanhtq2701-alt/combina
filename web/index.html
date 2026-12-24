@@ -5,26 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#2A66D9">
-  <meta name="description" content="Toán tổ hợp chơi được: trò chơi bốc sỏi, tô màu bảng và các bài cuối đề thi Toán. Máy chỉ ra nước sai đầu tiên của bạn.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Combina · Toán tổ hợp chơi được">
-  <meta property="og:description" content="Bài tổ hợp cuối đề thi Toán, chơi được. Máy chỉ ra nước sai đầu tiên của bạn.">
-  <meta property="og:locale" content="vi_VN">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eaf0f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1d19" media="(prefers-color-scheme: dark)">
   <title>Combina · Toán tổ hợp chơi được</title>
+  <meta name="description" content="Bài tổ hợp cuối đề thi Toán, chơi được: bốc sỏi, tô màu, biến đổi theo luật. Máy khoanh đỏ nước sai đầu tiên của bạn. Tiếng Việt và tiếng Anh.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Combina">
+  <meta property="og:url" content="https://combina-m17o.onrender.com/">
+  <meta property="og:title" content="Combina · Toán tổ hợp chơi được">
+  <meta property="og:description" content="Bài tổ hợp cuối đề thi Toán, chơi được. Máy khoanh đỏ nước sai đầu tiên của bạn. / Playable combinatorics from Vietnamese maths exams.">
+  <meta property="og:image" content="https://combina-m17o.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/boards.css">
   <script type="module" src="js/app.js"></script>
+  <!-- Tải trước các module trang dùng, khỏi đợi từng tầng import; tests/site.test.js giữ danh sách này luôn khớp. -->
+  <link rel="modulepreload" href="js/core/game.js">
+  <link rel="modulepreload" href="js/core/match.js">
+  <link rel="modulepreload" href="js/core/review.js">
+  <link rel="modulepreload" href="js/core/solver.js">
+  <link rel="modulepreload" href="js/games/chomp.js">
+  <link rel="modulepreload" href="js/games/nim.js">
+  <link rel="modulepreload" href="js/games/pile.js">
+  <link rel="modulepreload" href="js/games/split.js">
+  <link rel="modulepreload" href="js/i18n/en.js">
+  <link rel="modulepreload" href="js/lib/dom.js">
+  <link rel="modulepreload" href="js/lib/i18n.js">
+  <link rel="modulepreload" href="js/pages/home.js">
+  <link rel="modulepreload" href="js/pages/how.js">
+  <link rel="modulepreload" href="js/pages/messages.js">
+  <link rel="modulepreload" href="js/pages/problem.js">
+  <link rel="modulepreload" href="js/problems/index.js">
+  <link rel="modulepreload" href="js/puzzles/coins.js">
+  <link rel="modulepreload" href="js/puzzles/lamps.js">
+  <link rel="modulepreload" href="js/puzzles/merge.js">
+  <link rel="modulepreload" href="js/puzzles/rectangle.js">
+  <link rel="modulepreload" href="js/puzzles/signs.js">
+  <link rel="modulepreload" href="js/puzzles/spread.js">
+  <link rel="modulepreload" href="js/ui/advantage.js">
+  <link rel="modulepreload" href="js/ui/bars.js">
+  <link rel="modulepreload" href="js/ui/boards.js">
+  <link rel="modulepreload" href="js/ui/climbChart.js">
+  <link rel="modulepreload" href="js/ui/coinView.js">
+  <link rel="modulepreload" href="js/ui/keys.js">
+  <link rel="modulepreload" href="js/ui/lampView.js">
+  <link rel="modulepreload" href="js/ui/mergeView.js">
+  <link rel="modulepreload" href="js/ui/motion.js">
+  <link rel="modulepreload" href="js/ui/pileProblem.js">
+  <link rel="modulepreload" href="js/ui/pileTable.js">
+  <link rel="modulepreload" href="js/ui/play.js">
+  <link rel="modulepreload" href="js/ui/rectView.js">
+  <link rel="modulepreload" href="js/ui/redPen.js">
+  <link rel="modulepreload" href="js/ui/reviewView.js">
+  <link rel="modulepreload" href="js/ui/signView.js">
+  <link rel="modulepreload" href="js/ui/splitBoard.js">
+  <link rel="modulepreload" href="js/ui/spreadView.js">
 </head>
 <body>
   <a class="skip" id="skip" href="#main">Bỏ qua, tới nội dung</a>
   <header class="top">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Combina</a>
-    <span class="tagline" id="tagline">Toán tổ hợp chơi được</span>
+    <nav class="nav" id="nav"></nav>
     <span id="lang-switch"></span>
   </header>
   <main id="main" tabindex="-1">
     <noscript><p>Trang cần bật JavaScript để chơi. / This page needs JavaScript to play.</p></noscript>
+    <p class="loading">Đang mở trang… / Loading…</p>
   </main>
   <footer class="foot">
     <p id="city-sign"></p>
