@@ -94,7 +94,9 @@ main:focus, main:focus-visible { outline: none; }
 .hero .lead { font-size: clamp(1.1rem, 1rem + .4vw, 1.25rem); }
 .trial-rule { margin-bottom: 12px; }
 
-.shelves { display: grid; gap: 48px; scroll-margin-top: 16px; }
+.shelves { display: grid; gap: 40px; scroll-margin-top: 16px; }
+.filters { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--rule-strong); }
+.found { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; color: var(--muted); }
 .shelf { display: grid; gap: 20px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
 

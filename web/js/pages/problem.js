@@ -31,9 +31,10 @@ const neighbour = (p, label, side) => (p ? h('a', { class: `pager-link ${side}`,
 
 /**
  * Trang một bài: đề và nguồn bên trái, bàn chơi bên phải (màn hình hẹp thì xếp dọc), lời giải gập bên dưới.
- * @param {Problem} p @param {Problem[]} problems các bài được hiện @returns {import('../app.js').Page}
+ * @param {Problem} p @param {Problem[]} problems các bài được hiện @param {string} home địa chỉ trang chủ, kèm bộ lọc đang dùng
+ * @returns {import('../app.js').Page}
  */
-export function problemPage(p, problems) {
+export function problemPage(p, problems, home) {
   const at = problems.indexOf(p);
   const play = h('div', { class: 'play' });
   p.mount(play);
@@ -41,7 +42,7 @@ export function problemPage(p, problems) {
   return {
     title: `${loc(p, 'title')} · Combina`,
     view: [
-      h('p', { class: 'crumb' }, h('a', { href: '#/' }, tr('← Tất cả bài'))),
+      h('p', { class: 'crumb' }, h('a', { href: home }, home === '#/' ? tr('← Tất cả bài') : tr('← Các bài đang lọc'))),
       p.status === 'nhap' ? h('p', { class: 'draft' }, tr('Bản nháp, chưa duyệt: chỉ hiện trên máy nhà, không hiện trên trang thật.')) : null,
       h('header', { class: 'page-head' }, h('p', { class: 'kicker' }, kicker(p)), h('h1', {}, loc(p, 'title'))),
       h(

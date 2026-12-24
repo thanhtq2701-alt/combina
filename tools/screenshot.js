@@ -61,6 +61,14 @@ const choose = (v, selector, value) =>
 /** Trạng thái phải bấm mới thấy: [tên, id bài hoặc '' cho trang chủ, các bước]. @type {[string, string, (v: Visitor) => Promise<void>][]} */
 const STATES = [
   ['het-van', '', (v) => playOut(v, '.take-btn:not(:disabled)')],
+  ['loc', '', async (v) => {
+    await tap(v, '.filters button', 1);
+    await tap(v, '.filters button', 7);
+  }],
+  ['loc-trong', '', async (v) => {
+    await tap(v, '.filters button', 2);
+    await tap(v, '.filters button', 6);
+  }],
   ['thua-co-sai', 'mot-dong', (v) => playOut(v, '.take-btn:not(:disabled)')],
   ['het-van', 'nim', (v) => playOut(v, '.nim .hit')],
   ['het-van', 'hsg9-ninh-binh-2025-b5', (v) => playOut(v, '.board .take-btn:not(:disabled)')],
