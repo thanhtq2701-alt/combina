@@ -83,6 +83,26 @@ button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
 .numbers .pen { pointer-events: none; stroke-width: 4; }
 .numbers .pen.halo { stroke: var(--sheet); stroke-width: 10; }
 
+/* ── Hàng ô đen trắng ── */
+.bcell rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 2; }
+.bcell text { text-anchor: middle; font-size: 20px; font-weight: 600; fill: var(--muted); pointer-events: none; user-select: none; }
+.bcell.blank rect { stroke-dasharray: 5 5; }
+.bcell.black rect { fill: var(--black); }
+.bcell.white rect { fill: var(--white); }
+.bcell.hit:hover rect { stroke: var(--accent); stroke-width: 4; }
+.bcell.clash rect { stroke: var(--lose); stroke-width: 5; stroke-dasharray: 8 5; }
+.bcell.hit:focus-visible rect { stroke: var(--accent); stroke-width: 6; stroke-dasharray: none; }
+.strip-list { display: grid; gap: 12px; }
+.strip-list ul { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+.strip-list svg { display: block; }
+.strip-list .group { display: grid; gap: 8px; }
+.strip-list .group p { font-weight: 600; }
+.count-table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.count-table th, .count-table td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--ring); }
+.count-table thead th { color: var(--muted); font-size: .86rem; vertical-align: bottom; }
+.count-table .sum, .count-table .final > * { font-weight: 600; }
+.count-table .final > * { background: var(--accent-soft); }
+
 /* ── Lan màu ── */
 .scell rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 1; }
 .scell text { text-anchor: middle; font-size: 22px; font-weight: 600; pointer-events: none; }
