@@ -213,6 +213,25 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 @keyframes blink { from { opacity: .25; transform: scale(.86); } }
 .lamps .sum { text-anchor: middle; font-size: 19px; font-weight: 600; fill: var(--muted); }
 
+/* ── Đèn trong tòa nhà ── */
+.wire { stroke: var(--edge); stroke-width: 3; }
+.wire.live { stroke: var(--accent); stroke-width: 5; }
+.arrow { fill: var(--edge); }
+.arrow.live { fill: var(--accent); }
+.room rect { fill: var(--sheet); stroke: var(--edge); stroke-width: 1.5; }
+.room .bulb { fill: var(--well); stroke: var(--edge); stroke-width: 1.5; }
+.room .ray { stroke: transparent; stroke-width: 3; stroke-linecap: round; }
+.room text { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+.room.lit .bulb { fill: var(--c1); stroke: var(--sun-edge); }
+.room.lit .ray { stroke: var(--sun-edge); }
+.room.lit text { fill: var(--on-c1); }
+.room.good rect { fill: var(--sun-soft); stroke: var(--sun-edge); stroke-width: 5; }
+.room.picked rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 5; }
+.room.hit:not(.good, .picked):hover rect { stroke: var(--accent); stroke-width: 3; }
+.room.hit:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.room.changed :is(.bulb, .ray, text) { animation: glow .42s var(--ease) calc(var(--i) * 45ms) backwards; }
+@keyframes glow { from { opacity: .2; } }
+
 /* ── Đồng xu ── */
 .coin .rim { fill: var(--coin); stroke: var(--coin-edge); stroke-width: 2; }
 .coin .face { fill: none; stroke: var(--coin-edge); stroke-width: 1; stroke-opacity: .55; }

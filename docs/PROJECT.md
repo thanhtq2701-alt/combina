@@ -9,7 +9,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Trò chơi hai người (bốc sỏi, Nim, trò trên bảng) | Đấu máy hoặc đấu bạn | Thế thắng/thua, nước sai đầu tiên, chu kì có chứng minh | Có: `core/`, `ui/play.js` |
 | Tô màu / xây dựng / cực trị | Tự tô, tự xây cấu hình | Kiểm luật, vét cạn bảng nhỏ, lập luận đếm | Có: tô màu tránh hình chữ nhật (tô được tới 10×10), tô màu các số, điền số ít lặp nhất |
 | Quá trình theo luật (lan màu, biến đổi bảng) | Chọn bước đi, xem chạy | Vét cạn mọi lựa chọn với bảng nhỏ | Có: lan màu |
-| Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Xét hết các cách, chỉ cách ngắn nhất hoặc báo không được | Có: bảng đèn, lật đồng xu, đổi dấu, thay hai số |
+| Bất biến (có về được trạng thái X không) | Bấm từng thao tác | Xét hết các cách, chỉ cách ngắn nhất hoặc báo không được | Có: bảng đèn, đèn trong tòa nhà, lật đồng xu, đổi dấu, thay hai số |
 | Đếm (có bao nhiêu cách) | Dựng từng cách với n nhỏ | Đếm, hiện dãy số để đoán công thức | Có: tô ô đen trắng |
 | Trò chơi có điểm (một bên muốn lớn, một bên muốn nhỏ) | Đấu máy | Minimax theo giá trị, không chỉ thắng/thua | Chưa làm |
 
@@ -38,6 +38,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Màu lan trên bảng 2026×2026 | HSG cấp tỉnh THCS Gia Lai 2025–2026 (thi 24/3/2026), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Chữ "tùy ý" trong đề được hiểu là tự chọn ô |
 | Số lặp lại trên bảng 20×20 | HSG cấp tỉnh lớp 9 Bắc Ninh 2025–2026, Phần II, Câu 5, ý 2 | Ảnh scan đề chính thức (mã đề 194) · đã duyệt 24/12/2026. Đề hỏi 11 lần; trang chứng minh thêm luôn có số lặp ít nhất 20 lần, và 20 là tốt nhất |
 | Bốc kẹo, không lặp số vừa bốc | Tuyển sinh lớp 10 Hà Nội 2021–2022, môn Toán (chuyên Tin), thi 14/6/2021, Bài V | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Đề hỏi n = 7 và n = 22; trang chứng minh thêm người đi trước thua đúng khi n chia 13 dư 0 hoặc 7 |
+| Bật sáng cả tòa nhà | HSG cấp tỉnh lớp 12 Gia Lai 2021–2022, bảng A (thi 22/12/2021), Câu 5 | Ảnh scan đề chính thức · đã duyệt 24/12/2026. Hiểu dây nối là hai chiều (đề không nói rõ); dây một chiều thì có phản ví dụ 3 phòng |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -51,7 +52,6 @@ Ba đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề 
 
 Chưa thấy tờ đề, cần tìm: Hà Nội 2023–2024 (hai túi kẹo 18 và 21 viên; ảnh trên trang là đề chuyên Toán, không có bài này, có lẽ thuộc đề chuyên Tin) và Huế 2026–2027 (2n chồng vở, bỏ k chồng rồi tách k chồng).
 
-- HSG cấp tỉnh lớp 12 Gia Lai 2021–2022, bảng A (thi 22/12/2021), Câu 5 (3,0 điểm): mỗi phòng có một đèn và một công tắc; bấm công tắc thì đổi đèn phòng đó và các phòng được nối với nó; chứng minh từ tắt hết luôn làm sáng hết được. Đã xem ảnh scan trang đề có tên Sở và "Đề thi chính thức" (24/12/2026). Máy xét mọi cách nối tới 6 phòng: luôn được. Phải hiểu nối là hai chiều: nối một chiều thì có phản ví dụ từ 3 phòng. https://toanmath.com/2021/12/de-thi-chon-hoc-sinh-gioi-toan-12-cap-tinh-nam-2021-2022-so-gddt-gia-lai.html
 - Chọn đội tuyển dự thi HSG quốc gia Hà Tĩnh 2022–2023, ngày thứ nhất 22/9/2022, Bài 4 (5 điểm): m bi đen, n bi trắng trong m + n hộp; mỗi bước đẩy một bi đen sang phải và một bi trắng sang trái, hai hộp cách nhau một số chẵn; hỏi khi nào đổi chỗ được hai màu. Đã xem ảnh scan trang đề có "Đề thi chính thức" (24/12/2026). Máy thử với m tới 4, n tới 5: được đúng khi m · n chẵn (chưa chứng minh). https://toanmath.com/2022/09/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-nam-2022-2023-so-gddt-ha-tinh.html
 - Lập đội tuyển dự thi HSG quốc gia Tiền Giang 2024–2025 (17/9/2024), Bài 4 (5,0 điểm): bảng 10×10 viết mỗi chữ số 10 lần; có thể để mỗi hàng, mỗi cột có không quá bốn chữ số khác nhau không, và chứng minh luôn có hàng hoặc cột có ít nhất bốn. Đã xem ảnh scan trang đề có "Đề chính thức" (24/12/2026). https://toanmath.com/2024/09/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2024-2025-so-gddt-tien-giang.html
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.

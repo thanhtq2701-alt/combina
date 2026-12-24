@@ -109,6 +109,23 @@ const STATES = [
   ['xong', 'hsg9-hue-2026-c6', async (v) => {
     for (const i of [0, 4, 8, 12]) await tap(v, '.lamp', i);
   }],
+  ['may-giai', 'hsg12-gia-lai-2021-c5', async (v) => {
+    await tap(v, '.room', 4);
+    await v.press('Máy giải');
+  }],
+  ['xong', 'hsg12-gia-lai-2021-c5', async (v) => {
+    for (const i of [0, 1, 2, 5]) await tap(v, '.room', i);
+  }],
+  ['noi-phong', 'hsg12-gia-lai-2021-c5', async (v) => {
+    await v.press('Nối phòng');
+    await choose(v, '.play select', '8');
+    for (const i of [6, 0, 3, 4, 7]) await tap(v, '.room', i);
+  }],
+  ['mot-chieu', 'hsg12-gia-lai-2021-c5', async (v) => {
+    await v.press('Thử dây một chiều');
+    await tap(v, '.room', 0);
+    await v.press('Máy giải');
+  }],
   ['khong-duoc', 'hsg9-lai-chau-2025-c5b', async (v) => {
     await v.press('Thử kiểu đề thi: {n} đồng, lật {m}', { n: 9, m: 4 });
     for (const i of [0, 1, 2, 3]) await tap(v, '.coin', i);

@@ -197,7 +197,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -465,6 +465,51 @@ const CASES = [
     for (const k of [0, 0, 0, 0, 4, 8, 12]) await v.page.click(`[data-k="${k}"]`);
     assert.equal(await text(v, '.status strong'), 'Tới đích! Số lần bấm: 7.');
     assert.equal(await count(v, '.top-mark'), 0);
+  }],
+
+  ['đèn trong tòa nhà: tự bật sáng được điểm 10, máy giúp thì không; tự nối phòng rồi đố máy; dây một chiều thì chịu', async (open) => {
+    const v = await open({ path: '#/bai/hsg12-gia-lai-2021-c5' });
+    const say = () => text(v, '.status strong');
+    /** @param {...number} rooms */
+    const tapRooms = async (...rooms) => {
+      for (const i of rooms) await v.page.click(`.board [data-k="room-${i}"]`);
+    };
+    await tapRooms(1, 2, 3, 6);
+    assert.equal(await say(), 'Cả tòa nhà sáng! Số lần bấm: 4.');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Lùi một bước');
+    assert.equal(await count(v, '.top-mark'), 0, 'lùi lại thì đang chơi tiếp');
+    await v.press('Làm lại');
+    await tapRooms(4, 4, 1, 2, 3, 6);
+    assert.equal(await say(), 'Cả tòa nhà sáng! Số lần bấm: 6.');
+    assert.equal(await count(v, '.top-mark'), 0, 'bấm thừa thì chưa được điểm 10');
+
+    await v.press('Làm lại');
+    await v.press('Máy giải');
+    assert.equal(await count(v, '.room.good'), 4);
+    await tapRooms(6, 3, 2);
+    assert.equal(await count(v, '.room.good'), 1, 'bấm đúng phòng máy chỉ thì bớt dần');
+    await tapRooms(1);
+    assert.equal(await say(), 'Cả tòa nhà sáng! Số lần bấm: 4.');
+    assert.equal(await count(v, '.top-mark'), 0, 'có máy giúp thì không chấm điểm');
+
+    await v.press('Nối phòng');
+    await v.press('Bỏ hết dây');
+    await tapRooms(1, 2, 3, 4);
+    assert.equal(await count(v, '.wire'), 3);
+    await tapRooms(4, 1, 5, 6);
+    assert.equal(await count(v, '.wire'), 3, 'bỏ dây 1–4, thôi chọn phòng 1, rồi nối 5–6');
+    await v.press('Máy giải');
+    assert.equal(await count(v, '.room.good'), 3, 'phòng 1, phòng 4, và một trong hai phòng 5, 6');
+
+    await v.press('Thử dây một chiều');
+    assert.equal(await count(v, '.arrow'), 3);
+    assert.equal(await v.page.run(() => /** @type {HTMLSelectElement} */ (document.querySelector('.play select')).value), '3');
+    await v.press('Máy giải');
+    assert.match(await text(v, '.note'), /không cách nào được.*số đèn sáng luôn chẵn/);
+    await choose(v, '.play select', '8');
+    assert.equal(await count(v, '.room'), 8);
+    assert.equal(await count(v, '.arrow'), 0);
   }],
 
   ['thay hai số bằng hiệu: gặp đủ mọi số cuối cùng thì được điểm 10', async (open) => {
