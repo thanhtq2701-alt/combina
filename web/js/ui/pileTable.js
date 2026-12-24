@@ -24,18 +24,44 @@ export const wlLegend = () =>
   );
 
 /**
- * Bảng thắng/thua n = 0..N. Quy luật nằm sau một nút, để người chơi tự tìm trước;
- * bấm nút thì các ô xếp lại theo chu kì, thế thua thẳng thành cột, kèm chứng minh và ô "áp vào n của đề".
+ * Bảng thắng/thua của trò một đống, mỗi lượt bốc s viên với s thuộc S.
  * @param {PileRule} rule @param {{ N?: number, examN?: number }} [opt]
  */
-export function pileTableView(rule, opt = {}) {
-  const N = opt.N ?? 41;
-  const t = pileTable(rule, N);
+export function pileTableView(rule, opt) {
   const per = findPeriod(rule);
+  return winTableView(
+    {
+      table: (N) => pileTable(rule, N),
+      per,
+      intro: (N) => tr('Máy tính thế của mọi số viên từ 0 đến {N}. Bạn thấy quy luật gì không?', { N }),
+      verdict: (win) => (win ? tr('thế thắng cho người đi trước.') : tr('thế thua cho người đi trước, tức là người đi sau thắng.')),
+      why: per
+        ? tr(
+            'Vì sao chắc chắn lặp mãi: thế ở n chỉ phụ thuộc vào các thế n − s với s là số viên được bốc, mà s lớn nhất là {w}. Máy đã kiểm {w} ô liên tiếp, từ n = {a} đến n = {b}, trùng với {w} ô bắt đầu từ n = {c}. Ô kế tiếp ở hai chỗ được tính từ những ô giống hệt nhau nên cũng giống nhau, và cứ thế mãi.',
+            { w: per.window, a: per.pre, b: per.pre + per.window - 1, c: per.pre + per.p },
+          )
+        : '',
+      unit: tr('Số viên sỏi'),
+    },
+    opt,
+  );
+}
+
+/**
+ * Bảng thắng/thua n = 0..N. Quy luật nằm sau một nút, để người chơi tự tìm trước;
+ * bấm nút thì các ô xếp lại theo chu kì, thế thua thẳng thành cột, kèm chứng minh và ô "áp vào n của đề".
+ * @param {{ table: (N: number) => boolean[], per: { pre: number, p: number } | null, intro: (N: number) => string, verdict: (win: boolean) => string, why: string, unit: string }} src
+ *   table: thắng hay thua ở 0..N; per: từ pre trở đi lặp với chu kì p; why: vì sao lặp mãi; unit: nhãn của ô nhập n
+ * @param {{ N?: number, examN?: number }} [opt]
+ */
+export function winTableView(src, opt = {}) {
+  const N = opt.N ?? 41;
+  const t = src.table(N);
+  const { per } = src;
   const cells = t.map((win, n) => wlCell(n, win));
   const grid = h('div', { class: 'wl', role: 'img', 'aria-label': tr('Bảng thắng thua từ 0 đến {N}: thế thua ở n = {list}', { N, list: t.flatMap((w, n) => (w ? [] : [n])).join(', ') }) }, ...cells);
   const why = h('div', { class: 'rule', hidden: true });
-  const box = h('div', { class: 'table-view' }, h('p', {}, tr('Máy tính thế của mọi số viên từ 0 đến {N}. Bạn thấy quy luật gì không?', { N })), scroller(grid), wlLegend());
+  const box = h('div', { class: 'table-view' }, h('p', {}, src.intro(N)), scroller(grid), wlLegend());
   if (!per) {
     box.append(h('p', {}, tr('Máy chưa tìm thấy chu kì trong 4000 số đầu.')));
     return box;
@@ -55,13 +81,13 @@ export function pileTableView(rule, opt = {}) {
   }, 'ghost');
   press(reveal, false);
 
-  const losers = Array.from({ length: per.p }, (_, i) => per.pre + i).filter((n) => !pileTable(rule, n)[n]);
+  const known = src.table(per.pre + per.p);
+  const losers = Array.from({ length: per.p }, (_, i) => per.pre + i).filter((n) => !known[n]);
   const out = h('p', { class: 'apply-out', 'aria-live': 'polite' });
   /** @param {number} n */
   const apply = (n) => {
     const r = n < per.pre ? n : per.pre + ((n - per.pre) % per.p);
-    const win = pileTable(rule, r)[r];
-    const verdict = win ? tr('thế thắng cho người đi trước.') : tr('thế thua cho người đi trước, tức là người đi sau thắng.');
+    const verdict = src.verdict(known[r]);
     clear(
       out,
       n >= per.pre
@@ -77,17 +103,10 @@ export function pileTableView(rule, opt = {}) {
       {},
       h('strong', {}, per.pre ? tr('Bảng lặp lại với chu kì {p} kể từ n = {pre}.', { p: per.p, pre: per.pre }) : tr('Bảng lặp lại với chu kì {p}.', { p: per.p })),
       ' ',
-      tr('Trong một chu kì, thế thua là n ≡ {list} (mod {p}).', { list: losers.map((n) => n % per.p).join(', '), p: per.p }),
+      tr('Trong một chu kì, thế thua là n ≡ {list} (mod {p}).', { list: losers.map((n) => n % per.p).sort((a, b) => a - b).join(', '), p: per.p }),
     ),
-    h(
-      'p',
-      {},
-      tr(
-        'Vì sao chắc chắn lặp mãi: thế ở n chỉ phụ thuộc vào các thế n − s với s là số viên được bốc, mà s lớn nhất là {w}. Máy đã kiểm {w} ô liên tiếp, từ n = {a} đến n = {b}, trùng với {w} ô bắt đầu từ n = {c}. Ô kế tiếp ở hai chỗ được tính từ những ô giống hệt nhau nên cũng giống nhau, và cứ thế mãi.',
-        { w: per.window, a: per.pre, b: per.pre + per.window - 1, c: per.pre + per.p },
-      ),
-    ),
-    field(tr('Áp vào số bất kì, n ='), numberInput(n0, 0, 1_000_000_000, apply, tr('Số viên sỏi'))),
+    h('p', {}, src.why),
+    field(tr('Áp vào số bất kì, n ='), numberInput(n0, 0, 1_000_000_000, apply, src.unit)),
     out,
   );
   apply(n0);

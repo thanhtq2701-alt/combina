@@ -87,6 +87,26 @@ export const EN = {
   'n = {n}: {verdict}': 'n = {n}: {verdict}',
   'Số viên sỏi': 'Number of stones',
 
+  // Bốc kẹo, không lặp số vừa bốc
+  '{n} viên kẹo': 'Candies: {n}',
+  'vừa bốc': 'just taken',
+  'Còn {n} viên kẹo': 'Candies left: {n}',
+  'Còn {n} viên kẹo, không được bốc {k}': 'Candies left: {n}. Taking {k} is not allowed',
+  '{n} viên kẹo, mỗi lượt bốc 1 đến {k}, khác số vừa bốc': 'Candies: {n}, take 1 to {k}, never the number just taken',
+  'Bốc nhiều nhất mấy viên kẹo': 'Most candies per turn',
+  'Số kẹo lúc đầu': 'Candies at start',
+  'Số viên kẹo': 'Number of candies',
+  'Số vừa bốc': 'Number just taken',
+  'chưa có': 'none yet',
+  'Thế của người đi trước, lúc chưa có số nào bị cấm, với mọi số kẹo từ 0 đến {N}. Bạn thấy quy luật gì không?':
+    'The first player\'s position, before any number is ruled out, for every number of candies from 0 to {N}. Can you see a pattern?',
+  'Thế của người đến lượt khi đối thủ vừa bốc {k}, với mọi số kẹo từ 0 đến {N}. Bạn thấy quy luật gì không?':
+    'The position of the player to move when the opponent has just taken {k}, for every number of candies from 0 to {N}. Can you see a pattern?',
+  'thế thắng cho người đến lượt.': 'a winning position for the player to move.',
+  'thế thua cho người đến lượt.': 'a losing position for the player to move.',
+  'Vì sao chắc chắn lặp mãi: mỗi thế gồm số kẹo còn lại và số vừa bốc, và chỉ phụ thuộc vào các thế có ít hơn 1 đến {w} viên. Máy xét mọi số vừa bốc cùng lúc: các thế có từ {a} đến {b} viên giống hệt các thế có thêm {q} viên. Từ đó trở đi, hai bên được tính từ những thế giống hệt nhau nên cũng giống nhau, và cứ thế mãi.':
+    'Why it surely repeats forever: a position is the number of candies left together with the number just taken, and it depends only on positions with 1 to {w} fewer candies. The computer looked at every "number just taken" at once: the positions with {a} to {b} candies are identical to those with {q} more candies. From there on, both sides are computed from identical positions, so they stay identical, and so on forever.',
+
   // Giao diện chơi chung
   'Đi trước': 'First move',
   'Mức': 'Level',

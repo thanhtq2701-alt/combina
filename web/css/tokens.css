@@ -101,9 +101,11 @@
   /* Bản đồ số: ô ghi số lớn nhất; số nhỏ hơn thì nhạt dần về màu giấy */
   --hill: #7ba3ec;
 
-  /* Sỏi, sô-cô-la, đồng xu */
+  /* Sỏi, kẹo, sô-cô-la, đồng xu */
   --stone: #52637f;
   --stone-edge: #2f3d56;
+  --candy: #b2588f;
+  --candy-edge: #74305a;
   --shine: rgba(255, 255, 255, .42);
   --choc: #6f4229;
   --choc-inner: #87553a;
@@ -169,6 +171,8 @@
 
     --stone: #c5d2cc;
     --stone-edge: #8ea299;
+    --candy: #e6a3cb;
+    --candy-edge: #b9749d;
     --shine: rgba(255, 255, 255, .75);
     --choc: #8a5a3e;
     --choc-inner: #a6714f;

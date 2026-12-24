@@ -67,11 +67,16 @@ select option { background: var(--sheet); color: var(--ink); }
 .take-btn { min-height: 44px; min-width: 76px; padding: 0 14px; border: 0; border-radius: var(--radius-s); background: var(--sheet); box-shadow: 0 0 0 1px var(--edge); font-weight: 600; }
 .take-btn:hover:not(:disabled) { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
 .take-btn.good { background: var(--sun-soft); box-shadow: 0 0 0 2px var(--sun-edge); }
+/* Số đang bị cấm: vẫn đọc rõ, khỏi tưởng là nút hỏng. */
+.take-btn.banned { display: grid; align-content: center; justify-items: center; gap: 1px; background: none; box-shadow: none; outline: 1.5px dashed var(--edge); outline-offset: -1px; color: var(--muted); font-weight: 500; line-height: 1.15; opacity: 1; }
+.take-btn.banned small { font-size: .78rem; }
 
 .note { padding: 12px 16px; border-radius: var(--radius-s); background: var(--accent-soft); }
 /* Dòng nhắn trống vẫn nằm trong trang (trình đọc màn hình cần thấy nó trước khi có chữ), chỉ thu gọn lại. */
 .note:empty { position: absolute; height: 0; padding: 0; }
 .log { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 20px; padding-left: 1.6em; color: var(--muted); font-size: .92rem; }
+.explore-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.explore-body > .field { justify-self: start; }
 .explore { display: grid; gap: 16px; padding-top: 24px; margin-top: 8px; border-top: 1px solid var(--rule-strong); }
 
 /* ── Bút đỏ ── */
