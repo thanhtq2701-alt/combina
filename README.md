@@ -71,10 +71,11 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Red spreading on a 2026×2026 grid](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-gia-lai-2026-c5) | Gia Lai, 2025–2026, Question 5 | Red spreads by larger and smaller numbers. How few starting squares can turn the whole grid red? |
 | [Repeated numbers on a 20×20 grid](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-bac-ninh-2026-c5-2) | Bắc Ninh, 2025–2026, Part II, Question 5, part 2 | Neighbouring squares differ by at most 1. Can you keep every number from repeating too often? |
 | [Candies: never repeat the last take](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2021-c5) | Hà Nội, 2021–2022, Problem V | Take 1 to 5 candies per turn, but never the same number your opponent has just taken. |
+| [Light up the whole building](https://combina-m17o.onrender.com/?lang=en#/bai/hsg12-gia-lai-2021-c5) | Gia Lai, 2021–2022, Question 5 | Pressing the switch in one room also changes the lamps in the rooms linked to it. Light every lamp, or link the rooms yourself. |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 
-The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), from an entrance exam for specialised high-school classes (Hà Nội), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ, Bình Phước). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
+The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), from an entrance exam for specialised high-school classes (Hà Nội), from a provincial contest for grade 12 (Gia Lai), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ, Bình Phước). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
 
 ## How the computer thinks
 

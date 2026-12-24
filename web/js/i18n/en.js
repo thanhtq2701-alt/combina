@@ -303,6 +303,37 @@ export const EN = {
   'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
     'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
 
+  // Đèn trong tòa nhà
+  'Tòa nhà, số phòng: {n}': 'Building, rooms: {n}',
+  'Số phòng': 'Rooms',
+  'Bấm công tắc': 'Press switches',
+  'Nối phòng': 'Link rooms',
+  'Bỏ hết dây': 'Remove all links',
+  'Tòa nhà khác': 'New building',
+  'Thử dây một chiều': 'Try one-way links',
+  'Phòng sáng: {k}/{n}. Số lần bấm: {m}.': 'Lit rooms: {k}/{n}. Presses: {m}.',
+  'Cả tòa nhà sáng! Số lần bấm: {n}.': 'The whole building is lit! Presses: {n}.',
+  'Bấm một phòng để đổi đèn phòng đó và mọi phòng nối với nó.': 'Press a room to change its lamp and the lamp in every room linked to it.',
+  'Lần này có máy giúp. Bấm "Tòa nhà khác" để tự thử.': 'The computer helped this time. Press "New building" to try one on your own.',
+  'Nối các phòng theo ý bạn.': 'Link the rooms any way you like.',
+  'Bấm một phòng, rồi bấm những phòng muốn nối với nó.': 'Press a room, then press the rooms you want to link to it.',
+  'Đang nối từ phòng {i}: bấm phòng khác để nối hoặc bỏ dây, bấm lại phòng {i} để thôi.':
+    'Linking from room {i}: press another room to add or remove a link, or press room {i} again to stop.',
+  'Mũi tên chỉ phòng bị đổi đèn: bấm phòng 1 thì đèn phòng 1 và phòng 2 đổi, còn bấm phòng 2 thì đèn phòng 1 không đổi. Thử làm sáng cả ba phòng.':
+    'An arrow points to the room whose lamp changes: pressing room 1 changes the lamps in rooms 1 and 2, but pressing room 2 leaves room 1 alone. Try to light all three rooms.',
+  'Máy đã thử cả {t} cách chọn phòng. Từ đây cần ít nhất {n} lần bấm: bấm mỗi phòng viền đậm một lần, thứ tự nào cũng được.':
+    'The computer tried every choice of rooms, {t} in all. Fewest presses from here: {n}. Press each outlined room once, in any order.',
+  'Máy đã thử cả {t} cách chọn phòng: không cách nào được. Mỗi công tắc đổi một số chẵn đèn, nên số đèn sáng luôn chẵn, trong khi số phòng là số lẻ.':
+    'The computer tried every choice of rooms, {t} in all, and none works. Each switch changes an even number of lamps, so the number of lit lamps is always even, while the number of rooms is odd.',
+  'Máy đã thử cả {t} cách chọn phòng: không cách nào được. Tòa nhà này có dây một chiều.':
+    'The computer tried every choice of rooms, {t} in all, and none works. This building has one-way links.',
+  'Phòng {i}, đèn sáng. Nối với: {list}': 'Room {i}, lamp on. Linked to: {list}',
+  'Phòng {i}, đèn tắt. Nối với: {list}': 'Room {i}, lamp off. Linked to: {list}',
+  'Phòng {i}, đèn sáng, nên bấm. Nối với: {list}': 'Room {i}, lamp on, suggested. Linked to: {list}',
+  'Phòng {i}, đèn tắt, nên bấm. Nối với: {list}': 'Room {i}, lamp off, suggested. Linked to: {list}',
+  'Phòng {i}, đang chọn. Nối với: {list}': 'Room {i}, selected. Linked to: {list}',
+  'Phòng {i}. Nối với: {list}': 'Room {i}. Linked to: {list}',
+
   // Đổi dấu
   'Số bước: {n}.': 'Steps: {n}.',
   'Bấm một tổng âm ở rìa để đổi dấu cả hàng hoặc cột đó. Thử kết thúc thật nhanh, rồi thử kéo thật dài.':
