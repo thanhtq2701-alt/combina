@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 24/12/2026 · Bản 1.0
+- Bài mới từ đề thi: màu lan trên bảng 2026×2026 (HSG tỉnh Gia Lai 2025–2026, Câu 5). Chọn vài ô tô trước rồi xem màu lan theo số lớn, số nhỏ; kẹt thì máy nói vì sao, và bớt được tới ít ô nhất thì được điểm 10.
 - Bài mới từ đề thi: trò chơi 99 tấm thẻ (lập đội tuyển dự thi HSG quốc gia, Bình Phước 2023–2024, Câu 4). Đấu với máy từ bộ 20 thẻ tới đủ 99 thẻ như trong đề; khi bí, bấm nút để thấy thẻ nào ghép đôi với thẻ nào.
 - Xem lại ván dài: danh sách nước đi tự kéo tới nước bạn đang xem.
 - Bài mới từ đề thi, bài đếm đầu tiên: tô 21 ô đen trắng (chọn đội tuyển dự thi HSG quốc gia, Cần Thơ 2025–2026, Câu 5). Tìm cho đủ mọi cách tô một hàng ngắn và tự quyết định khi nào là đủ, rồi xem máy đếm tới 21 ô.

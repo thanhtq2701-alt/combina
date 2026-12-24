@@ -154,6 +154,26 @@ const STATES = [
     await v.page.click('.setup .seg button', '1–100');
     await v.press('Gợi ý');
   }],
+  ['ket', 'hsg9-gia-lai-2026-c5', async (v) => {
+    await tap(v, '.scell', 6);
+    await v.press('Chạy');
+    await until(() => v.page.run(() => Boolean(document.querySelector('.scell.red')) && !document.querySelector('.actions .btn:disabled')), 'màu dừng lại');
+    await v.press('Hiện số lớn nhất mỗi cột');
+  }],
+  ['xong', 'hsg9-gia-lai-2026-c5', async (v) => {
+    await tap(v, '.scell', 8);
+    await v.press('Chạy');
+    await until(() => v.page.run(() => Boolean(document.querySelector('.top-mark'))), 'cả bảng đỏ');
+    await v.press('Máy vét cạn');
+  }],
+  ['bang-6x6', 'hsg9-gia-lai-2026-c5', async (v) => {
+    await choose(v, '.play select', '6');
+    await v.press('Ngẫu nhiên');
+    await tap(v, '.scell', 7);
+    await v.press('Chạy');
+    await until(() => v.page.run(() => !document.querySelector('.actions .btn:disabled')), 'màu lan xong');
+    await v.press('Máy vét cạn');
+  }],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

@@ -197,6 +197,29 @@ export const EN = {
   'Có {total} cách chọn {m} ô ban đầu trên bảng {n}×{n}. Số bước nhỏ nhất là k = {best}.': 'Ways to pick {m} starting squares on the {n}×{n} grid: {total}. Fewest steps: k = {best}.',
   'Xem một cách tốt nhất': 'Show a best choice',
 
+  // Lan màu trên bảng số
+  'Bấm chọn các ô tô trước. Đã chọn: {k}.': 'Choose the starting squares. Chosen: {k}.',
+  'Số đỏ làm đỏ mọi số lớn hơn cùng hàng và mọi số nhỏ hơn cùng cột. Tô trước càng ít ô càng tốt.':
+    'A red number reddens every larger number in its row and every smaller number in its column. Use as few starting squares as you can.',
+  'Ít nhất bạn đã làm được: k = {k}.': 'Your best so far: k = {k}.',
+  'Màu dừng lại. Số ô chưa đỏ: {n}.': 'Red has stopped. Squares not red: {n}.',
+  'Ví dụ số {x}: cùng hàng không có số đỏ nào nhỏ hơn, cùng cột không có số đỏ nào lớn hơn. Bấm ô để thêm hoặc bớt ô tô trước.':
+    'Take {x}: no smaller number in its row is red, and no larger number in its column is red. Click squares to add or remove starting squares.',
+  'Cả bảng đỏ! Số ô tô trước: k = {k}.': 'The whole grid is red! Starting squares: k = {k}.',
+  'Còn cách tô trước ít ô hơn. Bấm một ô đã chọn để bỏ nó.': 'Fewer starting squares are enough. Click a chosen square to remove it.',
+  'Không thể ít ô hơn.': 'Full marks: nothing smaller is possible.',
+  'Hiện số lớn nhất mỗi cột': 'Show column maxima',
+  'Cách ghi số': 'Numbers',
+  'Ngẫu nhiên': 'Random',
+  'bước {k}': 'step {k}',
+  'Số {x}, hàng {r}, cột {c}': 'Number {x}, row {r}, column {c}',
+  'Số {x}, hàng {r}, cột {c}, tô trước': 'Number {x}, row {r}, column {c}, starting square',
+  'Số {x}, hàng {r}, cột {c}: đỏ ở bước {k}': 'Number {x}, row {r}, column {c}: red at step {k}',
+  'Máy tô trước thử từng ô một: trên bảng này, ô nào một mình cũng lan được khắp bảng.':
+    'The computer tried each square on its own: on this grid, every one of them turns the whole grid red.',
+  'Máy tô trước thử từng ô một. Ô một mình lan được khắp bảng: {list}. Có {k} ô như vậy trong {total} ô.':
+    'The computer tried each square on its own. Squares that turn the whole grid red alone: {list}. That is {k} out of {total}.',
+
   // Tách số
   'Bắt đầu từ số {n}': 'Starting from {n}',
   'Mỗi ô là một số lúc đầu, từ 3 đến 20: ai thắng nếu cả hai đi đúng?':
