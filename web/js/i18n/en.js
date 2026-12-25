@@ -100,6 +100,39 @@ export const EN = {
   'n = {n}: {verdict}': 'n = {n}: {verdict}',
   'Số viên sỏi': 'Number of stones',
 
+  // Truy tìm tàu ngầm
+  'Bảng 2×{m}. Số ô tàu có thể đang ở: {n}.': '2×{m} grid. Squares where the submarine may be: {n}.',
+  'Hàng {r}, cột {c}: tàu có thể ở đây': 'Row {r}, column {c}: the submarine may be here',
+  'Hàng {r}, cột {c}: không có tàu': 'Row {r}, column {c}: no submarine',
+  'Máy chỉ lượt này': 'Show me this turn',
+  'Lùi một lượt': 'Undo a turn',
+  'Tô bàn cờ': 'Chessboard colours',
+  'Đề thi, câu {name}: k = {k}': 'Exam, part {name}: k = {k}',
+  'Số ô hỏi mỗi lượt (k)': 'Squares per turn (k)',
+  'Bóng tàu đánh dấu những ô tàu còn có thể đang ở. Máy đóng vai An và trốn giỏi hết mức: hễ còn chỗ trốn thì câu trả lời luôn là không.':
+    'A submarine marks every square where it may still be. The computer plays the hider as well as possible: while any hiding place is left, the answer is always no.',
+  'Bắt được tàu! Số lượt: {n}.': 'You caught the submarine! Turns: {n}.',
+  'Lượt {n}.': 'Turn {n}.',
+  'Cách nhanh nhất chỉ mất {least} lượt.': 'Fewest turns possible: {least}.',
+  'Lượt vừa rồi hỏi không trúng, và tàu đã đi thêm một bước.': 'Your last question missed, and the submarine has moved one step.',
+  'Tàu có thể ở bất kì ô nào.': 'The submarine may be anywhere.',
+  'Số ô tàu có thể đang ở: {n}.': 'Squares where it may be: {n}.',
+  'Không có cách nào chắc chắn nhanh hơn.': 'No method is guaranteed to be faster.',
+  'Hỏi các ô đã chọn: {a}/{b}': 'Ask about the chosen squares: {a}/{b}',
+  'Hỏi các ô viền đậm.': 'Ask about the outlined squares.',
+  'Ô này chắc chắn không có tàu, khỏi hỏi.': 'The submarine cannot be on this square, so there is no need to ask.',
+  'Hai ô chung cạnh luôn khác màu, nên cứ sau mỗi lượt tàu lại đổi màu ô.':
+    'Squares that share a side always have different colours, so the submarine changes colour on every turn.',
+  'Lượt hỏi đầu tiên chưa tốt là lượt {i}.': 'The first weak question was on turn {i}.',
+  'Trước lượt đó, cách nhanh nhất còn cần {a} lượt. Sau lượt đó vẫn cần {b} lượt nữa, nên lượt này không giúp được gì. Các ô bạn đã hỏi được khoanh đỏ.':
+    'Turns still needed before that question: {a}. Turns still needed after it: {b}. So the question gained nothing. The squares you asked about are circled in red.',
+  'Đi lại từ lượt {i}': 'Replay from turn {i}',
+  'Nhanh nhất là mấy lượt?': 'What is the fewest number of turns?',
+  'Máy xét hết mọi cách hỏi để biết ít nhất phải mất mấy lượt mới chắc chắn bắt được tàu. Thử tự tìm trước khi xem.':
+    'The computer checks every way of asking to find the fewest turns that guarantee a catch. Try to find it yourself first.',
+  'Hiện số lượt ít nhất': 'Show the fewest turns',
+  'Hai ô có viền là hai câu của đề.': 'The two outlined cells are the two parts of the exam question.',
+
   // Các chồng vở
   'bỏ chồng {r}; tách {s}': 'remove {r}; split {s}',
   'Bỏ': 'Remove',
