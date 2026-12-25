@@ -69,8 +69,25 @@ import vinh2026 from './thpt-nghe-an-2026-b7.js';
 import nangKhieu2026 from './ts10-tp-ho-chi-minh-2026-c5.js';
 import suPham2023 from './ts10-ha-noi-2023-b4.js';
 
-/** @type {Problem[]} */
-export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiChau2025, tuyenQuang2026, thaiNguyen2026, langSon2026, lamDong2026, canTho2025, binhPhuoc2023, giaLai2026, bacNinh2026, haNoi2021, giaLai2021, haNoi2022, haTinh2022, tienGiang2024, langSon2025, hue2026Chuyen, nangKhieu2025, khtn2022, khtn2024, vinh2026, nangKhieu2026, suPham2023, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
+/**
+ * Thứ tự ở đây là thứ tự trên trang chủ và của nút Bài trước, Bài tiếp. Mỗi dòng là một hàng ba thẻ ở màn hình rộng:
+ * bài dễ hiểu luật, có hình đẹp thì lên trước, và mỗi hàng nên có nhiều dạng bài. Bài nháp đứng sau các bài đã duyệt.
+ * Ba bài đầu cũng là ba bài README khuyên thử trước.
+ * @type {Problem[]}
+ */
+export const PROBLEMS = [
+  haNoi2021, nangKhieu2025, suPham2023,
+  thanhHoa2025, giaLai2021, vinh2026,
+  bacNinh2026, binhPhuoc2023, hue2026,
+  nangKhieu2026, khtn2024, haTinh2022,
+  hue2026Chuyen, tuyenQuang2026, langSon2025,
+  laiChau2025, khtn2022, lamDong2026,
+  giaLai2026, haNoi2022, canTho2026,
+  ninhBinh2025, canTho2025, tienGiang2024,
+  langSon2026, thaiNguyen2026,
+  thaiNguyen2012, haiPhong2017,
+  motDong, nim, chomp,
+];
 
 /** Nơi có tên tiếng Anh không chỉ là bỏ dấu. @type {Record<string, string>} */
 const ENGLISH_PLACES = { 'Hà Nội': 'Hanoi', 'TP Hồ Chí Minh': 'Ho Chi Minh City' };

@@ -148,6 +148,15 @@ describe('README', () => {
     assert.deepEqual(solver.winningMoves(15).map((k) => solver.game.describe(k, 15)), ['take 3']);
   });
 
+  it('ba bài README khuyên thử trước là ba bài đầu trang chủ, và bài nháp đứng sau các bài đề thi đã duyệt', () => {
+    for (const [file, lang] of [['README.md', 'en'], ['README.vi.md', 'vi']]) {
+      const ids = [...readFileSync(file, 'utf8').matchAll(new RegExp(`^- \\*\\*\\[[^\\]]+\\]\\([^)]*lang=${lang}#/bai/([a-z0-9-]+)\\)`, 'gm'))].map((m) => m[1]);
+      assert.deepEqual(ids, PROBLEMS.slice(0, 3).map((p) => p.id), file);
+    }
+    const exams = PROBLEMS.filter((p) => p.kind === 'de-thi').map((p) => p.status);
+    assert.ok(exams.lastIndexOf('da-duyet') < exams.indexOf('nhap') || !exams.includes('nhap'));
+  });
+
   const live = PROBLEMS.filter((p) => p.status === 'da-duyet');
   for (const [file, lang] of /** @type {const} */ ([['README.md', 'en'], ['README.vi.md', 'vi']]))
     it(`${file} dẫn tới đúng các bài đã duyệt, đúng tên và đúng nguồn`, () => {
