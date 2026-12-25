@@ -241,6 +241,28 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 .room.changed :is(.bulb, .ray, text) { animation: glow .42s var(--ease) calc(var(--i) * 45ms) backwards; }
 @keyframes glow { from { opacity: .2; } }
 
+/* ── Đổi chỗ bi ── */
+.ball-box rect { fill: var(--sheet); stroke: var(--ring); stroke-width: 1.5; }
+.ball-box.target rect { stroke: var(--edge); stroke-width: 2; stroke-dasharray: 5 4; }
+.ball-box.odd rect { fill: var(--accent-soft); }
+.ball-box.ready rect { stroke: var(--accent); stroke-width: 4; stroke-dasharray: none; }
+.ball-box.good rect { fill: var(--sun-soft); stroke: var(--sun-edge); stroke-width: 5; stroke-dasharray: none; }
+.ball-box.picked rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; }
+.ball-box.hit[aria-disabled] { cursor: default; }
+.ball-box.hit:not([aria-disabled]):hover rect { stroke: var(--accent); stroke-width: 4; }
+.ball-box.hit:focus-visible rect { stroke: var(--ink); stroke-width: 5; stroke-dasharray: none; }
+.ball { stroke: var(--edge); stroke-width: 2; pointer-events: none; }
+.ball-box.black .ball { fill: var(--black); }
+.ball-box.white .ball { fill: var(--white); }
+.ball.arriving { animation: roll-right .42s var(--ease) backwards; }
+.ball-box.white .ball.arriving { animation-name: roll-left; }
+@keyframes roll-right { from { transform: translateX(-64px); } }
+@keyframes roll-left { from { transform: translateX(64px); } }
+.balls text { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--muted); }
+.ball-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ball-review:empty { display: none; }
+.ball-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+
 /* ── Đồng xu ── */
 .coin .rim { fill: var(--coin); stroke: var(--coin-edge); stroke-width: 2; }
 .coin .face { fill: none; stroke: var(--coin-edge); stroke-width: 1; stroke-opacity: .55; }

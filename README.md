@@ -73,10 +73,11 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Candies: never repeat the last take](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2021-c5) | Hà Nội, 2021–2022, Problem V | Take 1 to 5 candies per turn, but never the same number your opponent has just taken. |
 | [Light up the whole building](https://combina-m17o.onrender.com/?lang=en#/bai/hsg12-gia-lai-2021-c5) | Gia Lai, 2021–2022, Question 5 | Pressing the switch in one room also changes the lamps in the rooms linked to it. Light every lamp, or link the rooms yourself. |
 | [Subtract a divisor](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2022-c5) | Hà Nội, 2022–2023, Problem V | Each turn, subtract from one of the two numbers a divisor of that number. Whoever cannot move loses. |
+| [Swap the black and white balls](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-ha-tinh-2022-b4) | Hà Tĩnh, 2022–2023, Problem 4 | A row of boxes: black balls on the left, white balls on the right. Each step picks a black and a white ball whose box numbers are both odd or both even, and moves the black one box right and the white one box left. Can the colours swap places? |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 
-The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), from entrance exams for specialised high-school classes (Hà Nội), from a provincial contest for grade 12 (Gia Lai), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ, Bình Phước). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
+The exam questions come from provincial and city contests for gifted students in lower secondary school (grade 9), from entrance exams for specialised high-school classes (Hà Nội), from a provincial contest for grade 12 (Gia Lai), and from high-school exams that select a province's or city's team for the national olympiad (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh). Each one was checked against a scan of the official paper. The statements are rewritten and cited, and the solutions are original.
 
 ## How the computer thinks
 

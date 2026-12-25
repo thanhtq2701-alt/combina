@@ -53,11 +53,12 @@ export function clear(el, ...kids) {
   return apply(el, {}, kids);
 }
 
-/** Giữ công thức ngắn như "n = 6", "ab/(a + b + 1)", "|a − b|", "xanh → vàng → đỏ" khỏi bị tách đôi ở cuối dòng. @param {string} text */
+/** Giữ công thức ngắn như "n = 6", "m + n", "ab/(a + b + 1)", "|a − b|", "xanh → vàng → đỏ" khỏi bị tách đôi ở cuối dòng. @param {string} text */
 export const glue = (text) =>
   text
     .replace(/\b([a-z]|\d+) ([=≥≤<>≡]) (\d+)/gi, '$1\u00a0$2\u00a0$3')
     .replace(/[(|][a-z\d]+( [+−·] [a-z\d]+)+[)|]|\S+( → \S+){1,3}/gi, (part) => part.replaceAll(' ', '\u00a0'))
+    .replace(/\b([a-z]) ([+−]) ([a-z]|\d+)\b/gi, '$1\u00a0$2\u00a0$3')
     .replaceAll('/(', '/\u2060(');
 
 /**
