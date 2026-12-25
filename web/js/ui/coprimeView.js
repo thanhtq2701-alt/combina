@@ -4,19 +4,13 @@ import { tr } from '../lib/i18n.js';
 import { cls } from './boards.js';
 import { arrowKeys, scroller } from './keys.js';
 import { reveal } from './motion.js';
-import { CELL, drawOverlay, numberGrid, numberScale } from './numberGrid.js';
+import { CELL, blockLines, drawOverlay, numberGrid, numberScale } from './numberGrid.js';
 import { paintable } from './paint.js';
 import { topMark } from './redPen.js';
 
 /** @typedef {import('../puzzles/coprime.js').Coprime} Coprime */
 
 const SMALL = 34;
-
-/** Đường chia bảng thành các khối 2 × 2. @param {number} n @param {number} cell */
-const blockLines = (n, cell) => {
-  const cuts = Array.from({ length: Math.ceil(n / 2) - 1 }, (_, k) => 2 * (k + 1) * cell);
-  return s('path', { class: 'block-lines', d: cuts.map((x) => `M${x} 0v${n * cell}M0 ${x}h${n * cell}`).join('') });
-};
 
 /** Bảng số chỉ để xem. @param {Coprime} g @param {{ evens?: boolean }} [opt] evens: tô vàng số chẵn và vẽ các khối 2 × 2 */
 export function plainSvg(g, { evens = false } = {}) {

@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 25/12/2026
+- Bài mới từ đề thi: ô đen cần ba ô trắng (tuyển sinh lớp 10 Trường THPT chuyên Khoa học Tự nhiên, ĐHQG Hà Nội, năm 2024, Câu IV). Tô đen thật nhiều ô, nhưng ô đen nào cũng phải kề ít nhất ba ô trắng. Hết chỗ tô mà chưa đạt mức nhiều nhất thì máy khoanh đỏ ô sai đầu tiên và cho bạn xoá từ đó; có bảng từ 3×3 đến 7×7.
 - Bài mới từ đề thi: tám hộp bi (tuyển sinh lớp 10 Trường THPT chuyên Khoa học Tự nhiên, ĐHQG Hà Nội, năm 2022, Câu II ý 2). Mỗi lần bỏ 1, 2, 3, 3 viên vào bốn hộp, sao cho số bi ở tám hộp thành tám số liên tiếp với ít lần nhất. Nhờ máy chấm lúc nào cũng được: máy khoanh đỏ lần sai đầu tiên và cho bạn đi lại từ đó. Có bản 4 hộp và 6 hộp để tập trước.
 - Bài mới từ đề thi: truy tìm tàu ngầm (tuyển sinh lớp 10 chuyên Toán, Trường Phổ thông Năng khiếu, ĐHQG TP Hồ Chí Minh, năm 2025, Câu 5). Tàu trốn trên bảng và mỗi lượt đi một ô; bạn hỏi vài ô mỗi lượt để dồn tàu tới khi hết chỗ trốn. Bắt chậm thì máy khoanh đỏ lượt hỏi đầu tiên chưa tốt; bắt bằng số lượt ít nhất thì được điểm 10.
 - Bài mới từ đề thi: các chồng vở (tuyển sinh lớp 10 chuyên Toán, Huế 2026–2027, Câu 5). Mỗi lượt bỏ đi vài chồng vở rồi tách bấy nhiêu chồng khác làm đôi, ai không đi được nữa thì thua. Đấu với máy bằng 2, 4 hoặc 6 chồng, hoặc chơi đúng hai chồng 5 quyển của đề; bảng thắng/thua khi có hai chồng tự xếp lại khi bạn bấm hiện quy luật.

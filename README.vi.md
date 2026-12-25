@@ -56,6 +56,7 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Các chồng vở](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-hue-2026-c5) | Huế, 2026–2027, Câu 5 | Mỗi lượt bỏ đi vài chồng vở, rồi tách bấy nhiêu chồng khác làm đôi. Ai không đi được nữa thì thua. |
 | [Truy tìm tàu ngầm](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2025-c5) | TP Hồ Chí Minh, 2025–2026, Câu 5 | Tàu ngầm trốn trên bảng 2×9 và mỗi lượt đi một ô, còn bạn mỗi lượt được hỏi vài ô. Đề yêu cầu chứng minh hỏi 4 ô mỗi lượt thì bắt được trong 8 lượt; đáp số tốt nhất là 6. |
 | [Tám hộp bi](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2022-c2-2) | Hà Nội, 2022–2023, Câu II, ý 2 | Mỗi lần bỏ 1, 2, 3, 3 viên bi vào bốn trong tám hộp rỗng. Ít nhất mấy lần thì số bi ở tám hộp là tám số liên tiếp? |
+| [Ô đen cần ba ô trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2024-c4) | Hà Nội, 2024–2025, Câu IV | Ô đen nào cũng phải chung cạnh với ít nhất ba ô trắng. Bảng 2023×2023 có nhiều nhất bao nhiêu ô đen? Phần chơi dùng bảng từ 3×3 đến 7×7. |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 
