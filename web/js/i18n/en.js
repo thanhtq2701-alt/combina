@@ -332,6 +332,34 @@ export const EN = {
   'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
     'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
 
+  // Đổi chỗ bi
+  'Bi đen ở hộp: {list}': 'Black balls in boxes: {list}',
+  'Bi trắng ở hộp: {list}': 'White balls in boxes: {list}',
+  'Hộp {box}, số bi đen: {n}': 'Box {box}, black balls: {n}',
+  'Hộp {box}, số bi trắng: {n}': 'Box {box}, white balls: {n}',
+  'Số bi đen': 'Black balls',
+  'Số bi trắng': 'White balls',
+  'Máy chỉ bước tiếp': 'Show me the next step',
+  'Đếm bi ở hộp số lẻ': 'Count balls in odd boxes',
+  'Đổi chỗ xong! Số bước: {n}.': 'Swapped! Steps: {n}.',
+  'Kẹt rồi: không còn bước nào đi được.': 'Stuck: no step is possible any more.',
+  'Lần này có máy giúp. Bấm "Làm lại" để tự thử.': 'The computer helped this time. Press "Reset" to try on your own.',
+  'Chọn một bi đen và một bi trắng cách nhau một số chẵn hộp. Bi đen sang phải, bi trắng sang trái, mỗi viên một hộp.':
+    'Choose a black ball and a white ball an even number of boxes apart. The black one moves one box right, the white one moves one box left.',
+  'Giờ bấm một bi trắng có viền xanh.': 'Now press a white ball in a highlighted box.',
+  'Giờ bấm một bi đen có viền xanh.': 'Now press a black ball in a highlighted box.',
+  'Tới đích mà không cần máy giúp.': 'Full marks: you got there without help.',
+  'Ô viền đứt là đích: mỗi ô như vậy phải có đúng một viên.': 'Dashed boxes are the goal: each of them must hold exactly one ball.',
+  'Ở các hộp số lẻ có {b} bi đen và {w} bi trắng, hiệu là {d}. Ở đích, hiệu phải là {g}.':
+    'In the odd-numbered boxes: black {b}, white {w}, difference {d}. At the goal the difference must be {g}.',
+  'Đẩy hai viên ở hai ô viền đậm.': 'Move the two balls in the outlined boxes.',
+  'Bạn không đi sai bước nào. Máy đã xét hết mọi cách đi: với {m} bi đen và {n} bi trắng thì không cách nào tới đích.':
+    'You made no wrong step. The computer checked every way to play: with black balls: {m} and white balls: {n}, the goal can never be reached.',
+  'Bước sai đầu tiên là bước {k}.': 'The first wrong step is step {k}.',
+  'Trước bước đó vẫn còn cách tới đích, sau bước đó thì hết. Hình dưới là lúc trước bước đó; hai viên bạn đã đẩy được khoanh đỏ.':
+    'Before it the goal could still be reached; after it, no longer. The picture shows the boxes just before that step, with the two balls you moved circled in red.',
+  'Đi lại từ bước {k}': 'Replay from step {k}',
+
   // Đèn trong tòa nhà
   'Tòa nhà, số phòng: {n}': 'Building, rooms: {n}',
   'Số phòng': 'Rooms',

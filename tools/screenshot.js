@@ -7,6 +7,7 @@ import { mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROBLEMS } from '../web/js/problems/index.js';
+import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
 import { until } from './browser.js';
 import { PHONE, withSite } from './site.js';
 
@@ -43,6 +44,17 @@ async function fillIn(v, rows) {
     if (x === '.') continue;
     await tap(v, '.scale button', Number(x) - 1);
     await tap(v, '.board .tcell', i);
+  }
+}
+
+/** Đổi chỗ bi: luôn đẩy hai viên ở ngoài cùng bên phải, tới khi kẹt. @param {Visitor} v */
+async function pushRight(v) {
+  const game = ballPuzzle(2, 4);
+  for (let s = game.start, moves = game.moves(s); moves.length; moves = game.moves(s)) {
+    const p = moves[moves.length - 1];
+    await tap(v, `[data-k="black-${p.i}"]`);
+    await tap(v, `[data-k="white-${p.j}"]`);
+    s = push(s, p);
   }
 }
 
@@ -123,6 +135,19 @@ const STATES = [
   }],
   ['xong', 'hsg9-hue-2026-c6', async (v) => {
     for (const i of [0, 4, 8, 12]) await tap(v, '.lamp', i);
+  }],
+  ['dang-choi', 'thpt-ha-tinh-2022-b4', async (v) => {
+    for (const k of ['black-2', 'white-4', 'black-1', 'white-3', 'black-3']) await tap(v, `[data-k="${k}"]`);
+    await v.press('Đếm bi ở hộp số lẻ');
+  }],
+  ['ket', 'thpt-ha-tinh-2022-b4', (v) => pushRight(v)],
+  ['cap-xau', 'thpt-ha-tinh-2022-b4', async (v) => {
+    for (const i of [1, 2]) await tap(v, '.play .step', i);
+    await v.press('Máy chỉ bước tiếp');
+  }],
+  ['tam-hop', 'thpt-ha-tinh-2022-b4', async (v) => {
+    for (const i of [1, 1]) await tap(v, '.play .step', i);
+    await v.press('Máy chỉ bước tiếp');
   }],
   ['may-giai', 'hsg12-gia-lai-2021-c5', async (v) => {
     await tap(v, '.room', 4);

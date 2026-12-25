@@ -10,6 +10,7 @@ import { divisorGame } from '../web/js/games/divisor.js';
 import { matches } from '../web/js/lib/filter.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
+import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
 import { inParallel, sleep, until } from './browser.js';
 import { withSite, word } from './site.js';
@@ -199,7 +200,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -555,6 +556,55 @@ const CASES = [
     await choose(v, '.play select', '8');
     assert.equal(await count(v, '.room'), 8);
     assert.equal(await count(v, '.arrow'), 0);
+  }],
+
+  ['đổi chỗ bi: tới đích được điểm 10, kẹt thì máy khoanh bước sai đầu tiên, cặp xấu thì nói rõ', async (open) => {
+    const v = await open({ path: '#/bai/thpt-ha-tinh-2022-b4' });
+    const game = ballPuzzle(2, 4);
+    const say = () => text(v, '.status strong');
+    /** @param {import('../web/js/puzzles/balls.js').Push} p */
+    const step = async ({ i, j }) => {
+      await v.page.click(`.board [data-k="black-${i}"]`);
+      await v.page.click(`.board [data-k="white-${j}"]`);
+    };
+    let s = game.start;
+    for (let p = game.next(s); p && !game.solved(s); p = game.next(s)) {
+      await step(p);
+      s = push(s, p);
+    }
+    assert.equal(await say(), 'Đổi chỗ xong! Số bước: 8.');
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    await v.press('Làm lại');
+    await v.page.click('.board [data-k="black-1"]');
+    assert.equal(await count(v, '.ball-box.ready'), 2, 'bi đen ở hộp 1 ghép được với bi trắng ở hộp 3 và 5');
+    await v.page.click('.board [data-k="white-4"]');
+    assert.equal(await say(), 'Số bước: 0.', 'cách nhau một số lẻ hộp thì không đi được');
+    await v.page.click('.board [data-k="black-1"]');
+    assert.equal(await count(v, '.ball-box.picked'), 0, 'bấm lại thì thôi chọn');
+
+    /** @type {import('../web/js/puzzles/balls.js').Push[]} */
+    const pushes = [];
+    for (s = game.start; game.moves(s).length; s = push(s, pushes[pushes.length - 1])) {
+      pushes.push(game.moves(s)[game.moves(s).length - 1]);
+      await step(pushes[pushes.length - 1]);
+    }
+    const wrong = game.firstWrong(pushes);
+    assert.equal(await say(), 'Kẹt rồi: không còn bước nào đi được.');
+    assert.ok((await text(v, '.ball-review')).startsWith(`Bước sai đầu tiên là bước ${wrong + 1}.`));
+    assert.equal(await count(v, '.ball-review .pen'), 2, 'khoanh hai viên');
+    await v.press('Đi lại từ bước {k}', { k: wrong + 1 });
+    assert.equal(await say(), `Số bước: ${wrong}.`);
+    assert.equal((await focused(v)).key.slice(0, 5), 'black', 'tiêu điểm về lại bàn');
+    await v.press('Máy chỉ bước tiếp');
+    assert.equal(await count(v, '.ball-box.good'), 2);
+
+    await v.press('Đếm bi ở hộp số lẻ');
+    assert.ok((await text(v, '.play')).includes('hiệu là −1. Ở đích, hiệu phải là −1.'));
+    for (const name of ['Số bi đen: thêm 1', 'Số bi trắng: bớt 1']) await v.page.click(`[aria-label="${name}"]`);
+    assert.ok((await text(v, '.play')).includes('hiệu là 1. Ở đích, hiệu phải là −1.'));
+    await v.press('Máy chỉ bước tiếp');
+    assert.ok((await text(v, '.note')).startsWith('Bạn không đi sai bước nào.'));
   }],
 
   ['thay hai số bằng hiệu: gặp đủ mọi số cuối cùng thì được điểm 10', async (open) => {

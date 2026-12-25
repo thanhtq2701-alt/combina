@@ -2,6 +2,9 @@
 
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
+## 25/12/2026
+- Bài mới từ đề thi: đổi chỗ bi đen, bi trắng (chọn đội tuyển dự thi HSG quốc gia, Hà Tĩnh 2022–2023, Bài 4). Mỗi bước đẩy một bi đen sang phải và một bi trắng sang trái cho tới khi hai màu đổi chỗ hết. Kẹt thì máy khoanh đỏ bước sai đầu tiên và cho bạn đi lại từ đó; có cặp số không cách nào đổi được, bạn thử tìm xem là cặp nào.
+
 ## 24/12/2026 · Bản 1.0
 - Trang chủ lọc được bài theo dạng (trò chơi, biến đổi, tô, điền, đếm) và theo cấp thi (lớp 9, vào lớp 10, THPT). Bộ lọc nằm trên địa chỉ trang, nên gửi link cho bạn bè được, và vào một bài rồi quay lại vẫn còn.
 - Bài mới từ đề thi: bớt đi một ước (tuyển sinh lớp 10 chuyên Tin, Hà Nội 2022–2023, Bài V). Mỗi lượt trừ một trong hai số đi một ước của chính nó; đấu với máy từ 12 và 7 tới đúng hai cặp số trong đề. Bảng thắng/thua của mọi cặp số tự xếp lại khi bạn bấm hiện quy luật.
