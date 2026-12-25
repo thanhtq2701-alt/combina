@@ -53,10 +53,11 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Đổi chỗ bi đen, bi trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-ha-tinh-2022-b4) | Hà Tĩnh, 2022–2023, Bài 4 | Một hàng hộp, bi đen bên trái, bi trắng bên phải. Mỗi bước chọn một bi đen và một bi trắng ở hai hộp có số cùng chẵn hoặc cùng lẻ, rồi đẩy bi đen sang phải một hộp, bi trắng sang trái một hộp. Có đổi chỗ được hai màu không? |
 | [Mười chữ số trên bảng 10×10](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-tien-giang-2024-b4) | Tiền Giang, 2024–2025, Bài 4 | Viết mỗi chữ số đúng 10 lần. Hàng và cột có thể chứa ít chữ số khác nhau tới mức nào? Phần chơi dùng bảng nhỏ hơn, từ 4×4 đến 7×7. |
 | [Hàng xóm nguyên tố cùng nhau](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-lang-son-2025-c5) | Lạng Sơn, 2024–2025, Câu 5 | Điền các số từ 1 đến 8 sao cho hai ô chạm nhau luôn nguyên tố cùng nhau. Đề yêu cầu chứng minh trên bảng 8×8 có số lặp ít nhất 11 lần; đáp số tốt nhất là 12. |
+| [Các chồng vở](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-hue-2026-c5) | Huế, 2026–2027, Câu 5 | Mỗi lượt bỏ đi vài chồng vở, rồi tách bấy nhiêu chồng khác làm đôi. Ai không đi được nữa thì thua. |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 
-Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội, Huế), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
 
 ## Chạy trên máy nhà
 

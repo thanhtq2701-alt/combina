@@ -8,6 +8,7 @@ import { cards, cardsStart } from '../web/js/games/cards.js';
 import { chomp, chompStart } from '../web/js/games/chomp.js';
 import { divisorGame } from '../web/js/games/divisor.js';
 import { nim } from '../web/js/games/nim.js';
+import { notebooks } from '../web/js/games/notebooks.js';
 import { makePileGame, pileTable, range } from '../web/js/games/pile.js';
 import { split } from '../web/js/games/split.js';
 import { EN } from '../web/js/i18n/en.js';
@@ -25,6 +26,7 @@ import { START as HA_NOI } from '../web/js/problems/ts10-ha-noi-2021-c5.js';
 import { START as DIVISOR } from '../web/js/problems/ts10-ha-noi-2022-c5.js';
 import { START as HAI_PHONG } from '../web/js/problems/ts10-hai-phong-2017.js';
 import { START as CARDS } from '../web/js/problems/thpt-binh-phuoc-2023-c4.js';
+import { START as NOTEBOOKS } from '../web/js/problems/ts10-hue-2026-c5.js';
 import { START as THAI_NGUYEN } from '../web/js/problems/ts10-thai-nguyen-2012-c3b.js';
 import { pathToAllTails } from '../web/js/puzzles/coins.js';
 
@@ -41,6 +43,7 @@ describe('Ván lúc mở trang', () => {
     assert.ok(firstWins(THAI_NGUYEN.S, THAI_NGUYEN.n), 'Thái Nguyên 2012');
     assert.ok(new Solver(makeCandyGame(HA_NOI.k)).wins({ n: HA_NOI.n, last: 0 }), 'Hà Nội 2021');
     for (const s of [DIVISOR.pair, ...DIVISOR.exam]) assert.ok(new Solver(divisorGame).wins(s), 'Hà Nội 2022');
+    for (const s of Object.values(NOTEBOOKS.piles)) assert.ok(new Solver(notebooks).wins([...s]), 'Huế 2026, chuyên');
     assert.ok(new Solver(nim).wins(NIM), 'Nim');
     assert.ok(new Solver(chomp).wins(chompStart(CHOMP.rows, CHOMP.cols)), 'Chomp');
     assert.ok(new Solver(split).wins([SPLIT]), 'tách số');

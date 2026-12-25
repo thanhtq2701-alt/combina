@@ -100,6 +100,32 @@ export const EN = {
   'n = {n}: {verdict}': 'n = {n}: {verdict}',
   'Số viên sỏi': 'Number of stones',
 
+  // Các chồng vở
+  'bỏ chồng {r}; tách {s}': 'remove {r}; split {s}',
+  'Bỏ': 'Remove',
+  'bỏ đi': 'remove',
+  'Tách': 'Split',
+  'Đi nước này': 'Play this move',
+  'Chồng {i}': 'Pile {i}',
+  'Chồng {i}, số vở: {v}': 'Pile {i}, notebooks: {v}',
+  'Số chồng': 'Number of piles',
+  'Chồng nào cũng chỉ còn 1 quyển nên không tách được nữa.': 'Every pile is down to 1 notebook, so nothing can be split.',
+  'Chọn chồng để bỏ và chồng để tách, hai số lượng bằng nhau.': 'Choose piles to remove and the same number of piles to split.',
+  'Số chồng bỏ: {a}. Số chồng tách: {b}. Hai số này phải bằng nhau.': 'Piles to remove: {a}. Piles to split: {b}. These two numbers must be equal.',
+  'Chọn cách tách chồng {v} quyển.': 'Choose how to split the pile of {v}.',
+  'Sẵn sàng: {move}.': 'Ready: {move}.',
+  'Tách chồng {v}:': 'Split {v}:',
+  'Số vở từng chồng: {list}': 'Notebooks in each pile: {list}',
+  'Bắt đầu với các chồng {list}': 'Starting piles: {list}',
+  'Bảng thắng/thua khi có hai chồng': 'Winning and losing positions with two piles',
+  'Hàng là số vở của chồng thứ nhất, cột là số vở của chồng thứ hai. Ô có chấm là thế thua của người đến lượt. Bạn thấy quy luật gì không?':
+    'Rows give the size of the first pile and columns the size of the second. A dot marks a losing position for the player to move. Can you see a pattern?',
+  'Bảng thắng thua của hai chồng, mỗi chồng từ 1 đến {N} quyển': 'Winning and losing positions for two piles of 1 to {N} notebooks each',
+  'Thế thua là khi cả hai chồng có số vở lẻ.': 'A position is lost when both piles are odd.',
+  'Bảng đã xếp lại: các số lẻ đứng trước, các số chẵn đứng sau.': 'The table is now rearranged: odd sizes first, even sizes after.',
+  'Có nhiều chồng hơn thì quy luật vẫn vậy: chồng nào cũng lẻ thì người đến lượt thua, có ít nhất một chồng chẵn thì người đến lượt thắng.':
+    'With more piles the pattern stays the same: if every pile is odd, the player to move loses; if at least one pile is even, the player to move wins.',
+
   // Bớt đi một ước
   'trừ {a} đi {d} (còn {b})': 'subtract {d} from {a} ({b} left)',
   'Trên bảng: {a} và {b}': 'On the board: {a} and {b}',
