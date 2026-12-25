@@ -155,8 +155,7 @@ describe('Đổi ngôn ngữ', () => {
     /** Mọi đoạn chữ trong một đối tượng. @param {unknown} x @returns {string[]} */
     const texts = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(texts) : []);
     for (const p of PROBLEMS) for (const text of texts(p.en)) assert.doesNotMatch(text, VI, p.id);
-    // Tên công trình trong Thanh's City giữ tiếng Việt theo thoả thuận với thành phố.
-    for (const text of texts(EN)) assert.doesNotMatch(text.replace('Trường học', ''), VI);
+    for (const text of texts(EN)) assert.doesNotMatch(text, VI);
     assert.doesNotMatch(readFileSync('README.md', 'utf8'), VI);
     assert.deepEqual(['Hà Nội', 'TP Hồ Chí Minh', 'Huế', 'Lâm Đồng'].map(placeInEnglish), ['Hanoi', 'Ho Chi Minh City', 'Hue', 'Lam Dong']);
   });

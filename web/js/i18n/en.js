@@ -13,7 +13,7 @@ export const EN = {
   '{label}: bớt 1': '{label}: one less',
   '{label}: thêm 1': '{label}: one more',
   'Bỏ qua, tới nội dung': 'Skip to content',
-  "Một công trình của Thanh's City · Trường học": "Part of Thanh's City · Trường học",
+  "Một công trình của Thanh's City · Trường học": "Part of Thanh's City · The School",
   "Trong Thanh's City còn có:": "Also in Thanh's City:",
   'Đề thi được viết lại và ghi nguồn; lời giải do Combina tự viết.': 'Exam problems are rewritten and cited; solutions are written by Combina.',
   'nháp': 'draft',
