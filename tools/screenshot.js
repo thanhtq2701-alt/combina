@@ -282,6 +282,20 @@ const STATES = [
     await v.press('Máy điền tiếp');
   }],
   ['bang-10x10', 'thpt-tien-giang-2024-b4', (v) => v.press('Xem bảng 10×10')],
+  ['pham-luat', 'hsg9-lang-son-2025-c5', (v) => fillIn(v, '63.. .4.. ..7. ....')],
+  ['sai-duong', 'hsg9-lang-son-2025-c5', async (v) => {
+    await fillIn(v, '13.. 57.. ...8 ....');
+    await v.press('Máy xem giúp');
+  }],
+  ['xong', 'hsg9-lang-son-2025-c5', async (v) => {
+    await fillIn(v, '5175 8343 5717 4321');
+    await v.press('Chia khối 2×2');
+  }],
+  ['bang-6x6', 'hsg9-lang-son-2025-c5', async (v) => {
+    await choose(v, '.play select', '6');
+    await v.press('Máy điền tiếp');
+  }],
+  ['bang-8x8', 'hsg9-lang-son-2025-c5', (v) => v.press('Xem bảng 8×8')],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

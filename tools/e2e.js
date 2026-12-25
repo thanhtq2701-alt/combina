@@ -134,6 +134,7 @@ const RECT = '#/bai/hsg9-thanh-hoa-2025-c10';
 const CARDS = '#/bai/thpt-binh-phuoc-2023-c4';
 const TERRAIN = '#/bai/hsg9-bac-ninh-2026-c5-2';
 const DIGITS = '#/bai/thpt-tien-giang-2024-b4';
+const COPRIME = '#/bai/hsg9-lang-son-2025-c5';
 
 /** @type {[string, (open: Open) => Promise<void>][]} */
 const CASES = [
@@ -201,7 +202,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -988,6 +989,42 @@ const CASES = [
     assert.equal(await count(v, '.map .tcell.must'), 10);
     await v.press('Xem bảng 10×10');
     assert.equal(await count(v, '.map .tcell'), 0);
+  }],
+
+  ['nguyên tố cùng nhau: chạm góc cũng là chạm, chỉ số sai đường đầu tiên, lặp ít nhất thì được điểm 10', async (open) => {
+    const v = await open({ path: COPRIME });
+    await typeGrid(v, '6... .3..');
+    assert.equal(await text(v, '.status strong'), '6 và 3 chạm nhau mà cùng chia hết cho 3.');
+    assert.equal(await count(v, '.board .wall:not(.halo)'), 1);
+
+    await v.press('Làm lại');
+    await typeGrid(v, '13.. 57..');
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Số sai đường đầu tiên là số 7 ở hàng 2, cột 2\./);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    await v.press('Máy điền tiếp');
+    assert.equal((await gridNow(v)).replace(/^(..)..(.).*$/, '$1$2'), '135', 'giữ các số còn đúng đường');
+    assert.equal(await text(v, '.status strong'), 'Kín bảng mà không số nào lặp quá 3 lần!');
+    assert.equal(await count(v, '.top-mark'), 0, 'máy điền thì người chơi chưa được điểm');
+
+    await v.press('Làm lại');
+    await typeGrid(v, '1413 5371 1812 7351');
+    assert.match(await text(v, '.status strong'), /^Đúng luật\. Lặp nhiều nhất: 6 lần/);
+    assert.equal(await count(v, '.top-mark'), 0);
+
+    await v.press('Làm lại');
+    await typeGrid(v, '5175 8343 5717 4321');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Chia khối 2×2');
+    assert.equal(await count(v, '.board .tcell.must'), 4, 'mỗi khối một số chẵn');
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Đã tốt nhất rồi/);
+
+    await v.press('Xem bảng 8×8');
+    assert.equal(await count(v, '.map-box .tcell'), 64);
+    assert.equal(await count(v, '.map-box .tcell.must'), 16);
+    await v.press('Xem bảng 8×8');
+    assert.equal(await count(v, '.map-box .tcell'), 0);
   }],
 
   ['điền số: quét chuột hay ngón tay để điền cả vệt, bảng đứng yên khi dòng trạng thái đổi', async (open) => {

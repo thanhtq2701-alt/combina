@@ -75,6 +75,7 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Subtract a divisor](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2022-c5) | Hà Nội, 2022–2023, Problem V | Each turn, subtract from one of the two numbers a divisor of that number. Whoever cannot move loses. |
 | [Swap the black and white balls](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-ha-tinh-2022-b4) | Hà Tĩnh, 2022–2023, Problem 4 | A row of boxes: black balls on the left, white balls on the right. Each step picks a black and a white ball whose box numbers are both odd or both even, and moves the black one box right and the white one box left. Can the colours swap places? |
 | [Ten digits on a 10×10 grid](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-tien-giang-2024-b4) | Tiền Giang, 2024–2025, Problem 4 | Write each digit exactly 10 times. How few different digits can the rows and columns contain? The playable grids are smaller, from 4×4 to 7×7. |
+| [Coprime neighbours](https://combina-m17o.onrender.com/?lang=en#/bai/hsg9-lang-son-2025-c5) | Lạng Sơn, 2024–2025, Question 5 | Fill a grid with numbers from 1 to 8 so that squares that touch hold coprime numbers. The exam proves that some number appears at least 11 times on an 8×8 grid; the best possible answer is 12. |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 

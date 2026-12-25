@@ -525,6 +525,21 @@ export const EN = {
   'Chữ số {x} nằm trên {r} hàng và {c} cột, cộng lại là {sum}. Cả mười chữ số cộng lại là {total}.':
     'Digit {x}: rows {r}, columns {c}, together {sum}. All ten digits together: {total}.',
 
+  // Hai ô chạm nhau nguyên tố cùng nhau
+  'Chia khối 2×2': 'Cut into 2×2 blocks',
+  'Xem bảng 8×8': 'Show an 8×8 grid',
+  'Hai ô chạm nhau, kể cả chạm ở góc, phải là hai số nguyên tố cùng nhau. Chọn số rồi bấm hoặc quét vào ô.':
+    'Squares that touch, even at a corner, must hold coprime numbers. Pick a number, then click or drag.',
+  'Lặp nhiều nhất: {m} lần (số {list}). Hai ô chạm nhau phải là hai số nguyên tố cùng nhau.': 'Most repeated: {list} (×{m}). Squares that touch must hold coprime numbers.',
+  '{a} và {b} chạm nhau mà cùng chia hết cho {d}.': '{a} and {b} touch, but both are divisible by {d}.',
+  'Hai ô chạm nhau phải là hai số nguyên tố cùng nhau. Số cặp ô phạm luật: {k}.': 'Squares that touch must hold coprime numbers. Pairs breaking the rule: {k}.',
+  'Máy chưa chắc: thế này phải xét quá lâu. Hãy điền thêm hoặc bớt vài ô rồi bấm lại.':
+    'The computer is not sure: this position takes too long to settle. Fill in or erase a few squares, then press again.',
+  'Bảng 8×8 này đúng luật, và không số nào lặp quá {k} lần. Ô vàng là số chẵn: mỗi khối 2×2 có đúng một ô.':
+    'This 8×8 grid obeys the rule, and no number appears more than {k} times. Yellow squares hold even numbers: exactly one in each 2×2 block.',
+  'Các ô trong một khối đều chạm nhau, nên mỗi khối có nhiều nhất một số chẵn. Số khối: {b}. Số ô chẵn hiện có: {e}. Vậy ít nhất {o} ô phải là 1, 3, 5 hoặc 7.':
+    'All squares in a block touch one another, so each block holds at most one even number. Blocks: {b}. Even squares so far: {e}. So at least {o} squares must hold 1, 3, 5 or 7.',
+
   // Điền số theo bậc
   'Câu đố': 'Puzzle',
   'Vừa': 'Medium',
