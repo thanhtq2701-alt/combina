@@ -337,6 +337,22 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 .ball-review:empty, .hunt-review:empty, .marble-review:empty { display: none; }
 .ball-review .pic, .hunt-review .pic, .marble-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
 
+/* ── Bàn cờ và quân cờ ── */
+.sq.light > rect { fill: var(--square-light); stroke: var(--ring); stroke-width: 1; }
+.sq.dark > rect { fill: var(--square-dark); stroke: var(--ring); stroke-width: 1; }
+.sq .free { fill: var(--accent); pointer-events: none; }
+.sq .pawn { fill: var(--stone); stroke: var(--stone-edge); stroke-width: 1.5; pointer-events: none; }
+.sq.last .pawn { animation: pop .3s var(--ease) both; transform-box: fill-box; transform-origin: center; }
+.sq.hit[aria-disabled] { cursor: default; }
+.sq.hit:not([aria-disabled]):hover > rect { stroke: var(--accent); stroke-width: 4; }
+.sq.good > rect { fill: var(--sun-soft); stroke: var(--sun-edge); stroke-width: 6; }
+.sq.hit:focus-visible { outline: none; }
+.sq.hit:focus-visible > rect { stroke: var(--ink); stroke-width: 5; }
+.pieces .tally { text-anchor: middle; font-size: 24px; fill: var(--muted); }
+.pieces .tally.odd { font-weight: 700; fill: var(--accent); }
+.pieces .pen { pointer-events: none; stroke-width: 4; }
+.pieces .pen.halo { stroke: var(--sheet); stroke-width: 10; }
+
 /* ── Hộp bi ── */
 .mbox .plate { fill: transparent; stroke: transparent; stroke-width: 3; }
 .mbox .wall { fill: var(--sheet); stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; }

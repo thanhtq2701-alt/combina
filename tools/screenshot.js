@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
+import { byDiagonals } from '../web/js/puzzles/pieces.js';
 import { allCells, has, hunt, miss, seaOf, size } from '../web/js/puzzles/submarine.js';
 import { until } from './browser.js';
 import { PHONE, withSite } from './site.js';
@@ -158,6 +159,26 @@ const STATES = [
       await tap(v, '.hunt-ask > .btn');
       sea = miss(5, sea, ask);
     }
+  }],
+  ['dang-choi', 'thpt-nghe-an-2026-b7', async (v) => {
+    for (const i of [0, 6, 12, 18, 24, 1, 7, 2]) await tap(v, '.board .sq', i);
+    await v.press('Đếm quân từng hàng, từng cột');
+    await v.press('Máy chỉ một ô');
+  }],
+  ['het-cho', 'thpt-nghe-an-2026-b7', async (v) => {
+    await until(async () => {
+      await tap(v, '.board .sq.hit:not([aria-disabled])');
+      return v.page.run(() => Boolean(document.querySelector('.status .bad')));
+    }, 'hết ô hợp lệ', 30_000);
+  }],
+  ['xong-7x7', 'thpt-nghe-an-2026-b7', async (v) => {
+    await tap(v, '.controls .seg button', 2);
+    for (const i of [[0, 1, 2], [3, 4, 5, 6]].flatMap((x) => byDiagonals(7, x, x))) await tap(v, '.board .sq', i);
+    await v.press('Đếm quân từng hàng, từng cột');
+  }],
+  ['ban-8x8', 'thpt-nghe-an-2026-b7', async (v) => {
+    await tap(v, '.controls .seg button', 3);
+    for (const i of [0, 9, 18, 27, 4]) await tap(v, '.board .sq', i);
   }],
   ['het-cho', 'ts10-ha-noi-2024-c4', async (v) => {
     for (const i of [8, 6, 16, 18, 12, 2, 10, 14, 22]) await tap(v, '.board .bcell', i);
