@@ -31,7 +31,7 @@ Gọi k là số bước cần để toàn bộ bảng thành đỏ (không tín
 
 **Làm được trong 2 bước.** Chọn ô trung tâm và một ô bất kì. Sau bước 1, ô trung tâm và bốn ô giữa cạnh đã đỏ. Mỗi ô góc có chung cạnh với một ô giữa cạnh, nên sau bước 2 cả bảng đỏ.
 
-Trên trang: chọn ô, bấm Chạy để xem màu lan; bấm "Máy vét cạn" để máy thử cả 36 cách chọn hai ô. Thử thêm bảng lớn hơn hoặc nhiều ô ban đầu hơn.`,
+Trên trang: chọn ô, bấm "Chạy" để xem màu lan; bấm "Máy vét cạn" để máy thử cả 36 cách chọn hai ô. Thử thêm bảng lớn hơn hoặc nhiều ô ban đầu hơn.`,
   en: {
     type: 'Spreading',
     grade: 'Grade 9 · City gifted-student contest',
@@ -51,7 +51,7 @@ Let k be the number of steps needed for the whole grid to turn red (not counting
 
 **Two steps are enough.** Pick the centre and any other square. After step 1 the centre and the four edge-middle squares are red. Every corner shares a side with an edge-middle square, so after step 2 the whole grid is red.
 
-On this page: pick squares and press Run to watch red spread; press "Check every case" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
+On this page: pick squares and press "Run" to watch red spread; press "Check every case" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
     source: {
       exam: 'Can Tho City gifted-student contest for lower secondary, school year 2025–2026 (held 3 March 2026), Mathematics',
       item: 'Question 7 (1.0 point)',

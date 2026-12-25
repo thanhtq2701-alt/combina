@@ -108,7 +108,7 @@ because each numerator cancels with the denominator of the next fraction.
 
 The same argument shows that if the board starts with the numbers 1 to n, the last number is always 1/n.
 
-**How could one think of 1 + 1/x?** The rule has the product ab on top and a sum below, so taking reciprocals gives a simpler sum: 1/a + 1/b + 1/(ab). This is only 1 short of the product (1 + 1/a)(1 + 1/b).
+**How could you think of 1 + 1/x?** The rule has the product ab on top and a sum below, so taking reciprocals gives a simpler sum: 1/a + 1/b + 1/(ab). This is only 1 short of the product (1 + 1/a)(1 + 1/b).
 
 On this page: press "Show 1 + 1/x" to see that the product never changes. Press "Check every case" to let the computer try every order.`,
     source: {

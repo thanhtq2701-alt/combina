@@ -102,7 +102,7 @@ The values from f(1) to f(21) are:
 
 So there are 265 + 200 + 151 = **616** colourings.
 
-**How could one think of this?** Try short rows and sort them by how they end. Once we know how a row ends, we know what may come next. When the rule only concerns squares close to each other, "look at the end" is usually the first thing to try. The sequence with this recurrence is called the Padovan sequence.
+**How could you find this?** Try short rows and sort them by how they end. Once we know how a row ends, we know what may come next. When the rule only concerns squares close to each other, "look at the end" is usually the first thing to try. The sequence with this recurrence is called the Padovan sequence.
 
 On this page: a row of 5 squares has 7 colourings. Press "Sort by the last squares" to see the three cases: 3 + 2 + 2 = 7. Press "Count up to 21 squares" to see the numbers for 1 to 21 squares.`,
     source: {

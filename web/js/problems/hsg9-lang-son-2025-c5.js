@@ -91,7 +91,7 @@ A reminder: two numbers are coprime when no number greater than 1 divides them b
 
 This grid obeys the rule. Each of the numbers 1, 3, 5 and 7 appears exactly 12 times, and the even numbers appear less often. So 12 cannot be replaced by anything larger. Press "Show an 8×8 grid" to see the whole grid.
 
-**How could one think of this?** Ask which numbers are the hardest to place. Half of the available numbers are even, yet they refuse to stand next to each other, so they can fill only a quarter of the squares. Everything else is left to four odd numbers. A 2×2 block is the largest shape in which all squares touch one another, so cutting the grid into 2×2 blocks is exactly right.
+**How could you find this?** Ask which numbers are the hardest to place. Half of the available numbers are even, yet they refuse to stand next to each other, so they can fill only a quarter of the squares. Everything else is left to four odd numbers. A 2×2 block is the largest shape in which all squares touch one another, so cutting the grid into 2×2 blocks is exactly right.
 
 **Smaller grids.** The argument is the same, except that blocks at the edge may be incomplete.
 

@@ -119,7 +119,7 @@ For n = 22 = 13 + 9, the first player takes 2 candies and leaves 20 = 13 + 7, wh
 - Remainder 6: take 3, leaving position C.
 - Remainder 8, 9, 10, 11, 12: take 1, 2, 3, 4, 5, leaving position B.
 
-**How could one think of this?** Work backwards from small games: 0 candies is lost, then look at 1 candy, 2 candies, and so on. Writing down only the number of candies is not enough. You also need the number just taken: with 3 candies left you lose if a 3 has just been taken, but win if a 1 has. That is how positions C and D show up.
+**How could you find this?** Work backwards from small games: 0 candies is lost, then look at 1 candy, 2 candies, and so on. Writing down only the number of candies is not enough. You also need the number just taken: with 3 candies left you lose if a 3 has just been taken, but win if a 1 has. That is how positions C and D show up.
 
 **What if 5 is replaced by another number?** Suppose each turn allows 1 to k candies. If k is even, the extra rule changes nothing: k + 1 is odd, so k + 1 − x is never equal to x, the trick of completing k + 1 still works, and the first player loses exactly when n is a multiple of k + 1. If k is odd, the trick fails at x = (k + 1)/2, so each k has to be worked out separately.
 

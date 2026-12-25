@@ -76,7 +76,7 @@ The exam paper says to colour "k squares arbitrarily"; here we read this as bein
 
 This works for every column, so the whole grid is red after at most 3 steps. With no starting square nothing can spread, so **the smallest k is 1**.
 
-**How could one think of this?** Inside a column, red moves from larger numbers down to smaller ones, so a column is done as soon as its largest number is red. That leaves only those 2026 largest numbers to worry about. To reach another column, red moves along a row, from smaller numbers up to larger ones. So it pays to start in the column whose largest number is as small as possible.
+**How could you find this?** Inside a column, red moves from larger numbers down to smaller ones, so a column is done as soon as its largest number is red. That leaves only those 2026 largest numbers to worry about. To reach another column, red moves along a row, from smaller numbers up to larger ones. So it pays to start in the column whose largest number is as small as possible.
 
 **Is there always just one such square?** No. If m is also the smallest number in its row, then no square can turn m red, so we must start from m. Otherwise some number a < m lies in the row of m. Then a turns m red, and m turns the whole grid red, so starting from a works too.
 

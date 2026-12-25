@@ -96,6 +96,11 @@ describe('Bản tiếng Anh', () => {
       assert.doesNotMatch(en.title + en.blurb + en.statement, VI, `${p.id}: bản tiếng Anh còn chữ tiếng Việt`);
     }
   });
+
+  it('bản tiếng Anh viết "press", không viết "click": trên điện thoại không có chuột', () => {
+    for (const [vi, en] of Object.entries(EN)) assert.doesNotMatch(en, /\bclick/i, vi);
+    for (const p of PROBLEMS) assert.doesNotMatch(`${p.en?.statement} ${p.en?.solution}`, /\bclick/i, p.id);
+  });
 });
 
 describe('Đổi ngôn ngữ', () => {
