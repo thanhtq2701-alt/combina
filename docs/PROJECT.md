@@ -46,6 +46,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Các chồng vở | Tuyển sinh 10 chuyên Huế 2026–2027, chuyên Toán, Câu 5 | Ảnh scan đề chính thức (trang 1) · đã duyệt 25/12/2026. Thế thua đúng khi mọi chồng đều lẻ, vét cạn 2, 4 và 6 chồng trong `tests/notebooks.test.js` |
 | Truy tìm tàu ngầm | Tuyển sinh 10 năm 2025 Trường Phổ thông Năng khiếu, ĐHQG TP Hồ Chí Minh (thi 25/5/2025), Toán chuyên, Câu 5 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do ĐHQG ra chứ không phải Sở (chủ dự án đồng ý nhận 25/12/2026). Đề hỏi trong 8 lượt (k = 4) và 16 lượt (k = 2); ít nhất là 6 và 16, có chứng minh và máy xét hết trong `web/js/puzzles/submarine.js` |
 | Tám hộp bi | Tuyển sinh 10 năm 2022 chuyên KHTN (Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội), môn Toán cho tất cả các thí sinh, Câu II ý 2 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do trường đại học ra chứ không phải Sở. Đáp số 4 lần: 9t = 8a + 28 nên t chia 8 dư 4; máy thử thẳng 1, 2, 3 lần đều không được. Trang chứng minh thêm mọi t chia 8 dư 4 đều được |
+| Ô đen cần ba ô trắng | Tuyển sinh 10 năm 2024 chuyên KHTN (Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội), môn Toán cho tất cả các thí sinh, Câu IV | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do trường đại học ra chứ không phải Sở. Đáp số (2023² − 1)/2 = 2046264: khối 2×2 có nhiều nhất 2 ô đen, tô xen kẽ với góc trắng đạt đúng mức đó. Máy xét hết bảng từ 3×3 đến 7×7 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -53,9 +54,9 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
 ### Ứng viên tiếp theo
 Đề tuyển sinh lớp 10 của trường đại học, đã xem ảnh scan có dòng "Đề chính thức" (25/12/2026):
+- Trường Phổ thông Năng khiếu (ĐHQG TP Hồ Chí Minh) 2026, Toán chuyên, Câu 5 (2 điểm): điền bảng 3×3 để mọi hàng, cột, đường chéo cùng tổng n; n làm được đúng khi n ≥ 15 và chia hết cho 3. https://thcs.toanmath.com/2026/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2026-truong-ptnk-tp-hcm.html
 - Chuyên ĐHSP Hà Nội 2023, Toán chuyên, Bài 4 (1,0 điểm): 7 lục giác, bấm một ô thì ô đó và các ô kề đổi màu; chứng minh không đưa được Hình 1 về Hình 2. Gần giống bài bật đèn Gia Lai. https://thcs.toanmath.com/2023/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2023-truong-thpt-chuyen-dhsp-ha-noi.html
 - Chuyên KHTN 2023, vòng 2, Câu IV (1 điểm): viết 1 đến 100 vào bảng 10×10, luôn có hai ô kề hơn kém nhau ít nhất 10. https://thcs.toanmath.com/2023/06/de-tuyen-sinh-lop-10-mon-toan-vong-2-nam-2023-truong-thpt-chuyen-khtn-ha-noi.html
-- Chuyên KHTN 2024, vòng 1, Câu IV (1 điểm): bảng 2023×2023, ô đen nào cũng kề ít nhất 3 ô trắng; nhiều nhất bao nhiêu ô đen? Chưa giải. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chung-nam-2024-truong-chuyen-khtn-ha-noi.html
 
 Hai đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề có tên Sở và "Đề chính thức" (24/12/2026):
 - Hà Nội 2024–2025, chuyên Toán (10/6/2024), Câu V (1,0 điểm): bảng 6×6, tô trước k ô, ô kề ít nhất hai ô đỏ thì đỏ theo; tìm k nhỏ nhất. Gần giống bài lan màu Cần Thơ và Gia Lai. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-ha-noi.html

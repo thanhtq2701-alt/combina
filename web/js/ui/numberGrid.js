@@ -29,6 +29,12 @@ export function numberGrid(n, { name, edge = 0, extra = [] }) {
   return svg;
 }
 
+/** Đường chia bảng thành các khối 2 × 2. @param {number} n @param {number} cell */
+export const blockLines = (n, cell) => {
+  const cuts = Array.from({ length: Math.ceil(n / 2) - 1 }, (_, k) => 2 * (k + 1) * cell);
+  return s('path', { class: 'block-lines', d: cuts.map((x) => `M${x} 0v${n * cell}M0 ${x}h${n * cell}`).join('') });
+};
+
 /**
  * Dãy nút chọn số từ 1 đến top; mỗi nút có thanh đếm (.bar) và một dòng nhỏ (small) để nơi dùng tự ghi.
  * @param {number} top @param {number} pen số đang chọn @param {(x: number) => void} onPick @param {number} cols số nút một hàng khi khung hẹp

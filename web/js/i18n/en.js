@@ -391,6 +391,28 @@ export const EN = {
   'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
     'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
 
+  // Ô đen cần ba ô trắng
+  'Hàng {r}, cột {c}: {color}': 'Row {r}, column {c}: {color}',
+  'Máy chỉ một ô': 'Show me one square',
+  'Số ô đen: {k}.': 'Black squares: {k}.',
+  'Hết chỗ tô. Số ô đen: {k}.': 'No room left. Black squares: {k}.',
+  'Không thể nhiều hơn! Số ô đen: {k}.': 'No more is possible! Black squares: {k}.',
+  'Có cách tô được {most} ô.': 'The best possible number is {most}.',
+  'Ô đen nào cũng phải kề ít nhất ba ô trắng. Bấm một ô để tô đen, bấm lại để xoá.':
+    'Every black square needs at least three white squares next to its sides. Press a square to make it black, press again to erase it.',
+  'Bạn đã tô được nhiều ô nhất.': 'Full marks: this is the best possible.',
+  'Ô ở góc chỉ có hai ô kề, nên không tô đen được.': 'A corner has only two neighbours, so it cannot be black.',
+  'Ô này chỉ kề {k} ô trắng, nên không tô đen được.': 'This square cannot be black. White squares next to it: {k}.',
+  'Tô ô này thì ô đen viền đứt chỉ còn kề {k} ô trắng.': 'That would leave the dashed black square short. White squares next to it: {k}.',
+  'Khối 2×2 nào có nhiều nhất mấy ô đen? Số khối: {b}. Còn thừa hàng cuối và cột cuối, ở đó hai ô đen không thể liền nhau.':
+    'How many black squares can one 2×2 block hold? Blocks: {b}. The last row and column are left over, and there no two black squares can be next to each other.',
+  'Khối 2×2 nào có nhiều nhất mấy ô đen? Số khối: {b}.': 'How many black squares can one 2×2 block hold? Blocks: {b}.',
+  'Ô sai đầu tiên là ô ở hàng {r}, cột {c}, máy đã khoanh đỏ. Trước khi tô ô đó, vẫn còn cách đạt mức nhiều nhất.':
+    'The first mistake is the square in row {r}, column {c}, circled in red. Before it, the best result was still possible.',
+  'Tô ô viền đậm.': 'Make the outlined square black.',
+  'Tới đây bạn chưa sai ô nào.': 'No mistakes so far.',
+  'Xoá từ ô bị khoanh': 'Erase from the circled square on',
+
   // Tám hộp bi
   'Số bi ở các hộp: {list}': 'Marbles in the boxes: {list}',
   'Hộp {i}, số bi: {n}': 'Box {i}, marbles: {n}',

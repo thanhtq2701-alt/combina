@@ -159,6 +159,22 @@ const STATES = [
       sea = miss(5, sea, ask);
     }
   }],
+  ['het-cho', 'ts10-ha-noi-2024-c4', async (v) => {
+    for (const i of [8, 6, 16, 18, 12, 2, 10, 14, 22]) await tap(v, '.board .bcell', i);
+    await v.press('Chia khối 2×2');
+  }],
+  ['pham-luat', 'ts10-ha-noi-2024-c4', async (v) => {
+    for (const i of [1, 6]) await tap(v, '.board .bcell', i);
+  }],
+  ['xong', 'ts10-ha-noi-2024-c4', async (v) => {
+    for (let i = 1; i < 25; i += 2) await tap(v, '.board .bcell', i);
+  }],
+  ['bang-7x7', 'ts10-ha-noi-2024-c4', async (v) => {
+    await tap(v, '.controls .seg button', -1);
+    await v.press('Máy chỉ một ô');
+    await tap(v, '.board .bcell.good');
+    await v.press('Máy chỉ một ô');
+  }],
   ['dang-choi', 'ts10-ha-noi-2022-c2-2', async (v) => {
     await addMarbles(v, [0, 1, 2, 3]);
     await addMarbles(v, [4, 5, 0, 1]);
