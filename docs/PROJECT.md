@@ -48,6 +48,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Tám hộp bi | Tuyển sinh 10 năm 2022 chuyên KHTN (Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội), môn Toán cho tất cả các thí sinh, Câu II ý 2 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do trường đại học ra chứ không phải Sở. Đáp số 4 lần: 9t = 8a + 28 nên t chia 8 dư 4; máy thử thẳng 1, 2, 3 lần đều không được. Trang chứng minh thêm mọi t chia 8 dư 4 đều được |
 | Ô đen cần ba ô trắng | Tuyển sinh 10 năm 2024 chuyên KHTN (Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội), môn Toán cho tất cả các thí sinh, Câu IV | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do trường đại học ra chứ không phải Sở. Đáp số (2023² − 1)/2 = 2046264: khối 2×2 có nhiều nhất 2 ô đen, tô xen kẽ với góc trắng đạt đúng mức đó. Máy xét hết bảng từ 3×3 đến 7×7 |
 | 32 quân cờ và luật chẵn | Chọn đội tuyển dự thi HSG quốc gia THPT, Trường ĐH Vinh 2026–2027 (ngày thi thứ hai), Bài 7 (7,0 điểm) | Ảnh scan đề chính thức (chủ dự án gửi ảnh cả trang ngày thứ hai) · đã duyệt 25/12/2026. Đề do trường đại học ra chứ không phải Sở. Số hàng lẻ luôn bằng số cột lẻ, nên lúc kẹt có ít nhất a² + (n − a)² quân: bàn 8×8 ít nhất 32, bàn 7×7 đúng 25. Vét cạn bàn 3×3 trong test; bàn 5×5 đã vét cạn một lần, sớm nhất 13 quân, đúng 100 thế kẹt |
+| Ma phương 3×3 | Tuyển sinh 10 năm 2026 Trường Phổ thông Năng khiếu, ĐHQG TP Hồ Chí Minh, Toán chuyên, Câu 5 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề do Đại học Quốc gia ra chứ không phải Sở. n làm được đúng khi n ≥ 15 và chia hết cho 3; máy đối chiếu với cách thử thẳng cho mọi n từ 12 đến 27 |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -55,7 +56,6 @@ Ba bài kinh điển (một đống, Nim, Chomp) không gắn nguồn đề thi.
 
 ### Ứng viên tiếp theo
 Đề tuyển sinh lớp 10 của trường đại học, đã xem ảnh scan có dòng "Đề chính thức" (25/12/2026):
-- Trường Phổ thông Năng khiếu (ĐHQG TP Hồ Chí Minh) 2026, Toán chuyên, Câu 5 (2 điểm): điền bảng 3×3 để mọi hàng, cột, đường chéo cùng tổng n; n làm được đúng khi n ≥ 15 và chia hết cho 3. https://thcs.toanmath.com/2026/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2026-truong-ptnk-tp-hcm.html
 - Chuyên ĐHSP Hà Nội 2023, Toán chuyên, Bài 4 (1,0 điểm): 7 lục giác, bấm một ô thì ô đó và các ô kề đổi màu; chứng minh không đưa được Hình 1 về Hình 2. Gần giống bài bật đèn Gia Lai. https://thcs.toanmath.com/2023/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2023-truong-thpt-chuyen-dhsp-ha-noi.html
 - Chuyên KHTN 2023, vòng 2, Câu IV (1 điểm): viết 1 đến 100 vào bảng 10×10, luôn có hai ô kề hơn kém nhau ít nhất 10. https://thcs.toanmath.com/2023/06/de-tuyen-sinh-lop-10-mon-toan-vong-2-nam-2023-truong-thpt-chuyen-khtn-ha-noi.html
 

@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 25/12/2026
+- Bài mới từ đề thi: ma phương 3×3 (tuyển sinh lớp 10 chuyên Toán, Trường Phổ thông Năng khiếu, ĐHQG TP Hồ Chí Minh, năm 2026, Câu 5). Điền chín số khác nhau sao cho mọi hàng, cột và đường chéo có cùng một tổng. Bạn tự chọn tổng từ 12 đến 27, có tổng không cách nào làm được. Điền sai thì máy khoanh đỏ số sai đầu tiên; tự điền đúng cả bảng thì được điểm 10.
 - Bài mới từ đề thi: 32 quân cờ và luật chẵn (chọn đội tuyển dự thi HSG quốc gia, Trường Đại học Vinh, Nghệ An, 2026–2027, Bài 7). Chỉ được đặt quân vào ô mà cùng hàng, cùng cột có tổng cộng một số chẵn quân. Ở bàn 3×3, 5×5 và 7×7, bạn cố làm cho mình kẹt thật sớm; ở bàn 8×8, bạn đặt kín 32 ô trắng. Đi sai thì máy khoanh đỏ quân sai đầu tiên và cho đi lại từ đó.
 - Bài mới từ đề thi: ô đen cần ba ô trắng (tuyển sinh lớp 10 Trường THPT chuyên Khoa học Tự nhiên, ĐHQG Hà Nội, năm 2024, Câu IV). Tô đen thật nhiều ô, nhưng ô đen nào cũng phải kề ít nhất ba ô trắng. Hết chỗ tô mà chưa đạt mức nhiều nhất thì máy khoanh đỏ ô sai đầu tiên và cho bạn xoá từ đó; có bảng từ 3×3 đến 7×7.
 - Bài mới từ đề thi: tám hộp bi (tuyển sinh lớp 10 Trường THPT chuyên Khoa học Tự nhiên, ĐHQG Hà Nội, năm 2022, Câu II ý 2). Mỗi lần bỏ 1, 2, 3, 3 viên vào bốn hộp, sao cho số bi ở tám hộp thành tám số liên tiếp với ít lần nhất. Nhờ máy chấm lúc nào cũng được: máy khoanh đỏ lần sai đầu tiên và cho bạn đi lại từ đó. Có bản 4 hộp và 6 hộp để tập trước.
