@@ -160,6 +160,23 @@ const STATES = [
       sea = miss(5, sea, ask);
     }
   }],
+  ['bam-thua', 'ts10-ha-noi-2023-b4', async (v) => {
+    for (const i of [1, 0, 0, 3, 5, 6]) await tap(v, `.board [data-k="h${i}"]`);
+  }],
+  ['hinh-2', 'ts10-ha-noi-2023-b4', async (v) => {
+    await tap(v, '.controls .seg button', 2);
+    for (const i of [1, 5]) await tap(v, `.board [data-k="h${i}"]`);
+    await v.press('Ba cặp đối diện');
+    await v.press('Nhờ máy chấm');
+  }],
+  ['tu-to', 'ts10-ha-noi-2023-b4', async (v) => {
+    await tap(v, '.controls .seg button', 3);
+    for (const i of [0, 3, 6]) await tap(v, `.hex-goal [data-k="t${i}"]`);
+    await v.press('Máy chỉ bước tiếp');
+  }],
+  ['xong', 'ts10-ha-noi-2023-b4', async (v) => {
+    for (const i of [1, 3, 5, 6]) await tap(v, `.board [data-k="h${i}"]`);
+  }],
   ['cham', 'ts10-tp-ho-chi-minh-2026-c5', async (v) => {
     for (const [i, x] of [[4, 5], [0, 2], [8, 8], [2, 6], [1, 7], [3, 1]]) {
       await tap(v, '.tray button', x - 1);

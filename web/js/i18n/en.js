@@ -413,6 +413,37 @@ export const EN = {
   'Tới đây bạn chưa sai ô nào.': 'No mistakes so far.',
   'Xoá từ ô bị khoanh': 'Erase from the circled square on',
 
+  // Bảy lục giác
+  'Bảy lục giác': 'Seven hexagons',
+  'Hình đích': 'Goal picture',
+  'Bảy ô trắng': 'All white',
+  'Bảy ô đen': 'All black',
+  'Hình 2 của đề': 'Figure 2 of the exam',
+  'Tự tô': 'Paint your own',
+  'Ba cặp đối diện': 'Three opposite pairs',
+  'Ô trên': 'Top',
+  'Ô trên bên phải': 'Upper right',
+  'Ô dưới bên phải': 'Lower right',
+  'Ô dưới': 'Bottom',
+  'Ô dưới bên trái': 'Lower left',
+  'Ô trên bên trái': 'Upper left',
+  'Ô giữa': 'Middle',
+  '{where}, đen': '{where}, black',
+  '{where}, trắng': '{where}, white',
+  'Bấm một ô để đổi màu ô đó và mọi ô chung cạnh với nó. Làm cho giống hình đích.':
+    'Press a hexagon to change its colour and that of every hexagon sharing a side with it. Match the goal picture.',
+  'Hình đích đang giống hệt lúc đầu. Bấm vào hình đích để tô khác đi.': 'The goal is the same as the starting picture. Press the goal picture to change it.',
+  'Bấm vào hình đích để tô đích của bạn, rồi thử đi tới đó.': 'Press the goal picture to paint your own goal, then try to reach it.',
+  'Số ô đen ở ba cặp A, B, C đang là {now}; ở hình đích là {goal}. Mỗi lần bấm, số nào đổi giữa chẵn và lẻ?':
+    'Black hexagons in the pairs A, B, C now: {now}. In the goal picture: {goal}. At each press, which of these numbers switch between even and odd?',
+  'Bạn không bấm sai lần nào: máy đã thử cả 128 cách chọn ô, không cách nào tới được đích này. Vì sao nhỉ?':
+    'You made no mistake: the computer has tried all 128 ways to choose hexagons, and none reaches this goal. Why could that be?',
+  'Bấm ô viền đậm. Từ đây cần ít nhất {n} lần bấm.': 'Press the outlined hexagon. Fewest presses from here: {n}.',
+  'Tới đây bạn chưa bấm thừa lần nào.': 'No wasted presses so far.',
+  'Lần bấm thừa đầu tiên là lần {k}.': 'The first wasted press is number {k}.',
+  'Trước lần đó vẫn còn kịp theo cách nhanh nhất, sau lần đó thì hết. Hình dưới là lúc trước lần đó; ô bạn đã bấm được khoanh đỏ.':
+    'Before it the fastest way was still open; after it, no longer. The picture shows the moment before it, with the hexagon you pressed circled in red.',
+
   // Ma phương 3×3
   'Tổng n': 'Sum n',
   'Chọn số, rồi bấm vào ô': 'Choose a number, then press a square',
