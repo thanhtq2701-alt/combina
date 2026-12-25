@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 25/12/2026
+- Trang chủ xếp lại thứ tự bài: những bài dễ vào và vui nhất lên đầu, mỗi hàng có nhiều dạng bài khác nhau.
 - Bản tiếng Anh viết địa danh và tên trường theo tiếng Anh: Hanoi, Hue, Ho Chi Minh City…
 - Bài mới từ đề thi: bảy lục giác đổi màu (tuyển sinh lớp 10 Trường THPT chuyên Đại học Sư phạm, Hà Nội, năm 2023, Bài 4). Bấm một ô thì ô đó và mọi ô chung cạnh đổi màu; bạn đưa hình ban đầu về hình đích với ít lần bấm nhất, hoặc tự tô đích của mình. Bấm thừa thì máy khoanh đỏ lần thừa đầu tiên; có đích không cách nào tới được.
 - Bài mới từ đề thi: ma phương 3×3 (tuyển sinh lớp 10 chuyên Toán, Trường Phổ thông Năng khiếu, ĐHQG TP Hồ Chí Minh, năm 2026, Câu 5). Điền chín số khác nhau sao cho mọi hàng, cột và đường chéo có cùng một tổng. Bạn tự chọn tổng từ 12 đến 27, có tổng không cách nào làm được. Điền sai thì máy khoanh đỏ số sai đầu tiên; tự điền đúng cả bảng thì được điểm 10.
