@@ -497,6 +497,34 @@ export const EN = {
   'Từ đây có {k} thứ tự chọn cặp. Máy đã xét hết, và số cuối cùng luôn là {x}.':
     'Possible orders from here: {k}. The computer checked them all, and the last number is always {x}.',
 
+  // Mỗi số viết đúng n lần
+  'Đếm hàng và cột của từng số': 'Count rows and columns for each number',
+  'Xem bảng 10×10': 'Show a 10×10 grid',
+  'Viết mỗi số từ 1 đến {n} đúng {n} lần.': 'Write each number from 1 to {n} exactly {n} times.',
+  'Đừng để hàng hay cột nào có quá {k} số khác nhau. Chọn số rồi bấm hoặc quét vào ô.':
+    'Let no row or column contain more than {k} different numbers. Pick a number, then click or drag.',
+  'Con số ở cuối hàng, cuối cột đếm số các số khác nhau ở đó. Đừng để vượt quá {k}.':
+    'The number at the end of each row and column counts the different numbers in it. Keep it at {k} or below.',
+  'Hàng {i} có {m} số khác nhau.': 'Different numbers in row {i}: {m}.',
+  'Cột {i} có {m} số khác nhau.': 'Different numbers in column {i}: {m}.',
+  'Chỉ được nhiều nhất {k}. Số hàng và cột vượt mức: {c}.': 'At most {k} allowed. Rows and columns over the limit: {c}.',
+  'Kín bảng mà không hàng, cột nào có quá {k} số khác nhau!': 'Grid full, and no row or column has more than {k} different numbers!',
+  'Không thể ít hơn {k} được nữa.': 'Fewer than {k} is impossible.',
+  'Số {x} đã đủ {n} ô. Chọn số khác, hoặc xoá bớt một ô.': 'The number {x} already fills {n} squares. Pick another number, or erase a square first.',
+  'Đã tốt nhất rồi: bảng nào cũng có một hàng hoặc một cột có ít nhất {k} số khác nhau.':
+    'This is the best possible: in every grid, some row or column contains at least {k} different numbers.',
+  'Số {x}, đã viết {m} trên {n} ô': 'Number {x}, squares filled: {m} of {n}',
+  'Số': 'Number',
+  'Hàng + cột': 'Rows + columns',
+  'Tổng': 'Total',
+  'Cộng các con số ở cuối mọi hàng và mọi cột của bảng cũng được {sum}. Một số đã đủ {n} ô thì hàng + cột ít nhất là {least}.':
+    'Adding the numbers at the ends of all rows and columns of the grid also gives {sum}. Once a number fills all its {n} squares, its rows + columns come to at least {least}.',
+  'Bảng này trả lời câu a: hàng nào, cột nào cũng có không quá bốn chữ số khác nhau. Chọn một chữ số để xem nó nằm ở đâu.':
+    'This grid answers part a: no row or column contains more than four different digits. Pick a digit to see where it is.',
+  'Chữ số': 'Digit',
+  'Chữ số {x} nằm trên {r} hàng và {c} cột, cộng lại là {sum}. Cả mười chữ số cộng lại là {total}.':
+    'Digit {x}: rows {r}, columns {c}, together {sum}. All ten digits together: {total}.',
+
   // Điền số theo bậc
   'Câu đố': 'Puzzle',
   'Vừa': 'Medium',

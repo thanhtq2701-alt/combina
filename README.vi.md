@@ -51,10 +51,11 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Bật sáng cả tòa nhà](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg12-gia-lai-2021-c5) | Gia Lai, 2021–2022, Câu 5 | Bấm công tắc một phòng thì đèn ở các phòng nối với nó cũng đổi. Bật sáng tất cả, hoặc tự nối các phòng. |
 | [Bớt đi một ước](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2022-c5) | Hà Nội, 2022–2023, Bài V | Mỗi lượt trừ một trong hai số đi một ước của chính nó. Ai không đi được nữa thì thua. |
 | [Đổi chỗ bi đen, bi trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-ha-tinh-2022-b4) | Hà Tĩnh, 2022–2023, Bài 4 | Một hàng hộp, bi đen bên trái, bi trắng bên phải. Mỗi bước chọn một bi đen và một bi trắng ở hai hộp có số cùng chẵn hoặc cùng lẻ, rồi đẩy bi đen sang phải một hộp, bi trắng sang trái một hộp. Có đổi chỗ được hai màu không? |
+| [Mười chữ số trên bảng 10×10](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-tien-giang-2024-b4) | Tiền Giang, 2024–2025, Bài 4 | Viết mỗi chữ số đúng 10 lần. Hàng và cột có thể chứa ít chữ số khác nhau tới mức nào? Phần chơi dùng bảng nhỏ hơn, từ 4×4 đến 7×7. |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 
-Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
 
 ## Chạy trên máy nhà
 
