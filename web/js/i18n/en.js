@@ -413,6 +413,36 @@ export const EN = {
   'Tới đây bạn chưa sai ô nào.': 'No mistakes so far.',
   'Xoá từ ô bị khoanh': 'Erase from the circled square on',
 
+  // 32 quân cờ và luật chẵn
+  'Bàn cờ': 'Board',
+  'Bàn cờ {n}×{n}, số quân: {k}': '{n}×{n} chessboard, pieces: {k}',
+  'Hàng {r}, cột {c}: có quân': 'Row {r}, column {c}: has a piece',
+  'Hàng {r}, cột {c}: đặt được': 'Row {r}, column {c}: legal',
+  'Hàng {r}, cột {c}: không đặt được': 'Row {r}, column {c}: not legal',
+  'Đếm quân từng hàng, từng cột': 'Count pieces by row and column',
+  'Mỗi lần đặt một quân vào ô có chấm. Làm sao để hết ô có chấm thật sớm?':
+    'Each time, put a piece on a square with a dot. How soon can you run out of dots?',
+  'Mỗi lần đặt một quân vào ô có chấm. Hãy đặt kín 32 ô trắng.': 'Each time, put a piece on a square with a dot. Fill all 32 white squares.',
+  'Số quân đã đặt: {k}.': 'Pieces placed: {k}.',
+  'Hết ô đặt được. Số quân: {k}.': 'No legal square left. Pieces: {k}.',
+  'Kẹt sớm nhất có thể! Số quân: {k}.': 'Stuck as early as possible! Pieces: {k}.',
+  'Kín 32 ô trắng!': 'All 32 white squares are filled!',
+  'Vậy ở bàn 7×7 không chắc đặt được hết {all} quân.': 'So on a 7×7 board you cannot be sure to place all {all} pieces.',
+  'Có cách kẹt sớm hơn, chỉ với {goal} quân.': 'You can get stuck sooner. Fewest pieces: {goal}.',
+  'Còn ô trắng bỏ trống mà không đặt được nữa.': 'Some white squares are still empty, but none of them is legal.',
+  'Không thể kẹt sớm hơn.': 'Full marks: nobody can get stuck sooner.',
+  'Không đặt sai quân nào.': 'Full marks: not a single wrong piece.',
+  'Ở bàn này chỉ đặt quân vào ô trắng.': 'On this board, pieces go only on white squares.',
+  'Ô này không hợp lệ: số quân cùng hàng là {a}, cùng cột là {b}, cộng lại là số lẻ.':
+    'This square is not legal. Pieces in its row: {a}, in its column: {b}. The total is odd.',
+  'Số hàng có lẻ quân: {a}. Số cột có lẻ quân: {b}. Đặt thêm quân rồi so hai số này.':
+    'Rows with an odd number of pieces: {a}. Columns with an odd number: {b}. Place more pieces and compare the two.',
+  'Quân sai đầu tiên là quân thứ {k}, ở hàng {r}, cột {c}, máy đã khoanh đỏ. Trước khi đặt quân đó, vẫn còn đường tới đích.':
+    'The first mistake is piece number {k}, in row {r}, column {c}, circled in red. Before it, the goal could still be reached.',
+  'Đặt quân vào ô viền đậm.': 'Put a piece on the outlined square.',
+  'Tới đây bạn chưa đặt sai quân nào.': 'No wrong pieces so far.',
+  'Đi lại từ quân thứ {k}': 'Replay from piece number {k}',
+
   // Tám hộp bi
   'Số bi ở các hộp: {list}': 'Marbles in the boxes: {list}',
   'Hộp {i}, số bi: {n}': 'Box {i}, marbles: {n}',

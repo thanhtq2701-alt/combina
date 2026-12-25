@@ -13,6 +13,7 @@ import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
 import { add, inRow, marblePuzzle } from '../web/js/puzzles/marbles.js';
+import { byDiagonals } from '../web/js/puzzles/pieces.js';
 import { allCells, has, hunt, miss, seaOf } from '../web/js/puzzles/submarine.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
 import { inParallel, sleep, until } from './browser.js';
@@ -205,7 +206,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4', 'thpt-nghe-an-2026-b7']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -610,6 +611,52 @@ const CASES = [
     assert.ok((await text(v, '.play')).includes('hiệu là 1. Ở đích, hiệu phải là −1.'));
     await v.press('Máy chỉ bước tiếp');
     assert.ok((await text(v, '.note')).startsWith('Bạn không đi sai bước nào.'));
+  }],
+
+  ['32 quân cờ: kẹt sớm nhất hoặc kín ô trắng thì được điểm 10, đặt sai thì máy khoanh và cho đi lại', async (open) => {
+    const v = await open({ path: '#/bai/thpt-nghe-an-2026-b7' });
+    const say = () => text(v, '.status strong');
+    /** @param {number[]} cells */
+    const put = async (cells) => {
+      for (const i of cells) await v.page.click(`.board [data-k="s${i}"]`);
+    };
+    await put([...byDiagonals(5, [0, 1], [0, 1]), ...byDiagonals(5, [2, 3, 4], [2, 3, 4])]);
+    assert.equal(await say(), 'Kẹt sớm nhất có thể! Số quân: 13.');
+    assert.equal(await count(v, '.top-mark'), 1);
+    assert.equal(await count(v, '.board .pawn'), 13);
+
+    await v.press('Làm lại');
+    assert.equal(await count(v, '.board .free'), 25);
+    await put([0, 1]);
+    assert.equal(await text(v, '.note'), 'Ô này không hợp lệ: số quân cùng hàng là 1, cùng cột là 0, cộng lại là số lẻ.');
+    assert.equal(await say(), 'Số quân đã đặt: 1.');
+    await v.press('Đếm quân từng hàng, từng cột');
+    assert.equal(await count(v, '.tally.odd'), 2);
+    assert.match(await text(v, '.play'), /Số hàng có lẻ quân: 1\. Số cột có lẻ quân: 1\./);
+
+    // Năm quân trên đường chéo vẫn đi tiếp được; rồi thêm quân nối hai khối là hỏng.
+    await v.press('Làm lại');
+    await put([0, 6, 12, 18, 24, 1, 7]);
+    await v.press('Nhờ máy chấm');
+    assert.equal(await text(v, '.note'), 'Tới đây bạn chưa đặt sai quân nào.');
+    await put([13, 19]);
+    await v.press('Nhờ máy chấm');
+    assert.match(await text(v, '.note'), /^Quân sai đầu tiên là quân thứ \d+,/);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    const k = Number((await text(v, '.note')).match(/thứ (\d+)/)?.[1]);
+    await v.press('Đi lại từ quân thứ {k}', { k });
+    assert.equal(await say(), `Số quân đã đặt: ${k - 1}.`);
+    assert.equal((await focused(v)).key[0], 's', 'tiêu điểm về lại bàn');
+    await v.press('Máy chỉ một ô');
+    assert.equal(await count(v, '.sq.good'), 1);
+
+    await v.page.run(() => /** @type {HTMLElement} */ ([...document.querySelectorAll('.controls .seg button')].at(-1)).click());
+    assert.equal(await count(v, '.board .free'), 32);
+    await put([1]);
+    assert.equal(await text(v, '.note'), 'Ở bàn này chỉ đặt quân vào ô trắng.');
+    await put([[0, 2, 4, 6], [1, 3, 5, 7]].flatMap((x) => byDiagonals(8, x, x)));
+    assert.equal(await say(), 'Kín 32 ô trắng!');
+    assert.equal(await count(v, '.top-mark'), 1);
   }],
 
   ['ô đen cần ba ô trắng: tô nhiều nhất thì được điểm 10, hết chỗ thì máy khoanh ô sai đầu tiên và cho xoá từ đó', async (open) => {

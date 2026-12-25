@@ -57,10 +57,11 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Truy tìm tàu ngầm](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2025-c5) | TP Hồ Chí Minh, 2025–2026, Câu 5 | Tàu ngầm trốn trên bảng 2×9 và mỗi lượt đi một ô, còn bạn mỗi lượt được hỏi vài ô. Đề yêu cầu chứng minh hỏi 4 ô mỗi lượt thì bắt được trong 8 lượt; đáp số tốt nhất là 6. |
 | [Tám hộp bi](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2022-c2-2) | Hà Nội, 2022–2023, Câu II, ý 2 | Mỗi lần bỏ 1, 2, 3, 3 viên bi vào bốn trong tám hộp rỗng. Ít nhất mấy lần thì số bi ở tám hộp là tám số liên tiếp? |
 | [Ô đen cần ba ô trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2024-c4) | Hà Nội, 2024–2025, Câu IV | Ô đen nào cũng phải chung cạnh với ít nhất ba ô trắng. Bảng 2023×2023 có nhiều nhất bao nhiêu ô đen? Phần chơi dùng bảng từ 3×3 đến 7×7. |
+| [32 quân cờ và luật chẵn](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-nghe-an-2026-b7) | Nghệ An, 2026–2027, Bài 7 | Chỉ được đặt quân vào ô mà cùng hàng, cùng cột có tổng cộng một số chẵn quân. Bàn 8×8 luôn đủ chỗ cho 32 quân. Còn ở bàn 7×7, có thể bị kẹt sớm tới mức nào? |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 
-Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội, Huế, TP Hồ Chí Minh), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội, Huế, TP Hồ Chí Minh), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang, Nghệ An). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
 
 ## Chạy trên máy nhà
 
