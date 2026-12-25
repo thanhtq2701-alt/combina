@@ -269,6 +269,19 @@ const STATES = [
     await v.press('Máy điền tiếp');
   }],
   ['bang-20x20', 'hsg9-bac-ninh-2026-c5-2', (v) => v.press('Xem bảng 20×20')],
+  ['vuot-muc', 'thpt-tien-giang-2024-b4', async (v) => {
+    await fillIn(v, '1234. 5....');
+    await v.press('Máy xem giúp');
+  }],
+  ['xong', 'thpt-tien-giang-2024-b4', async (v) => {
+    await fillIn(v, '55532 44121 44113 55333 42122');
+    await v.press('Đếm hàng và cột của từng số');
+  }],
+  ['bang-7x7', 'thpt-tien-giang-2024-b4', async (v) => {
+    await choose(v, '.play select', '7');
+    await v.press('Máy điền tiếp');
+  }],
+  ['bang-10x10', 'thpt-tien-giang-2024-b4', (v) => v.press('Xem bảng 10×10')],
   ['loi-giai', 'hsg9-ninh-binh-2025-b5', (v) => v.press('Lời giải')],
 ];
 

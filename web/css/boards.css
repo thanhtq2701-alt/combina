@@ -191,6 +191,16 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 .contour { fill: none; stroke: var(--edge); stroke-width: 1; }
 .map-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 24px; margin-top: 8px; border-top: 1px solid var(--rule-strong); }
 
+/* ── Mỗi số viết đúng n lần: ô có số đang chọn thì sáng lên; con số ở lề đếm số các số khác nhau. ── */
+.digits { --h: 0; }
+.tcell.same rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.line-count { text-anchor: middle; font-size: 24px; font-variant-numeric: tabular-nums; fill: var(--muted); pointer-events: none; user-select: none; }
+.line-count.over { fill: var(--lose-ink); font-size: 28px; font-weight: 700; }
+.digits.map .line-count { font-size: 15px; }
+.digit-pick .seg { display: grid; grid-template-columns: repeat(10, 42px); }
+.digit-pick .seg button { padding: 0; }
+@media (max-width: 560px) { .digit-pick .seg { grid-template-columns: repeat(5, 48px); } }
+
 /* Các số để điền: cạnh bảng thì mỗi số một dòng có thanh đếm; khung hẹp thì nằm dưới bảng, mỗi số một ô. */
 .with-scale { justify-self: stretch; container-type: inline-size; }
 .with-scale > div { display: grid; grid-template-columns: minmax(0, max-content) 176px; justify-content: center; align-items: center; gap: 20px; }

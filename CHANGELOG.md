@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 25/12/2026
+- Bài mới từ đề thi: mười chữ số trên bảng 10×10 (lập đội tuyển dự thi HSG quốc gia, Tiền Giang 2024–2025, Bài 4). Viết mỗi số đủ số lần sao cho hàng nào, cột nào cũng có thật ít số khác nhau. Có bảng từ 4×4 đến 7×7; máy khoanh đỏ số đầu tiên điền sai đường, và đạt mức tốt nhất thì được điểm 10.
 - Bài mới từ đề thi: đổi chỗ bi đen, bi trắng (chọn đội tuyển dự thi HSG quốc gia, Hà Tĩnh 2022–2023, Bài 4). Mỗi bước đẩy một bi đen sang phải và một bi trắng sang trái cho tới khi hai màu đổi chỗ hết. Kẹt thì máy khoanh đỏ bước sai đầu tiên và cho bạn đi lại từ đó; có cặp số không cách nào đổi được, bạn thử tìm xem là cặp nào.
 
 ## 24/12/2026 · Bản 1.0

@@ -133,6 +133,7 @@ const PILE = '#/bai/mot-dong';
 const RECT = '#/bai/hsg9-thanh-hoa-2025-c10';
 const CARDS = '#/bai/thpt-binh-phuoc-2023-c4';
 const TERRAIN = '#/bai/hsg9-bac-ninh-2026-c5-2';
+const DIGITS = '#/bai/thpt-tien-giang-2024-b4';
 
 /** @type {[string, (open: Open) => Promise<void>][]} */
 const CASES = [
@@ -200,7 +201,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -950,6 +951,43 @@ const CASES = [
     assert.ok((await count(v, '.map-box .tcell.must')) >= 20);
     await v.press('Xem bảng 20×20');
     assert.equal(await count(v, '.map-box .tcell'), 0);
+  }],
+
+  ['mười chữ số: đếm số khác nhau ở hàng và cột, chỉ số sai đường đầu tiên, tự điền xong thì được điểm 10', async (open) => {
+    const v = await open({ path: DIGITS });
+    const lines = () => v.page.run(() => [...document.querySelectorAll('.board .line-count')].map((e) => e.textContent || '.').join(''));
+    await typeGrid(v, '1234');
+    assert.equal(await text(v, '.status strong'), 'Hàng 1 có 4 số khác nhau.');
+    assert.equal(await lines(), '4....1111.');
+    assert.equal(await count(v, '.board .line-count.over'), 1);
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Số sai đường đầu tiên là số 4 ở hàng 1, cột 4\./);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    await v.press('Máy điền tiếp');
+    assert.equal((await gridNow(v)).slice(0, 3), '123', 'giữ các số còn đúng đường');
+    assert.match(await text(v, '.status strong'), /^Kín bảng/);
+    assert.equal(await count(v, '.top-mark'), 0, 'máy điền thì người chơi chưa được điểm');
+
+    await v.press('Làm lại');
+    await typeGrid(v, '11111 1');
+    assert.equal(await gridNow(v), `11111${'.'.repeat(20)}`, 'mỗi số chỉ được viết 5 lần');
+    assert.match(await text(v, '.note'), /^Số 1 đã đủ 5 ô\./);
+
+    await v.press('Làm lại');
+    await typeGrid(v, '55532 44121 44113 55333 42122');
+    assert.equal(await count(v, '.top-mark'), 1);
+    await v.press('Đếm hàng và cột của từng số');
+    const sum = [...(await lines())].reduce((a, x) => a + Number(x), 0);
+    assert.equal(await text(v, '.count-table .final td'), String(sum), 'hai cách đếm ra cùng một tổng');
+    await v.press('Máy xem giúp');
+    assert.match(await text(v, '.note'), /^Đã tốt nhất rồi/);
+
+    await v.press('Xem bảng 10×10');
+    await v.page.click('.digit-pick button', '0');
+    assert.equal(await count(v, '.map .tcell'), 100);
+    assert.equal(await count(v, '.map .tcell.must'), 10);
+    await v.press('Xem bảng 10×10');
+    assert.equal(await count(v, '.map .tcell'), 0);
   }],
 
   ['điền số: quét chuột hay ngón tay để điền cả vệt, bảng đứng yên khi dòng trạng thái đổi', async (open) => {
