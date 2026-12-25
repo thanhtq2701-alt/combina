@@ -63,6 +63,30 @@ button.num-tile:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--accent); }
 .pair.lose { background: var(--lose-soft); }
 .pair.lose::before { content: ''; width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--lose); }
 
+/* ── Truy tìm tàu ngầm ── */
+.sea-map rect.water { fill: var(--sheet); stroke: var(--ring); stroke-width: 1.5; }
+.sea.dark rect.water { fill: var(--accent-soft); }
+.sea .sub { fill: var(--stone); }
+.sea .sub circle { fill: var(--sheet); }
+.sea.arriving .sub { animation: surface .5s var(--ease) both; }
+@keyframes surface { from { opacity: 0; } }
+.sea.hit { cursor: pointer; }
+.sea.hit[aria-disabled] { cursor: default; }
+.sea.hit:not([aria-disabled]):hover rect.water { stroke: var(--accent); stroke-width: 4; }
+.sea.good rect.water { fill: var(--sun-soft); stroke: var(--sun-edge); stroke-width: 5; }
+.sea.picked rect.water { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 6; }
+.sea.hit:focus-visible { outline: none; }
+.sea.hit:focus-visible rect.water { stroke: var(--ink); stroke-width: 6; }
+.hunt-ask { display: grid; justify-items: center; gap: 12px; }
+.turn-table { border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.turn-table th { padding: 4px 8px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.turn-table td { min-width: 44px; height: 40px; border-radius: 6px; background: var(--accent-soft); text-align: center; font-weight: 600; }
+@media (max-width: 640px) {
+  .turn-table th { padding: 4px 3px; }
+  .turn-table td { min-width: 31px; }
+}
+.turn-table td.exam { box-shadow: 0 0 0 2px var(--accent); }
+
 /* ── Các chồng vở ── */
 .stack-board { justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; text-align: center; container-type: inline-size; }
 .stacks { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 148px)); justify-content: center; gap: 10px; width: 100%; }
@@ -306,9 +330,9 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 @keyframes roll-right { from { transform: translateX(-64px); } }
 @keyframes roll-left { from { transform: translateX(64px); } }
 .balls text { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--muted); }
-.ball-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.ball-review:empty { display: none; }
-.ball-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+.ball-review, .hunt-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ball-review:empty, .hunt-review:empty { display: none; }
+.ball-review .pic, .hunt-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
 
 /* ── Đồng xu ── */
 .coin .rim { fill: var(--coin); stroke: var(--coin-edge); stroke-width: 2; }

@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
+import { allCells, has, hunt, miss, seaOf, size } from '../web/js/puzzles/submarine.js';
 import { until } from './browser.js';
 import { PHONE, withSite } from './site.js';
 
@@ -132,6 +133,25 @@ const STATES = [
     await v.press('Đổi cài đặt');
     await tap(v, '.setup .seg button', 2);
     await v.press('Hiện quy luật');
+  }],
+  ['dang-choi', 'ts10-tp-ho-chi-minh-2025-c5', async (v) => {
+    await v.press('Đề thi, câu {name}: k = {k}', { name: 'a', k: 4 });
+    for (const i of [0, 1, 2, 3]) await tap(v, '.board .sea', i);
+    await tap(v, '.hunt-ask > .btn');
+    await v.press('Tô bàn cờ');
+    await v.press('Máy chỉ lượt này');
+    await tap(v, '.board .sea.good');
+    await v.press('Hiện số lượt ít nhất');
+  }],
+  ['cham', 'ts10-tp-ho-chi-minh-2025-c5', async (v) => {
+    const game = hunt(5, 3);
+    // Lượt đầu hỏi ba ô cách nhau, chưa giúp được gì; từ lượt hai thì hỏi đúng.
+    let ask = seaOf([{ r: 0, c: 0 }, { r: 0, c: 2 }, { r: 0, c: 4 }]);
+    for (let sea = game.start; size(sea); ask = game.best(sea) ?? ask) {
+      for (const [i, x] of allCells(5).entries()) if (has(ask, x)) await tap(v, '.board .sea', i);
+      await tap(v, '.hunt-ask > .btn');
+      sea = miss(5, sea, ask);
+    }
   }],
   ['hai-nguoi', 'chomp', async (v) => {
     await v.press('Đổi cài đặt');

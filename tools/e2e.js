@@ -12,6 +12,7 @@ import { matches } from '../web/js/lib/filter.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
+import { allCells, has, hunt, miss, seaOf } from '../web/js/puzzles/submarine.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
 import { inParallel, sleep, until } from './browser.js';
 import { withSite, word } from './site.js';
@@ -203,7 +204,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -793,6 +794,61 @@ const CASES = [
     assert.equal(await count(v, '.pair.lose'), 25);
     const order = await v.page.run(() => [...document.querySelectorAll('.pairs .pair-no')].slice(1, 10).map((e) => Number(e.textContent)));
     assert.deepEqual(order, [1, 3, 5, 7, 9, 2, 4, 6, 8]);
+  }],
+
+  ['tìm tàu ngầm: hỏi đúng hết thì được điểm 10, hỏi phí thì máy khoanh lượt đầu tiên chưa tốt và cho đi lại', async (open) => {
+    const v = await open({ path: '#/bai/ts10-tp-ho-chi-minh-2025-c5' });
+    const ASK = '.hunt-ask > .btn';
+    /** Hỏi các ô này rồi đợi lượt sau. @param {import('../web/js/puzzles/submarine.js').Cell[]} cells */
+    const ask = async (cells) => {
+      for (const x of cells) await v.page.click(`.board [data-k="sea-${x.r}-${x.c}"]`);
+      await v.page.click(ASK);
+    };
+    /** Số bóng tàu trên bảng. */
+    const ghosts = () => count(v, '.board .sub');
+    /** Chơi theo máy tính từ thế sau các lượt đã hỏi, trả về số lượt đã hỏi thêm. @param {number} m @param {number} k @param {import('../web/js/puzzles/submarine.js').Sea[]} [asks] */
+    const finish = async (m, k, asks = []) => {
+      const game = hunt(m, k);
+      let sea = asks.reduce((x, a) => miss(m, x, a), game.start);
+      let turns = 0;
+      while (!(await count(v, '.status .ok'))) {
+        assert.equal(await ghosts(), allCells(m).filter((x) => has(sea, x)).length);
+        const best = game.best(sea);
+        assert.ok(best);
+        await ask(allCells(m).filter((x) => has(best, x)));
+        sea = miss(m, sea, best);
+        turns++;
+      }
+      return turns;
+    };
+
+    assert.equal(await ghosts(), 10);
+    assert.equal(await finish(5, 3), 4);
+    assert.equal(await text(v, '.status strong'), 'Bắt được tàu! Số lượt: 4.');
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    await v.press('Làm lại');
+    const bad = [{ r: 0, c: 0 }, { r: 0, c: 2 }, { r: 0, c: 4 }];
+    await v.page.click('.board [data-k="sea-0-0"]');
+    assert.equal(await v.page.run((sel) => /** @type {HTMLButtonElement} */ (document.querySelector(sel)).disabled, ASK), true, 'chưa đủ 3 ô');
+    await v.page.click('.board [data-k="sea-0-0"]');
+    await ask(bad);
+    assert.equal(hunt(5, 3).firstWrong([seaOf(bad)]), 0);
+    await finish(5, 3, [seaOf(bad)]);
+    assert.equal(await count(v, '.top-mark'), 0);
+    assert.match((await text(v, '.hunt-review')) ?? '', /^Lượt hỏi đầu tiên chưa tốt là lượt 1\./);
+    assert.equal(await count(v, '.hunt-review .pen'), 3);
+    await v.press('Đi lại từ lượt {i}', { i: 1 });
+    assert.equal(await ghosts(), 10);
+    assert.equal(await text(v, '.status strong'), 'Lượt 1.');
+
+    await v.press('Đề thi, câu {name}: k = {k}', { name: 'a', k: 4 });
+    assert.equal(await ghosts(), 18);
+    assert.equal(await finish(9, 4), 6);
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    await v.press('Hiện số lượt ít nhất');
+    assert.deepEqual(await v.page.run(() => [...document.querySelectorAll('.turn-table td.exam')].map((e) => Number(e.textContent))), [16, 6]);
   }],
 
   ['bớt đi một ước: đi đúng hết thì được điểm 10, chơi được cặp số của đề, bảng xếp lại theo quy luật', async (open) => {
