@@ -83,7 +83,7 @@ The same argument works for every n×n grid with n odd and n ≥ 3: the maximum 
 
 On this page: colour grids from 3×3 to 7×7. Press "Cut into 2×2 blocks" to see the cutting used in the solution. Press "Check my work" at any time: the computer circles the first black square that spoils the best result. Press "Show me one square" when you are stuck. For even sizes the computer checked every colouring: the maximum is 6 squares on a 4×4 grid and 16 on a 6×6 grid.`,
     source: {
-      exam: 'Entrance exam for grade 10, 2024 (school year 2024–2025), High School for Gifted Students of the University of Science, Vietnam National University, Hà Nội, Mathematics (paper for all candidates)',
+      exam: 'Entrance exam for grade 10, 2024 (school year 2024–2025), High School for Gifted Students, VNU University of Science, Hanoi, Mathematics (paper for all candidates)',
       item: 'Question IV (1 point)',
       note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above. The paper was set by the University of Science, not by a provincial Department of Education.',
     },

@@ -85,9 +85,9 @@ The playable grids are smaller, and the four corners may be given. Fill the whol
 
 On this page: the "Easy", "Medium" and "Hard" puzzles give you the four corners, while "Free" is an empty grid as in the exam. The 5×5 "Hard" puzzle has 18,231,464 legal fillings, and only one of them is best possible. Press "Check my work" to see which number was the first to go wrong, or "Let the computer continue" to have the rest filled in. Once the grid is full and legal, press "Which number must repeat?" to see the number b, or "Show a 20×20 grid" to see b on a grid as large as the one in the exam. On an n×n grid the page only uses the numbers from 1 to 2n − 1, and no case is missed: the largest number exceeds the smallest by at most 2n − 2, so adding the same number to every square brings any grid into that range.`,
     source: {
-      exam: 'Bắc Ninh provincial gifted-student contest, school year 2025–2026, Grade 9 Mathematics',
+      exam: 'Bac Ninh provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
       item: 'Part II, Question 5, part 2 (0.5 points)',
-      note: 'Checked against the scan of the paper marked "official exam" (paper code 194) in the page\'s PDF. The paper itself only gives 1.0 point for the whole of Question 5; the 0.5 for part 2 comes from the marking guide in the same file.',
+      note: 'Checked against the scan of the paper marked "official paper" (paper code 194) in the page\'s PDF. The paper itself only gives 1.0 point for the whole of Question 5; the 0.5 for part 2 comes from the marking guide in the same file.',
     },
   },
   thumb: () => mapSvg(PIECE.g, PIECE.cols),

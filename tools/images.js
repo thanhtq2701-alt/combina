@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allCells, has, hunt, miss, seaOf, size } from '../web/js/puzzles/submarine.js';
 import { animate } from './apng.js';
 import { sleep, until } from './browser.js';
 import { withSite } from './site.js';
@@ -156,16 +157,20 @@ async function playThrough(open, dark) {
 
 /* ── Ảnh tĩnh trong README ────────────────────────────────── */
 
-/** Chụp một đoạn của thẻ, từ phần tử này tới phần tử kia. @param {Visitor} v @param {string} file @param {string} from @param {string} to */
-async function still(v, file, from, to) {
+/**
+ * Chụp một đoạn của thẻ, từ phần tử này tới phần tử kia.
+ * @param {Visitor} v @param {string} file @param {string} from @param {string} to @param {number} [above] lề phía trên
+ */
+async function still(v, file, from, to, above = 20) {
   const clip = await v.page.run(
-    (a, b) => {
+    (a, b, gap) => {
       const [first, last] = [document.querySelector(a), document.querySelector(b)].map((e) => e?.getBoundingClientRect());
       const card = document.querySelector(a)?.closest('.sheet')?.getBoundingClientRect();
-      return first && last && card && { x: card.x + scrollX, y: first.y + scrollY - 20, width: card.width, height: last.bottom - first.y + 32, scale: 1 };
+      return first && last && card && { x: card.x + scrollX, y: first.y + scrollY - gap, width: card.width, height: last.bottom - first.y + gap + 12, scale: 1 };
     },
     from,
     to,
+    above,
   );
   const { data } = await v.page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip });
   save(`docs/images/${file}.png`, Buffer.from(data, 'base64'));
@@ -182,16 +187,46 @@ async function periodShot(open, dark) {
 /** Bảng 10×10 máy tô mà không có hình chữ nhật nào cùng màu. @param {Open} open @param {boolean} dark */
 async function gridShot(open, dark) {
   const v = await open({ path: '#/bai/hsg9-thanh-hoa-2025-c10', lang: 'en', still: true, scale: 1.5, dark });
+  await steady(v); // máy đổi chỗ hàng, cột và màu một cách ngẫu nhiên
   await v.page.run(() => {
-    // Máy đổi chỗ hàng, cột và màu một cách ngẫu nhiên; cố định lại để ảnh không đổi giữa các lần tạo.
-    let seed = 7;
-    Math.random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
     const size = /** @type {HTMLSelectElement} */ (document.querySelector('.play select'));
     size.value = '10';
     size.dispatchEvent(new Event('change'));
   });
   await v.press('Máy tô tránh');
   await still(v, `grid-${dark ? 'dark' : 'light'}`, '.play .controls', '.play .board');
+}
+
+/** Trang bốc ngẫu nhiên từ một dãy cố định, để ảnh không đổi giữa các lần tạo. @param {Visitor} v */
+const steady = (v) =>
+  v.page.run(() => {
+    let seed = 7;
+    Math.random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  });
+
+/** Bảng 20×20 có một số đi qua mọi hàng hoặc mọi cột. @param {Open} open @param {boolean} dark */
+async function mapShot(open, dark) {
+  const v = await open({ path: '#/bai/hsg9-bac-ninh-2026-c5-2', lang: 'en', still: true, scale: 1.5, dark });
+  await steady(v);
+  await v.press('Xem bảng 20×20');
+  await still(v, `map-${dark ? 'dark' : 'light'}`, '.map-box p', '.map-box .board');
+}
+
+/** Bắt được tàu ngầm nhưng chậm một lượt: máy khoanh lượt hỏi đầu tiên không giúp được gì. @param {Open} open @param {boolean} dark */
+async function huntShot(open, dark) {
+  const v = await open({ path: '#/bai/ts10-tp-ho-chi-minh-2025-c5', lang: 'en', still: true, scale: 1.5, dark });
+  const game = hunt(5, 3);
+  let ask = seaOf([{ r: 0, c: 0 }, { r: 0, c: 2 }, { r: 0, c: 4 }]);
+  for (let sea = game.start; size(sea); ask = game.best(sea) ?? ask) {
+    const cells = [...allCells(5).entries()].filter(([, x]) => has(ask, x)).map(([i]) => i);
+    await v.page.run((list) => {
+      for (const i of list) document.querySelectorAll('.board .sea')[i].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      /** @type {HTMLElement} */ (document.querySelector('.hunt-ask > .btn')).click();
+    }, cells);
+    sea = miss(5, sea, ask);
+  }
+  await v.page.run(() => /** @type {HTMLElement} */ (document.activeElement).blur());
+  await still(v, `hunt-${dark ? 'dark' : 'light'}`, '.play .status', '.hunt-review .pic', 8);
 }
 
 /* ── Chạy ─────────────────────────────────────────────────── */
@@ -207,6 +242,8 @@ const JOBS = [
       [`play-${look}`, (open) => playThrough(open, dark)],
       [`period-${look}`, (open) => periodShot(open, dark)],
       [`grid-${look}`, (open) => gridShot(open, dark)],
+      [`map-${look}`, (open) => mapShot(open, dark)],
+      [`hunt-${look}`, (open) => huntShot(open, dark)],
     ]);
   }),
 ];

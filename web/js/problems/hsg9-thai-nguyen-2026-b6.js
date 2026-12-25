@@ -112,9 +112,9 @@ The same argument shows that if the board starts with the numbers 1 to n, the la
 
 On this page: press "Show 1 + 1/x" to see that the product never changes. Press "Check every case" to let the computer try every order.`,
     source: {
-      exam: 'Thái Nguyên provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
+      exam: 'Thai Nguyen provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
       item: 'Problem 6 (1.0 point)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   // Thẻ bài là một đường link, nên hình không được chứa nút bấm. 3 và 4 thay bằng 12/8 = 3/2.

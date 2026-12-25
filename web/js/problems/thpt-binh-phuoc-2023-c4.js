@@ -122,9 +122,9 @@ So whenever B can move, A can move too. Every turn removes two cards, so the gam
 
 On this page: the first game uses only the cards from 1 to 20, but the winning strategy is the same: keep 15, drop 16, then copy. Press "Show partner cards" to see the number of its partner on each card. Press "Change settings" and choose 1–100 to play with the cards of the exam.`,
     source: {
-      exam: 'Bình Phước Province selection exam for the high-school team going to the national olympiad, school year 2023–2024 (first day, 14 September 2023), Mathematics',
+      exam: 'Binh Phuoc Province selection exam for the high-school team going to the national olympiad, school year 2023–2024 (first day, 14 September 2023), Mathematics',
       item: 'Question 4 (5.0 points)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => cardPiece({ n: 100, kept: [35], dropped: [36] }, 33, 37),

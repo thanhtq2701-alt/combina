@@ -19,7 +19,7 @@ import { SAMPLE } from '../web/js/pages/how.js';
 import { START as CHOMP } from '../web/js/problems/chomp.js';
 import { START as COINS } from '../web/js/problems/hsg9-lai-chau-2025-c5b.js';
 import { START as SPLIT } from '../web/js/problems/hsg9-ninh-binh-2025-b5.js';
-import { PROBLEMS, dotted, shortSource } from '../web/js/problems/index.js';
+import { PROBLEMS, dotted, placeInEnglish, shortSource, sourceOf } from '../web/js/problems/index.js';
 import { START as ONE_PILE } from '../web/js/problems/mot-dong.js';
 import { START as NIM } from '../web/js/problems/nim.js';
 import { START as HA_NOI } from '../web/js/problems/ts10-ha-noi-2021-c5.js';
@@ -86,7 +86,7 @@ describe('Nguồn đề', () => {
     for (const p of exams) {
       assert.ok(p.source, p.id);
       assert.ok(p.source.exam.includes(p.source.place), p.id);
-      assert.ok(p.en.source?.exam.includes(p.source.place), `${p.id} (en)`);
+      assert.ok(p.en.source?.exam.includes(placeInEnglish(p.source.place)), `${p.id} (en)`);
       assert.ok(p.id.includes(`-${slug(p.source.place)}-`), p.id);
     }
   });
@@ -109,7 +109,7 @@ describe('Nguồn đề', () => {
     assert.equal(plain(shortSource(p)), 'Thanh Hóa · 2025–2026 · Câu 10');
     assert.equal(shortSource(nimProblem), '');
     setLang('en');
-    assert.equal(plain(shortSource(p)), 'Thanh Hóa · 2025–2026 · Question 10');
+    assert.equal(plain(shortSource(p)), 'Thanh Hoa · 2025–2026 · Question 10');
   });
 
   it('nối bằng dấu chấm giữa: năm học và số câu không bị tách đôi khi xuống dòng', () => {
@@ -153,14 +153,16 @@ describe('README', () => {
     it(`${file} dẫn tới đúng các bài đã duyệt, đúng tên và đúng nguồn`, () => {
       const text = readFileSync(file, 'utf8');
       const links = [...text.matchAll(new RegExp(`\\[([^\\]]+)\\]\\(https://combina-m17o\\.onrender\\.com/\\?lang=${lang}#/bai/([a-z0-9-]+)\\)(?: \\| ([^|]+) \\|)?`, 'g'))];
-      assert.deepEqual(links.map((m) => m[2]).sort(), live.map((p) => p.id).sort());
+      assert.deepEqual([...new Set(links.map((m) => m[2]))].sort(), live.map((p) => p.id).sort());
       setLang(lang);
-      for (const [, title, id, from] of links) {
-        const p = live.find((x) => x.id === id);
-        assert.ok(p);
-        if (!p.source) continue;
-        assert.equal(title, loc(p, 'title'));
-        for (const part of [p.source.place, p.source.exam.match(/\d{4}–\d{4}/)?.[0] ?? '']) assert.ok(from.includes(part), `${id}: ${part}`);
+      const exams = live.filter((p) => p.source);
+      assert.match(text, new RegExp(`<summary><b>[^<]*\\b${exams.length} `), 'số bài từ đề thi');
+      for (const p of exams) {
+        // Một bài có thể được nhắc nhiều lần: lần nào cũng đúng tên, và trong bảng bài thì có nguồn.
+        const mine = links.filter((m) => m[2] === p.id);
+        for (const [, title] of mine) assert.equal(title, loc(p, 'title'));
+        const parts = [sourceOf(p)?.place ?? '', p.source?.exam.match(/\d{4}–\d{4}/)?.[0] ?? ''];
+        assert.ok(mine.some(([, , , from]) => parts.every((part) => from?.includes(part))), `${p.id}: ${parts}`);
       }
     });
 });

@@ -83,7 +83,7 @@ On this page: choose "Link rooms" to draw your own building, then press "Ask the
     source: {
       exam: 'Gia Lai provincial gifted-student contest for grade 12 (Group A), school year 2021–2022, Mathematics',
       item: 'Question 5 (3.0 points)',
-      note: 'Checked against the scan of the paper (one page, marked "official exam", sat on 22 December 2021) shown on that page.',
+      note: 'Checked against the scan of the paper (one page, marked "official paper", sat on 22 December 2021) shown on that page.',
     },
   },
   thumb: () => roomSvg(building(START.n, START.wires), { lit: 0b100011 }),

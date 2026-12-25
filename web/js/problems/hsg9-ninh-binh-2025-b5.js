@@ -84,9 +84,9 @@ The opponent then cannot finish at once, and after the opponent's move E is odd 
 
 The argument works for every n: the second player wins when n is odd and n ≥ 5, and the first player wins otherwise.`,
     source: {
-      exam: 'Ninh Bình provincial gifted-student contest for grade 9, school year 2024–2025 (held 18 February 2025), Mathematics',
+      exam: 'Ninh Binh provincial gifted-student contest for grade 9, school year 2024–2025 (held 18 February 2025), Mathematics',
       item: 'Problem 5 (3.0 points)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => numberRow([7, 5, 4, 2, 1]),

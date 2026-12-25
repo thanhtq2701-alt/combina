@@ -125,7 +125,7 @@ For n = 22 = 13 + 9, the first player takes 2 candies and leaves 20 = 13 + 7, wh
 
 On this page: the game opens with 22 candies. To try part 1, open "Change settings", set "Candies at start" to 7 and let the computer move first. Press "Hint" to see the right moves in the current position. In the win/lose table, change "Number just taken" to see where the losing positions move when a number is ruled out, then press "Show the pattern" to line the squares up in columns.`,
     source: {
-      exam: 'Hà Nội entrance exam for grade 10 of upper secondary school, school year 2021–2022, Mathematics (paper for the informatics class)',
+      exam: 'Hanoi entrance exam for grade 10, school year 2021–2022, Mathematics (paper for the specialised informatics class)',
       item: 'Problem V (1.0 point)',
       note: 'Checked against the scan of the paper (one page, marked "official paper", exam date 14 June 2021) shown on the page above.',
     },

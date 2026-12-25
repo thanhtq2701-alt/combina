@@ -91,9 +91,9 @@ You cannot get stuck sooner: a² + (7 − a)² is smallest when a = 3 or a = 4, 
 
 On this page: the 3×3, 5×5 and 7×7 boards are about part c, so try to get stuck as early as you can. The 8×8 board is part a, where pieces go only on white squares. Press "Count pieces by row and column" to see that the numbers of odd rows and odd columns stay equal. Press "Check my work" and the computer circles the first wrong piece, or press "Show me one square" when you need help.`,
     source: {
-      exam: 'Selection exam for the high-school team going to the national olympiad, Vinh University (Nghệ An), school year 2026–2027 (second day), Mathematics',
+      exam: 'Selection exam for the high-school team going to the national olympiad, Vinh University (Nghe An), school year 2026–2027 (second day), Mathematics',
       item: 'Problem 7 (7 points)',
-      note: 'Checked against the page for the second day (marked "official exam") in the PDF on the page above. The paper was set by Vinh University, not by a provincial Department of Education.',
+      note: 'Checked against the page for the second day (marked "official paper") in the PDF on the page above. The paper was set by Vinh University, not by a provincial Department of Education.',
     },
   },
   // Vài quân đầu tiên trên bàn 5 × 5, chưa thấy hai khối vuông.

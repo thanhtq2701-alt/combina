@@ -70,7 +70,7 @@ The number taken never exceeds l, so the move is always possible. At the start n
 
 On this page: the win/lose table shows period 11, and the computer proves that period.`,
     source: {
-      exam: 'Hải Phòng gifted high school entrance exam, school year 2017–2018, Mathematics (specialised paper)',
+      exam: 'Hai Phong entrance exam for specialised high schools, school year 2017–2018, Mathematics (specialised paper)',
       item: 'Part b of the game problem (question number unknown)',
       note: 'The page only reposts part b), without part a) or the question number. The scanned paper is needed to give the correct number.',
     },

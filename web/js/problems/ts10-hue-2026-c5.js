@@ -102,9 +102,9 @@ Together the two parts give the full answer: the first player loses exactly when
 
 On this page: the game opens with four piles. For each pile, press "Remove" or "Split", then press "Play this move". Open "Change settings" to play part a with two piles of 5, or to set up 2, 4 or 6 piles of your own. In the table of winning and losing positions, press "Show the pattern" to rearrange the rows and columns.`,
     source: {
-      exam: 'Huế entrance exam for grade 10 specialised classes, school year 2026–2027, Mathematics (specialised paper)',
+      exam: 'Hue entrance exam for specialised grade 10 classes, school year 2026–2027, Mathematics (specialised paper)',
       item: 'Question 5 (1.0 point)',
-      note: 'Checked against the image of the paper, with the name of the Department of Education and the line "official exam", shown on the page above.',
+      note: 'Checked against the image of the paper, with the name of the Department of Education and the line "official paper", shown on the page above.',
     },
   },
   thumb: () => stacksView([6, 5, 4, 3]),

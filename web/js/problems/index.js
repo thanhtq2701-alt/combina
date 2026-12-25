@@ -4,7 +4,7 @@
  * Bài 'nhap' chỉ hiện khi chạy trên máy nhà (localhost), không hiện trên trang thật.
  *
  * @typedef {object} Source
- * @property {string} place Tỉnh hoặc thành phố, viết y như trong exam (giữ dấu cả ở bản tiếng Anh). Hiện trên thẻ bài.
+ * @property {string} place Tỉnh hoặc thành phố, viết y như trong exam. Hiện trên thẻ bài; bản tiếng Anh đổi qua placeInEnglish().
  * @property {string} exam Tên kì thi đúng như tiêu đề đề thi: kì thi, Sở/trường, năm học, môn.
  * @property {string} item Số câu/bài và ý, ghi đúng như đề.
  * @property {'ban-scan' | 'ban-danh-may'} checked Đã đối chiếu với bản scan đề gốc, hay mới chỉ với bản đánh máy lại.
@@ -72,12 +72,18 @@ import suPham2023 from './ts10-ha-noi-2023-b4.js';
 /** @type {Problem[]} */
 export const PROBLEMS = [thanhHoa2025, canTho2026, ninhBinh2025, hue2026, laiChau2025, tuyenQuang2026, thaiNguyen2026, langSon2026, lamDong2026, canTho2025, binhPhuoc2023, giaLai2026, bacNinh2026, haNoi2021, giaLai2021, haNoi2022, haTinh2022, tienGiang2024, langSon2025, hue2026Chuyen, nangKhieu2025, khtn2022, khtn2024, vinh2026, nangKhieu2026, suPham2023, thaiNguyen2012, haiPhong2017, motDong, nim, chomp];
 
+/** Nơi có tên tiếng Anh không chỉ là bỏ dấu. @type {Record<string, string>} */
+const ENGLISH_PLACES = { 'Hà Nội': 'Hanoi', 'TP Hồ Chí Minh': 'Ho Chi Minh City' };
+
+/** Tên tỉnh, thành phố viết theo tiếng Anh, ví dụ "Huế" thành "Hue". @param {string} place */
+export const placeInEnglish = (place) => ENGLISH_PLACES[place] ?? place.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+
 /**
  * Nguồn theo ngôn ngữ đang chọn: bản tiếng Anh của tên kì thi, số câu và ghi chú nằm ở p.en.source.
  * @param {Problem} p @returns {Source | undefined}
  */
 export function sourceOf(p) {
-  return p.source && getLang() === 'en' && p.en.source ? { ...p.source, ...p.en.source } : p.source;
+  return p.source && getLang() === 'en' && p.en.source ? { ...p.source, ...p.en.source, place: placeInEnglish(p.source.place) } : p.source;
 }
 
 /** Năm học "2025–2026" không bị tách đôi khi xuống dòng. @param {string} text */

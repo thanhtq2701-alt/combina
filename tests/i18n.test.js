@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { EN } from '../web/js/i18n/en.js';
 import { loc, pickLang, setLang, tr } from '../web/js/lib/i18n.js';
-import { PROBLEMS, sourceOf } from '../web/js/problems/index.js';
+import { PROBLEMS, placeInEnglish, sourceOf } from '../web/js/problems/index.js';
 import { makePileGame } from '../web/js/games/pile.js';
 import { nim } from '../web/js/games/nim.js';
 import { cards, cardsStart } from '../web/js/games/cards.js';
@@ -138,10 +138,22 @@ describe('Đổi ngôn ngữ', () => {
     const p = PROBLEMS.find((x) => x.id === 'hsg9-thanh-hoa-2025-c10');
     assert.ok(p?.source);
     assert.match(sourceOf(p)?.item ?? '', /^Câu 10/);
+    assert.equal(sourceOf(p)?.place, 'Thanh Hóa');
     setLang('en');
     assert.match(sourceOf(p)?.item ?? '', /^Question 10/);
+    assert.equal(sourceOf(p)?.place, 'Thanh Hoa');
     assert.equal(sourceOf(p)?.url, p.source.url);
     assert.equal(sourceOf(p)?.checked, 'ban-scan');
+  });
+
+  it('bản tiếng Anh không còn chữ có dấu tiếng Việt, kể cả địa danh và README', () => {
+    /** Mọi đoạn chữ trong một đối tượng. @param {unknown} x @returns {string[]} */
+    const texts = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(texts) : []);
+    for (const p of PROBLEMS) for (const text of texts(p.en)) assert.doesNotMatch(text, VI, p.id);
+    // Tên công trình trong Thanh's City giữ tiếng Việt theo thoả thuận với thành phố.
+    for (const text of texts(EN)) assert.doesNotMatch(text.replace('Trường học', ''), VI);
+    assert.doesNotMatch(readFileSync('README.md', 'utf8'), VI);
+    assert.deepEqual(['Hà Nội', 'TP Hồ Chí Minh', 'Huế', 'Lâm Đồng'].map(placeInEnglish), ['Hanoi', 'Ho Chi Minh City', 'Hue', 'Lam Dong']);
   });
 
   it('loc() lấy nội dung bài theo ngôn ngữ', () => {

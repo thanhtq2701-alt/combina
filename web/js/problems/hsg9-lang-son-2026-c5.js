@@ -97,9 +97,9 @@ The number 2b is even, so S keeps its parity: if it was odd it stays odd, and if
 
 On this page: press "Mark odd numbers" to see that the count of odd numbers either stays the same or drops by 2. Press "Check every case" to let the computer try every choice. From the numbers 1 to 6 the last number can be 1, 3 or 5; from 1 to 10 it can be 1, 3, 5, 7 or 9.`,
     source: {
-      exam: 'Lạng Sơn provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
+      exam: 'Lang Son provincial gifted-student contest for grade 9, school year 2025–2026, Mathematics',
       item: 'Question 5 (1 point)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () =>

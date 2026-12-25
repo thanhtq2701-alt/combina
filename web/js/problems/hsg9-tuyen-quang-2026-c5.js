@@ -55,9 +55,9 @@ Let S₀ be the sum at the start. After k steps S ≥ S₀ + 2k, while S ≤ A, 
 
 On this page: press "Show the grid total" to see S go up at every step. Press "Check every case" to see how many steps the fastest and the slowest way take from the current grid.`,
     source: {
-      exam: 'Tuyên Quang provincial gifted-student contest for grade 9, preliminary cluster round, school year 2025–2026, Mathematics',
+      exam: 'Tuyen Quang provincial gifted-student contest for grade 9, preliminary cluster round, school year 2025–2026, Mathematics',
       item: 'Question 5 (2.0 points)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => signTable(FIRST_GRID),

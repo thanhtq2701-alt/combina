@@ -90,7 +90,7 @@ If n ≥ 15 and n is divisible by 3, then k = (n − 15)/3 is a whole number and
 
 On this page: fill the grid for the sum 15, then press "Add 1 to every square" to see part b. Try other sums, including 12 and 16, to see part c. Press "Four lines through the middle" for a clue. Press "Check my work" and the computer circles the first wrong number, or press "Show me one square" when you are stuck.`,
     source: {
-      exam: 'Entrance exam for grade 10, 2026 (school year 2026–2027), High School for the Gifted, Vietnam National University, TP Hồ Chí Minh (Ho Chi Minh City), Mathematics (specialised paper)',
+      exam: 'Entrance exam for grade 10, 2026 (school year 2026–2027), High School for the Gifted, Vietnam National University Ho Chi Minh City, Mathematics (specialised paper)',
       item: 'Question 5 (2 points)',
       note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above. The paper was set by the national university, not by a provincial Department of Education.',
     },
