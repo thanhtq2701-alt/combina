@@ -33,6 +33,12 @@ async function playOut(v, selector, i) {
   }, 'ván kết thúc', 30_000);
 }
 
+/** Tám hộp bi: chọn bốn hộp rồi thêm bi. @param {Visitor} v @param {number[]} turn */
+async function addMarbles(v, turn) {
+  for (const i of turn) await tap(v, '.board .mbox', i);
+  await tap(v, '.marble-turn > .btn');
+}
+
 /** Trò chơi thẻ: giữ thẻ nhặt được đầu tiên, bỏ một thẻ liền kề. @param {Visitor} v */
 async function pickUp(v) {
   await tap(v, '.board .tcard.free');
@@ -152,6 +158,23 @@ const STATES = [
       await tap(v, '.hunt-ask > .btn');
       sea = miss(5, sea, ask);
     }
+  }],
+  ['dang-choi', 'ts10-ha-noi-2022-c2-2', async (v) => {
+    await addMarbles(v, [0, 1, 2, 3]);
+    await addMarbles(v, [4, 5, 0, 1]);
+    await v.press('Đếm tổng số bi');
+    for (const i of [6, 7]) await tap(v, '.board .mbox', i);
+  }],
+  ['may-chi', 'ts10-ha-noi-2022-c2-2', async (v) => {
+    await addMarbles(v, [0, 1, 2, 3]);
+    await v.press('Máy chỉ lần này');
+  }],
+  ['xong', 'ts10-ha-noi-2022-c2-2', async (v) => {
+    for (const turn of [[6, 7, 4, 5], [3, 4, 6, 7], [0, 2, 5, 6], [2, 1, 3, 7]]) await addMarbles(v, turn);
+  }],
+  ['cham', 'ts10-ha-noi-2022-c2-2', async (v) => {
+    for (let k = 0; k < 4; k++) await addMarbles(v, [0, 1, 2, 3]);
+    await v.press('Nhờ máy chấm');
   }],
   ['hai-nguoi', 'chomp', async (v) => {
     await v.press('Đổi cài đặt');

@@ -12,6 +12,7 @@ import { matches } from '../web/js/lib/filter.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
 import { ballPuzzle, push } from '../web/js/puzzles/balls.js';
+import { add, inRow, marblePuzzle } from '../web/js/puzzles/marbles.js';
 import { allCells, has, hunt, miss, seaOf } from '../web/js/puzzles/submarine.js';
 import { provenStart } from '../web/js/puzzles/numberSpread.js';
 import { inParallel, sleep, until } from './browser.js';
@@ -204,7 +205,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -609,6 +610,87 @@ const CASES = [
     assert.ok((await text(v, '.play')).includes('hiệu là 1. Ở đích, hiệu phải là −1.'));
     await v.press('Máy chỉ bước tiếp');
     assert.ok((await text(v, '.note')).startsWith('Bạn không đi sai bước nào.'));
+  }],
+
+  ['tám hộp bi: xong trong 4 lần thì được điểm 10, nhờ chấm thì máy khoanh lần sai đầu tiên và cho đi lại', async (open) => {
+    const v = await open({ path: '#/bai/ts10-ha-noi-2022-c2-2' });
+    const ADD = '.marble-turn > .btn';
+    const say = () => text(v, '.status strong');
+    const locked = () => v.page.run((sel) => /** @type {HTMLButtonElement} */ (document.querySelector(sel)).disabled, ADD);
+    /** Số bi ghi dưới từng hộp. */
+    const boxes = () => v.page.run(() => [...document.querySelectorAll('.board .mbox text:not(.plus)')].map((e) => Number(e.textContent)));
+    /** @param {import('../web/js/puzzles/marbles.js').Turn} turn */
+    const step = async (turn) => {
+      for (const i of turn) await v.page.click(`.board [data-k="box-${i}"]`);
+      await v.page.click(ADD);
+    };
+    /** Làm theo máy tính tới khi xong, trả về số lần. @param {number} n */
+    const finish = async (n) => {
+      const game = marblePuzzle(n);
+      let x = game.start;
+      let t = 0;
+      for (; !inRow(x); t++) {
+        const turn = game.next(x, t);
+        assert.ok(turn);
+        await step(turn);
+        x = add(x, turn);
+        assert.deepEqual(await boxes(), x);
+        assert.equal(await count(v, '.board .marble'), x.reduce((a, b) => a + b));
+      }
+      return t;
+    };
+
+    assert.equal(await finish(8), 4);
+    assert.equal(await say(), 'Xong! Số lần thêm bi: 4.');
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    await v.press('Làm lại');
+    await v.page.click('.board [data-k="box-0"]');
+    await v.page.click('.board [data-k="box-1"]');
+    await v.page.click('.board [data-k="box-0"]');
+    assert.equal(await text(v, '.status span'), 'Bấm hộp sẽ nhận 1 viên.', 'bỏ chọn hộp đầu thì phần 1 viên trống lại');
+    assert.equal(await locked(), true, 'chưa đủ bốn hộp');
+    await v.page.click('.board [data-k="box-1"]');
+
+    const same = [0, 1, 2, 3];
+    const wrong = marblePuzzle(8).firstWrong([same, same, same]);
+    await step(same);
+    assert.equal((await focused(v)).key.slice(0, 3), 'box', 'thêm xong thì tiêu điểm về lại bàn');
+    await v.press('Nhờ máy chấm');
+    assert.match(await text(v, '.note'), /^Tới đây bạn chưa sai lần nào/);
+    await step(same);
+    await step(same);
+    assert.equal(await count(v, '.marble-review .pen'), 0, 'chưa nhờ thì máy chưa chấm');
+    await v.press('Nhờ máy chấm');
+    assert.ok((await text(v, '.marble-review')).startsWith(`Lần sai đầu tiên là lần ${wrong + 1}.`));
+    assert.equal(await count(v, '.marble-review .pen'), 4);
+    await v.press('Đi lại từ lần {k}', { k: wrong + 1 });
+    assert.equal(await say(), `Số lần thêm bi: ${wrong}.`);
+    await v.press('Máy chỉ lần này');
+    assert.equal(await count(v, '.mbox.good'), 4);
+
+    await v.press('Đếm tổng số bi');
+    assert.ok((await text(v, '.play')).includes(`tổng cộng ${9 * wrong} viên. Tổng của 8 số tự nhiên liên tiếp chỉ có thể là: 28, 36, 44, 52, 60, 68, …`));
+    await v.press('Làm lại');
+    // Bấm thẳng trong trang cho nhanh: 12 lần, mỗi lần bốn hộp rồi nút Thêm bi.
+    await v.page.run((add) => {
+      const click = (/** @type {string} */ sel) => document.querySelector(sel)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      for (let k = 0; k < 12; k++) for (const sel of [0, 1, 2, 3].map((i) => `.board [data-k="box-${i}"]`).concat(add)) click(sel);
+    }, ADD);
+    assert.equal(await say(), 'Các hộp đầy rồi, không thêm được nữa.');
+    assert.equal(await count(v, '.marble-review .pen'), 4, 'hết chỗ thì máy tự chấm');
+
+    // Chậm hơn mức ít nhất: 4 hộp, bốn lần đầu cho mỗi hộp 9 viên, rồi hai lần theo cách đúng.
+    await v.page.run(() => /** @type {HTMLElement} */ (document.querySelector('.controls .seg button')).click());
+    assert.deepEqual(await boxes(), [0, 0, 0, 0]);
+    for (const k of [0, 2, 1, 3]) await step(same.map((i) => (i + k) % 4));
+    assert.deepEqual(await boxes(), [9, 9, 9, 9]);
+    await step([0, 1, 2, 3]);
+    await step([1, 2, 0, 3]);
+    assert.equal(await say(), 'Xong! Số lần thêm bi: 6.');
+    assert.equal(await text(v, '.status span'), 'Cách nhanh nhất chỉ cần 2 lần.');
+    assert.equal(await count(v, '.top-mark'), 0);
+    assert.equal(await count(v, '.marble-review .pen'), 4);
   }],
 
   ['thay hai số bằng hiệu: gặp đủ mọi số cuối cùng thì được điểm 10', async (open) => {

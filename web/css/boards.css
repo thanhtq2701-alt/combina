@@ -330,9 +330,25 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 @keyframes roll-right { from { transform: translateX(-64px); } }
 @keyframes roll-left { from { transform: translateX(64px); } }
 .balls text { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--muted); }
-.ball-review, .hunt-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.ball-review:empty, .hunt-review:empty { display: none; }
-.ball-review .pic, .hunt-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+.ball-review, .hunt-review, .marble-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ball-review:empty, .hunt-review:empty, .marble-review:empty { display: none; }
+.ball-review .pic, .hunt-review .pic, .marble-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+
+/* ── Hộp bi ── */
+.mbox .plate { fill: transparent; stroke: transparent; stroke-width: 3; }
+.mbox .wall { fill: var(--sheet); stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; }
+.mbox text { text-anchor: middle; font-size: 19px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.mbox .plus { font-size: 17px; }
+.mbox.good .plate { fill: var(--sun-soft); stroke: var(--sun-edge); }
+.mbox.picked .plate { fill: var(--accent-soft); stroke: var(--accent); }
+.mbox.hit:not(.picked, .good):hover .plate { stroke: var(--accent); }
+.mbox.hit:focus-visible { outline: none; }
+.mbox.hit:focus-visible .plate { stroke: var(--ink); stroke-width: 4; }
+.marble { fill: var(--stone); stroke: var(--stone-edge); stroke-width: 1.5; pointer-events: none; }
+.marble.soon { fill: var(--sun); stroke: var(--sun-edge); }
+.marble.arriving { animation: fall .42s var(--ease) backwards; }
+@keyframes fall { from { opacity: 0; transform: translateY(-46px); } }
+.marble-turn { display: grid; justify-items: center; gap: 12px; }
 
 /* ── Đồng xu ── */
 .coin .rim { fill: var(--coin); stroke: var(--coin-edge); stroke-width: 2; }
