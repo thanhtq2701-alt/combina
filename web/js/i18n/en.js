@@ -413,6 +413,27 @@ export const EN = {
   'Tới đây bạn chưa sai ô nào.': 'No mistakes so far.',
   'Xoá từ ô bị khoanh': 'Erase from the circled square on',
 
+  // Ma phương 3×3
+  'Tổng n': 'Sum n',
+  'Chọn số, rồi bấm vào ô': 'Choose a number, then press a square',
+  'Bốn đường qua ô giữa': 'Four lines through the middle',
+  'Đúng rồi! Cả tám tổng đều bằng {n}.': 'Correct! All eight sums are {n}.',
+  'Kín bảng rồi, nhưng còn tổng khác {n}. Số tổng sai: {bad}.': 'The grid is full, but some sums are not {n}. Wrong sums: {bad}.',
+  'Cộng 1 vào mỗi ô thì tổng nào cũng tăng 3.': 'Adding 1 to every square raises every sum by 3.',
+  'Điền chín số khác nhau sao cho mỗi hàng, mỗi cột và mỗi đường chéo đều có tổng {n}.':
+    'Fill in nine different numbers so that every row, column and diagonal has the sum {n}.',
+  'Bạn đã tự điền được cả bảng.': 'Full marks: you filled the whole grid on your own.',
+  'Cộng tổng của bốn đường: 4 × {n} = {a}. Cộng cả bảng: 3 × {n} = {b}. Ô nào bị bốn đường đếm nhiều hơn một lần?':
+    'The four lines add up to 4 × {n} = {a}. The whole grid adds up to 3 × {n} = {b}. Which square do the four lines count more than once?',
+  'Bạn không sai số nào: với n = {n} thì không có bảng nào đúng cả. Vì sao nhỉ?':
+    'You made no mistake: for n = {n} there is no correct grid at all. Why could that be?',
+  'Số sai đầu tiên là số {x} ở hàng {r}, cột {c}, máy đã khoanh đỏ. Trước khi điền nó, vẫn còn đường tới đích.':
+    'The first mistake is the {x} in row {r}, column {c}, circled in red. Before it, the goal could still be reached.',
+  'Điền số {x} vào ô viền đậm.': 'Write {x} in the outlined square.',
+  'Tới đây bạn chưa điền sai số nào.': 'No wrong numbers so far.',
+  'Xoá từ số bị khoanh': 'Erase from the circled number on',
+  'Cộng 1 vào mọi ô': 'Add 1 to every square',
+
   // 32 quân cờ và luật chẵn
   'Bàn cờ': 'Board',
   'Bàn cờ {n}×{n}, số quân: {k}': '{n}×{n} chessboard, pieces: {k}',

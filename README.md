@@ -81,6 +81,7 @@ Everything works in English and Vietnamese, on a phone, with a keyboard, in ligh
 | [Eight boxes of marbles](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2022-c2-2) | Hà Nội, 2022–2023, Question II, part 2 | Each time, put 1, 2, 3 and 3 marbles into any four of eight empty boxes. What is the fewest number of times until the boxes hold eight consecutive numbers? |
 | [Three white neighbours](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-ha-noi-2024-c4) | Hà Nội, 2024–2025, Question IV | Every black square must share a side with at least three white ones. How many squares of a 2023×2023 grid can be black? The playable grids go from 3×3 to 7×7. |
 | [32 pieces and the even rule](https://combina-m17o.onrender.com/?lang=en#/bai/thpt-nghe-an-2026-b7) | Nghệ An, 2026–2027, Problem 7 | A piece may go only on a square whose row and column hold an even number of pieces in total. On an 8×8 board there is always room for 32 pieces. On a 7×7 board, how soon can you get stuck? |
+| [The 3×3 magic square](https://combina-m17o.onrender.com/?lang=en#/bai/ts10-tp-ho-chi-minh-2026-c5) | TP Hồ Chí Minh, 2026–2027, Question 5 | Fill in nine different numbers so that every row, column and diagonal has the same sum. Which sums are possible, and which can never work? |
 
 Plus three classics: [one pile of stones](https://combina-m17o.onrender.com/?lang=en#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=en#/bai/nim) and [Chomp](https://combina-m17o.onrender.com/?lang=en#/bai/chomp).
 

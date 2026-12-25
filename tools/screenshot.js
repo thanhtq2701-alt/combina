@@ -160,6 +160,27 @@ const STATES = [
       sea = miss(5, sea, ask);
     }
   }],
+  ['cham', 'ts10-tp-ho-chi-minh-2026-c5', async (v) => {
+    for (const [i, x] of [[4, 5], [0, 2], [8, 8], [2, 6], [1, 7], [3, 1]]) {
+      await tap(v, '.tray button', x - 1);
+      await tap(v, '.board .tcell', i);
+    }
+    await v.press('Nhờ máy chấm');
+    await v.press('Bốn đường qua ô giữa');
+  }],
+  ['xong', 'ts10-tp-ho-chi-minh-2026-c5', async (v) => {
+    for (const [i, x] of [2, 7, 6, 9, 5, 1, 4, 3, 8].entries()) {
+      await tap(v, '.tray button', x - 1);
+      await tap(v, '.board .tcell', i);
+    }
+  }],
+  ['tong-27', 'ts10-tp-ho-chi-minh-2026-c5', async (v) => {
+    for (const [i, x] of [2, 7, 6, 9, 5, 1, 4, 3, 8].entries()) {
+      await tap(v, '.tray button', x - 1);
+      await tap(v, '.board .tcell', i);
+    }
+    for (let k = 0; k < 4; k++) await v.press('Cộng 1 vào mọi ô');
+  }],
   ['dang-choi', 'thpt-nghe-an-2026-b7', async (v) => {
     for (const i of [0, 6, 12, 18, 24, 1, 7, 2]) await tap(v, '.board .sq', i);
     await v.press('Đếm quân từng hàng, từng cột');

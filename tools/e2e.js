@@ -206,7 +206,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4', 'thpt-nghe-an-2026-b7']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4', 'thpt-nghe-an-2026-b7', 'ts10-tp-ho-chi-minh-2026-c5']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -611,6 +611,54 @@ const CASES = [
     assert.ok((await text(v, '.play')).includes('hiệu là 1. Ở đích, hiệu phải là −1.'));
     await v.press('Máy chỉ bước tiếp');
     assert.ok((await text(v, '.note')).startsWith('Bạn không đi sai bước nào.'));
+  }],
+
+  ['Ma phương: tự điền thì được điểm 10, cộng 1 vào mọi ô thì sang tổng 18, số sai bị khoanh, tổng 16 thì không trách ai', async (open) => {
+    const v = await open({ path: '#/bai/ts10-tp-ho-chi-minh-2026-c5' });
+    const say = () => text(v, '.status strong');
+    /** @param {number[][]} entries từng cặp [ô, số] */
+    const fill = async (entries) => {
+      for (const [i, x] of entries) {
+        await v.page.click(`.tray button:nth-child(${x})`);
+        await v.page.click(`.board [data-k="m${i}"]`);
+      }
+    };
+    /** @param {string} n */
+    const total = async (n) => {
+      await v.page.run((x) => {
+        const box = /** @type {HTMLInputElement} */ (document.querySelector('.controls input'));
+        box.value = x;
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+      }, n);
+    };
+    await fill([2, 7, 6, 9, 5, 1, 4, 3, 8].map((x, i) => [i, x]));
+    assert.equal(await say(), 'Đúng rồi! Cả tám tổng đều bằng 15.');
+    assert.equal(await count(v, '.top-mark'), 1);
+    assert.equal(await count(v, '.line-sum.right'), 8);
+    await v.press('Cộng 1 vào mọi ô');
+    assert.equal(await say(), 'Đúng rồi! Cả tám tổng đều bằng 18.');
+    assert.equal(await count(v, '.top-mark'), 0);
+
+    // Điền lại một số là chuyển nó đi; ô giữa phải là 6.
+    await v.press('Làm lại');
+    await fill([[0, 1], [8, 1]]);
+    assert.equal(await say(), 'Ô trống: 8.');
+    await v.press('Làm lại');
+    await fill([[4, 6], [1, 4], [0, 6]]);
+    await v.press('Nhờ máy chấm');
+    assert.match(await text(v, '.note'), /^Số sai đầu tiên là số 6 ở hàng 1, cột 1,/);
+    assert.equal(await count(v, '.board .pen:not(.halo)'), 1);
+    await v.press('Xoá từ số bị khoanh');
+    assert.equal(await say(), 'Ô trống: 8.');
+    assert.equal((await focused(v)).key[0], 'm', 'tiêu điểm về lại bàn');
+    await v.press('Máy chỉ một ô');
+    assert.equal(await count(v, '.board .must'), 1);
+
+    await total('16');
+    await fill([[0, 1]]);
+    await v.press('Nhờ máy chấm');
+    assert.equal(await text(v, '.note'), 'Bạn không sai số nào: với n = 16 thì không có bảng nào đúng cả. Vì sao nhỉ?');
+    assert.equal(await count(v, '.board .pen'), 0);
   }],
 
   ['32 quân cờ: kẹt sớm nhất hoặc kín ô trắng thì được điểm 10, đặt sai thì máy khoanh và cho đi lại', async (open) => {
