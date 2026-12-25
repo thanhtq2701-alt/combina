@@ -391,6 +391,33 @@ export const EN = {
   'Số ở rìa: tính xanh = 0, vàng = 1, đỏ = 2, cộng theo hàng hoặc cột rồi chia 3 lấy dư.':
     'Numbers on the edges: count blue = 0, yellow = 1, red = 2, add along the row or column, and take the remainder on division by 3.',
 
+  // Tám hộp bi
+  'Số bi ở các hộp: {list}': 'Marbles in the boxes: {list}',
+  'Hộp {i}, số bi: {n}': 'Box {i}, marbles: {n}',
+  'Hộp {i}, số bi: {n}, sắp thêm {k}': 'Box {i}, marbles: {n}, about to get +{k}',
+  'Số hộp': 'Boxes',
+  'Thêm bi': 'Add marbles',
+  'Máy chỉ lần này': 'Show me this step',
+  'Nhờ máy chấm': 'Check my work',
+  'Đếm tổng số bi': 'Count all marbles',
+  'Số lần thêm bi: {t}.': 'Times marbles were added: {t}.',
+  'Xong! Số lần thêm bi: {t}.': 'Done! Times marbles were added: {t}.',
+  'Các hộp đầy rồi, không thêm được nữa.': 'The boxes are full, so nothing more fits.',
+  'Cách nhanh nhất chỉ cần {least} lần.': 'Fewest times possible: {least}.',
+  'Đủ bốn hộp rồi. Bấm "Thêm bi", hoặc bấm lại một hộp để đổi.': 'Four boxes chosen. Press "Add marbles", or press a chosen box again to change it.',
+  'Bấm hộp sẽ nhận {k} viên.': 'Press the box that gets +{k}.',
+  'Không có cách nào ít lần hơn.': 'Full marks: nobody can do it in fewer.',
+  'Xếp từ ít đến nhiều: {list}. Đích: {n} số liên tiếp, bắt đầu từ số nào cũng được.':
+    'From fewest to most: {list}. Goal: {n} consecutive numbers, starting anywhere.',
+  'Đã thêm {t} lần, tổng cộng {sum} viên. Tổng của {n} số tự nhiên liên tiếp chỉ có thể là: {list}, …':
+    'Times added: {t}. Marbles in all: {sum}. The sum of {n} consecutive natural numbers can only be: {list}, …',
+  'Thêm bi vào bốn hộp viền đậm, đúng số viên ghi trên mỗi hộp.': 'Add marbles to the four outlined boxes, as many as shown above each one.',
+  'Tới đây bạn chưa sai lần nào: vẫn còn kịp theo cách nhanh nhất.': 'No mistakes so far: the fastest way is still open.',
+  'Lần sai đầu tiên là lần {k}.': 'The first mistake was step {k}.',
+  'Trước lần đó vẫn còn kịp theo cách nhanh nhất, sau lần đó thì hết. Hình dưới là lúc trước lần đó; số bi bạn đã bỏ vào bốn hộp được khoanh đỏ.':
+    'Before it, the fastest way was still open; after it, it was lost. The picture shows the boxes just before that step. The numbers of marbles you added are circled in red.',
+  'Đi lại từ lần {k}': 'Replay from step {k}',
+
   // Đổi chỗ bi
   'Bi đen ở hộp: {list}': 'Black balls in boxes: {list}',
   'Bi trắng ở hộp: {list}': 'White balls in boxes: {list}',
