@@ -73,10 +73,10 @@ Rewrite this as t = 8 · (a − t + 3) + 4. So t leaves remainder 4 on division 
 
 **Four times are enough.** For t = 4 we get a = 1, so the 8 boxes must hold 1 to 8 marbles. Call a box "box k" if it holds k marbles at the end, and do this:
 
-- Time 1: box 7 gets 1 marble, box 8 gets 2, boxes 5 and 6 get 3 each.
-- Time 2: box 4 gets 1 marble, box 5 gets 2, boxes 7 and 8 get 3 each.
-- Time 3: box 1 gets 1 marble, box 3 gets 2, boxes 6 and 7 get 3 each.
-- Time 4: box 3 gets 1 marble, box 2 gets 2, boxes 4 and 8 get 3 each.
+- Step 1: box 7 gets 1 marble, box 8 gets 2, boxes 5 and 6 get 3 each.
+- Step 2: box 4 gets 1 marble, box 5 gets 2, boxes 7 and 8 get 3 each.
+- Step 3: box 1 gets 1 marble, box 3 gets 2, boxes 6 and 7 get 3 each.
+- Step 4: box 3 gets 1 marble, box 2 gets 2, boxes 4 and 8 get 3 each.
 
 Altogether, box 1 has 1, box 2 has 2, box 3 has 2 + 1, box 4 has 1 + 3, box 5 has 3 + 2, box 6 has 3 + 3, box 7 has 1 + 3 + 3, and box 8 has 2 + 3 + 3. These are all the numbers from 1 to 8.
 

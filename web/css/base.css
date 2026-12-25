@@ -68,7 +68,7 @@ main:focus, main:focus-visible { outline: none; }
 .sheet { background: var(--sheet); border-radius: var(--radius); box-shadow: 0 0 0 1px var(--ring), var(--shadow); padding: clamp(16px, 2.4vw, 28px); }
 .lead { font-size: 1.1rem; max-width: 58ch; }
 .src { color: var(--muted); font-size: .9rem; }
-.kicker { color: var(--muted); font-size: .9rem; }
+.kicker { color: var(--muted); font-size: .9rem; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ok { color: var(--win-ink); }
 .bad { color: var(--lose-ink); }
@@ -118,7 +118,7 @@ main:focus, main:focus-visible { outline: none; }
 .thumb .gcell text, .thumb .lamp text { display: none; }
 .card-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px 20px 20px; }
 .card-body h3 { font: 700 1.5rem/1.2 var(--display); }
-.card-body h3, .card-body .kicker, .card-body .src { text-wrap: balance; }
+.card-body h3, .card-body .src { text-wrap: balance; }
 .card-body .src { margin-top: auto; padding-top: 8px; }
 
 /* ── Trang bài ── */

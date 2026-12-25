@@ -16,7 +16,7 @@ export default {
   type: 'Tô màu',
   grade: 'Lớp 9 · HSG cấp tỉnh',
   title: 'Bảng 12×12 tô ba màu',
-  blurb: 'Luôn có bốn ô cùng màu ở bốn góc một hình chữ nhật.',
+  blurb: 'Tô sao cho không hình chữ nhật nào có bốn góc cùng màu. Bảng lớn tới đâu thì còn làm được?',
   source: {
     place: 'Thanh Hóa',
     exam: 'Kỳ thi chọn học sinh giỏi cấp tỉnh, Sở GD&ĐT Thanh Hóa, năm học 2025–2026, môn Toán – THCS',
@@ -47,7 +47,7 @@ Trên trang: lập luận này còn ép được cả bảng 11×11 (một màu 
     type: 'Colouring',
     grade: 'Grade 9 · Provincial gifted-student contest',
     title: 'A 12×12 grid in three colours',
-    blurb: 'There are always four same-colour squares at the corners of a rectangle.',
+    blurb: 'Colour the grid so that no rectangle has four corners of one colour. How large a grid can you manage?',
     statement: `
 A 12×12 grid has 144 small squares. Each square is coloured with exactly one of three colours, red, yellow or blue, in any way you like.
 

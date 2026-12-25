@@ -117,7 +117,7 @@ So 10, 11 and 13 use all three colours. The number 12 is next to both 11 and 13,
 
 So the smallest n is 29.
 
-**How could one think of 9 + 16 = 25?** With three colours, forcing the colour of a number takes three numbers that all have different colours. Such numbers differ by p, q and p + q, all perfect squares. The smallest choice is 9, 16, 25. That is why this constraint only appears once there are at least 26 numbers.
+**How could you think of 9 + 16 = 25?** With three colours, forcing the colour of a number takes three numbers that all have different colours. Such numbers differ by p, q and p + q, all perfect squares. The smallest choice is 9, 16, 25. That is why this constraint only appears once there are at least 26 numbers.
 
 On this page: press "Check my work" to have the computer point out the first number that went wrong. Press "Let the computer continue" to see a colouring up to 28. The computer has tried every way: if two colourings that differ only in the names of the colours count as one, there are exactly 7 colourings up to 28.`,
     source: {

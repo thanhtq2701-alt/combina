@@ -93,7 +93,7 @@ The number 2b is even, so S keeps its parity: if it was odd it stays odd, and if
 
 **What if n is even?** Then n(2n + 1) is even, so the last number is always even.
 
-**How could one think of parity?** The last number depends on our choices, so there is no single value to compute. The question only asks whether it is even or odd, so we look at what each step does to parity. Another way to see it is to count the odd numbers on the board. Replacing two odd numbers removes two of them; in every other case the count stays the same.
+**How could you think of parity?** The last number depends on our choices, so there is no single value to compute. The question only asks whether it is even or odd, so we look at what each step does to parity. Another way to see it is to count the odd numbers on the board. Replacing two odd numbers removes two of them; in every other case the count stays the same.
 
 On this page: press "Mark odd numbers" to see that the count of odd numbers either stays the same or drops by 2. Press "Check every case" to let the computer try every choice. From the numbers 1 to 6 the last number can be 1, 3 or 5; from 1 to 10 it can be 1, 3, 5, 7 or 9.`,
     source: {

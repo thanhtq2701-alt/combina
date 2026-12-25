@@ -116,7 +116,7 @@ So whenever B can move, A can move too. Every turn removes two cards, so the gam
 
 **Why not copy through the sum 101?** It is tempting to answer a and a + 1 with 101 − a and 100 − a. This fails at once: B has just kept one of those two cards, so one of the two cards A wants has just been banned.
 
-**How could one think of this?** In a two-player game where running out of moves loses, try to create two identical parts that do not affect each other. The blocks from 11 to 90 already pair up, and only the first and the last block are left over. Card 5 is already missing from the middle of the first block. So it is enough to take the two middle cards of the last block and keep 95, which also bans card 6: the leftover part then splits into two equal halves as well.
+**How could you find this?** In a two-player game where running out of moves loses, try to create two identical parts that do not affect each other. The blocks from 11 to 90 already pair up, and only the first and the last block are left over. Card 5 is already missing from the middle of the first block. So it is enough to take the two middle cards of the last block and keep 95, which also bans card 6: the leftover part then splits into two equal halves as well.
 
 **What if no card is missing?** The computer finds the opposite result: with all 100 cards, the second player can force a win. Take out exactly one card, whichever it is, and the first player wins again. With the cards of the exam, only 3 of the 176 opening moves win: keep 95 (drop 96), keep 8 (drop 7) and keep 98 (drop 97).
 

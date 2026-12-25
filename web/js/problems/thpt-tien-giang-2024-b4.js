@@ -108,7 +108,7 @@ If every row and every column had at most three different digits, then S ≤ 20 
 
 **The two parts together:** four is the best possible. Part b says that fewer is impossible, and part a says that four can be reached.
 
-**How could one find the grid in part a?** Part b shows the way: to keep rows and columns simple, each digit must stay close together, inside a 2×5 frame, or inside a 3×4 frame with two squares left out (either way round). The grid above fits ten such patches side by side, and its S is exactly 70.
+**How could you find the grid in part a?** Part b shows the way: to keep rows and columns simple, each digit must stay close together, inside a 2×5 frame, or inside a 3×4 frame with two squares left out (either way round). The grid above fits ten such patches side by side, and its S is exactly 70.
 
 **Smaller grids.** The same argument works for every size.
 
