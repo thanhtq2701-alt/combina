@@ -201,6 +201,12 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 .digit-pick .seg button { padding: 0; }
 @media (max-width: 560px) { .digit-pick .seg { grid-template-columns: repeat(5, 48px); } }
 
+/* ── Hai ô chạm nhau nguyên tố cùng nhau: đường chia khối 2 × 2, số chẵn tô vàng (.must) ── */
+.coprime { --h: 0; }
+.coprime.plain .tcell text { font-size: 16px; }
+.coprime.plain .tcell.must rect { stroke-width: 2; }
+.block-lines { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+
 /* Các số để điền: cạnh bảng thì mỗi số một dòng có thanh đếm; khung hẹp thì nằm dưới bảng, mỗi số một ô. */
 .with-scale { justify-self: stretch; container-type: inline-size; }
 .with-scale > div { display: grid; grid-template-columns: minmax(0, max-content) 176px; justify-content: center; align-items: center; gap: 20px; }

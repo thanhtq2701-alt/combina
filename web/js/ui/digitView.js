@@ -5,12 +5,12 @@ import { tr } from '../lib/i18n.js';
 import { cls } from './boards.js';
 import { arrowKeys, scroller } from './keys.js';
 import { reveal } from './motion.js';
+import { CELL, drawOverlay, numberGrid, numberScale } from './numberGrid.js';
 import { paintable } from './paint.js';
-import { penCircle, topMark, writeWhenSeen } from './redPen.js';
+import { topMark } from './redPen.js';
 
 /** @typedef {import('../puzzles/digits.js').Digits} Digits */
 
-const CELL = 72;
 /** Lề phải và lề dưới, chỗ ghi số các số khác nhau của từng hàng, từng cột. */
 const EDGE = 30;
 const SMALL = 26;
@@ -32,23 +32,8 @@ function count(svg, g, most) {
   });
 }
 
-/** Bảng để điền số. @param {number} n */
-function boardSvg(n) {
-  const svg = svgBox('svg', n * CELL + EDGE, n * CELL + EDGE, 1, { class: 'digits', role: 'group', 'aria-label': tr('Bảng {rows}×{cols}', { rows: n, cols: n }) });
-  for (let i = 0; i < n * n; i++) {
-    const [r, c] = [Math.floor(i / n), i % n];
-    svg.append(
-      s(
-        'g',
-        { 'data-k': i, 'data-r': r, 'data-c': c, role: 'button', tabindex: -1 },
-        s('rect', { x: c * CELL + 3, y: r * CELL + 3, width: CELL - 6, height: CELL - 6, rx: 9 }),
-        s('text', { x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 + 9 }),
-      ),
-    );
-  }
-  svg.append(...tallies(n, CELL), s('g', { class: 'overlay' }));
-  return svg;
-}
+/** Bảng để điền số, có chỗ ghi con số ở lề. @param {number} n */
+const boardSvg = (n) => numberGrid(n, { name: 'digits', edge: EDGE, extra: tallies(n, CELL) });
 
 /**
  * Bảng 10 × 10 vẽ thành từng mảng, có đường ranh giữa hai chữ số khác nhau. Số 10 ghi là chữ số 0.
@@ -131,11 +116,7 @@ export function mountDigits(root, opt) {
     svg = boardSvg(size);
     paintable(svg, { pick, paint: ({ r, c }, x) => write(r * size + c, x), digit: (d) => (d >= 1 && d <= size ? d : undefined), blank: 0 });
     pen = Math.min(pen, size);
-    const numbers = Array.from({ length: size }, (_, k) => String(k + 1));
-    scale = segmented(numbers.map((x) => /** @type {[string, string]} */ ([x, ''])), String(pen), (v) => ((pen = Number(v)), draw()), tr('Số đang điền'));
-    scale.className = 'scale quota';
-    scale.style.setProperty('--cols', String(size > 5 ? 4 : size));
-    scale.querySelectorAll('button').forEach((b, k) => b.append(h('b', {}, numbers[k]), h('span', { class: 'track' }, h('span', { class: 'bar' })), h('small', {})));
+    scale = numberScale(size, pen, (x) => ((pen = x), draw()), size > 5 ? 4 : size);
     clear(board, h('div', { class: 'with-scale' }, h('div', {}, h('div', { class: 'pic' }, arrowKeys(svg)), scale)));
     draw();
   }
@@ -269,7 +250,7 @@ export function mountDigits(root, opt) {
               ]),
     );
 
-    svg.querySelectorAll('[data-k]').forEach((el, i) => {
+    svg.querySelectorAll('.tcell').forEach((el, i) => {
       const x = g[i];
       el.setAttribute('class', cls('tcell', !x && 'blank', x === pen && 'same'));
       /** @type {Element} */ (el.querySelector('text')).textContent = x ? String(x) : '';
@@ -285,15 +266,7 @@ export function mountDigits(root, opt) {
       /** @type {HTMLElement} */ (b.querySelector('small')).textContent = `${m}/${size}`;
     });
     drawCount();
-
-    // Vòng khoanh của máy, có nét lót màu giấy ở dưới để vẫn rõ trên ô đậm.
-    const ring = [true, false].map((halo) => {
-      const pen = penCircle((circled % size) * CELL + CELL / 2, Math.floor(circled / size) * CELL + CELL / 2, 29, 27);
-      pen.classList.toggle('halo', halo);
-      return pen;
-    });
-    svg.querySelector('.overlay')?.replaceChildren(...(circled < 0 ? [] : ring));
-    if (circled >= 0 && svg.parentElement) writeWhenSeen(svg.parentElement);
+    drawOverlay(svg, size, circled);
   }
 
   reset();

@@ -4,13 +4,13 @@ import { big, tr } from '../lib/i18n.js';
 import { cls } from './boards.js';
 import { arrowKeys, scroller } from './keys.js';
 import { reveal } from './motion.js';
+import { CELL, drawOverlay, numberGrid, numberScale } from './numberGrid.js';
 import { paintable } from './paint.js';
-import { penCircle, topMark, writeWhenSeen } from './redPen.js';
+import { topMark } from './redPen.js';
 
 /** @typedef {import('../puzzles/terrain.js').Terrain} Terrain */
 /** @typedef {import('../puzzles/terrain.js').Level} Level */
 
-const CELL = 72;
 const SMALL = 26;
 
 /** Ghi số x vào một ô; 0 là để trống. Số càng lớn ô càng đậm, như bản đồ độ cao. @param {SVGElement} el @param {number} x @param {number} top @param {...(string | false)} names */
@@ -19,25 +19,6 @@ function dress(el, x, top, ...names) {
   el.style.setProperty('--h', String(x ? 0.12 + (0.88 * (x - 1)) / (top - 1) : 0));
   const label = el.querySelector('text');
   if (label) label.textContent = x ? String(x) : '';
-}
-
-/** Bảng để điền số: các ô rời nhau. @param {Terrain} g @param {Terrain} given các số cho sẵn */
-function boardSvg(g, given) {
-  const n = sideOf(g);
-  const svg = svgBox('svg', n * CELL, n * CELL, 1, { class: 'terrain', role: 'group', 'aria-label': tr('Bảng {rows}×{cols}', { rows: n, cols: n }) });
-  g.forEach((x, i) => {
-    const [r, c] = [Math.floor(i / n), i % n];
-    const el = s(
-      'g',
-      { 'data-k': i, 'data-r': r, 'data-c': c, role: 'button', tabindex: -1 },
-      s('rect', { x: c * CELL + 3, y: r * CELL + 3, width: CELL - 6, height: CELL - 6, rx: 9 }),
-      s('text', { x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 + 9 }),
-    );
-    dress(el, x, topOf(n), given[i] > 0 && 'given');
-    svg.append(el);
-  });
-  svg.append(s('g', { class: 'overlay' }));
-  return svg;
 }
 
 /**
@@ -78,7 +59,7 @@ export function mountTerrain(root, opt) {
   let byMachine = false;
   /** Bảng 20×20 đang xem. @type {Terrain | null} */
   let map = null;
-  let svg = boardSvg(g, start);
+  let svg = numberGrid(size, { name: 'terrain' });
   /** Mỗi số một nút, kèm thanh dài theo số lần nó đã xuất hiện. */
   let scale = h('div', {});
 
@@ -111,14 +92,10 @@ export function mountTerrain(root, opt) {
     order = [];
     byMachine = false;
     forget();
-    svg = boardSvg(g, start);
+    svg = numberGrid(size, { name: 'terrain' });
     paintable(svg, { pick, paint: ({ r, c }, x) => write(r * size + c, x), digit: (d) => (d >= 1 && d <= topOf(size) ? d : undefined), blank: 0 });
     pen = Math.min(pen, topOf(size));
-    const numbers = Array.from({ length: topOf(size) }, (_, k) => String(k + 1));
-    scale = segmented(numbers.map((x) => /** @type {[string, string]} */ ([x, ''])), String(pen), (v) => (pen = Number(v)), tr('Số đang điền'));
-    scale.className = 'scale';
-    scale.style.setProperty('--cols', String(numbers.length > 7 ? 5 : numbers.length));
-    scale.querySelectorAll('button').forEach((b, k) => b.append(h('b', {}, numbers[k]), h('span', { class: 'track' }, h('span', { class: 'bar' })), h('small', {})));
+    scale = numberScale(topOf(size), pen, (x) => (pen = x), topOf(size) > 7 ? 5 : topOf(size));
     clear(board, h('div', { class: 'with-scale' }, h('div', {}, h('div', { class: 'pic' }, arrowKeys(svg)), scale)));
     draw();
   }
@@ -252,15 +229,9 @@ export function mountTerrain(root, opt) {
     });
     press(mustBtn, showMust);
 
-    // Vạch chắn giữa hai ô phạm luật, và vòng khoanh của máy. Nét lót màu giấy ở dưới để vẫn rõ trên ô đậm.
+    // Vạch chắn giữa hai ô phạm luật.
     const walls = bad.map(([i, j]) => `M${(j % size) * CELL + (j === i + 1 ? 0 : 18)} ${Math.floor(j / size) * CELL + (j === i + 1 ? 18 : 0)}${j === i + 1 ? 'v' : 'h'}${CELL - 36}`).join('');
-    const ring = [true, false].map((halo) => {
-      const line = penCircle((circled % size) * CELL + CELL / 2, Math.floor(circled / size) * CELL + CELL / 2, 29, 27);
-      line.classList.toggle('halo', halo);
-      return line;
-    });
-    svg.querySelector('.overlay')?.replaceChildren(...(walls ? [s('path', { d: walls, class: 'wall halo' }), s('path', { d: walls, class: 'wall' })] : []), ...(circled < 0 ? [] : ring));
-    if (circled >= 0 && svg.parentElement) writeWhenSeen(svg.parentElement);
+    drawOverlay(svg, size, circled, walls ? [s('path', { d: walls, class: 'wall halo' }), s('path', { d: walls, class: 'wall' })] : []);
   }
 
   reset();
