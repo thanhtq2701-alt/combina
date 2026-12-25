@@ -44,7 +44,7 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 
 ## Thanh's City
 - Combina là sản phẩm của công trình **Trường học** (mã `truong-hoc`) ở Thanh's City: https://thanhcity.onrender.com/#truong-hoc. Địa chỉ thật: https://combina-m17o.onrender.com/. Câu giới thiệu trên thành phố: "Học Toán tổ hợp tương tác, biến bài khó thành trò khám phá". Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, dữ liệu hay theo dõi.
-- Biển dẫn cuối mọi trang: `#city-sign` (hằng số `CITY_SIGN`) và `#city-links` (năm sản phẩm khác, hằng số `CITY_LINKS`), đều trong `web/js/app.js`, chỉ sửa ở đó; sau này thay bằng danh sách chung của thành phố. Chỉ là link mở tab mới: không cookie, không lưu, không gọi mạng thêm. Tên công trình "Trường học" giữ tiếng Việt cả ở bản tiếng Anh.
+- Biển dẫn cuối mọi trang: `#city-sign` (hằng số `CITY_SIGN`) và `#city-links` (năm sản phẩm khác, hằng số `CITY_LINKS`), đều trong `web/js/app.js`, chỉ sửa ở đó; sau này thay bằng danh sách chung của thành phố. Chỉ là link mở tab mới: không cookie, không lưu, không gọi mạng thêm. Tên công trình: "Trường học" ở bản tiếng Việt, "The School" ở bản tiếng Anh.
 - Đổi tên, địa chỉ hay câu giới thiệu trên thành phố: báo chủ thành phố để hai bên đổi cùng lúc. Repo này không sửa repo thành phố.
 - `CHANGELOG.md`: thay đổi người chơi thấy được thì thêm một dòng tiếng Việt viết cho người chơi, nhóm theo ngày lên `main`, mới nhất ở trên.
 

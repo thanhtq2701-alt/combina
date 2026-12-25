@@ -5,6 +5,7 @@ Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo n
 ## 25/12/2026
 - Bản tiếng Anh được soát lại từ đầu đến cuối: lời hướng dẫn thống nhất và dễ hiểu hơn, cả khi chơi trên điện thoại. Thẻ bài 12×12 không còn nói trước kết luận.
 - Link gửi cho bạn bè hiện tên trang bằng cả hai ngôn ngữ.
+- Biển dẫn về Thanh's City ở cuối trang tiếng Anh ghi "The School" thay cho "Trường học".
 - Trang chủ xếp lại thứ tự bài: những bài dễ vào và vui nhất lên đầu, mỗi hàng có nhiều dạng bài khác nhau.
 - Bản tiếng Anh viết địa danh và tên trường theo tiếng Anh: Hanoi, Hue, Ho Chi Minh City…
 - Bài mới từ đề thi: bảy lục giác đổi màu (tuyển sinh lớp 10 Trường THPT chuyên Đại học Sư phạm, Hà Nội, năm 2023, Bài 4). Bấm một ô thì ô đó và mọi ô chung cạnh đổi màu; bạn đưa hình ban đầu về hình đích với ít lần bấm nhất, hoặc tự tô đích của mình. Bấm thừa thì máy khoanh đỏ lần thừa đầu tiên; có đích không cách nào tới được.

@@ -207,4 +207,4 @@ docs/PROJECT.md     plan, sources and candidates (in Vietnamese)
 
 Code: [Apache-2.0](LICENSE). Fonts: [Be Vietnam Pro](web/fonts/OFL-BeVietnamPro.txt) and [Barlow Condensed](web/fonts/OFL-BarlowCondensed.txt), SIL Open Font License 1.1.
 
-Combina is the school of [Thanh's City](https://thanhcity.onrender.com/#truong-hoc), a small city of web projects.
+Combina is The School in [Thanh's City](https://thanhcity.onrender.com/#truong-hoc), a small city of web projects.
