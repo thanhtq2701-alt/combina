@@ -1,11 +1,9 @@
 import { divisorGame, divisors, twoPart } from '../games/divisor.js';
-import { range } from '../games/pile.js';
 import { btn, clear, field, h, numberInput, press } from '../lib/dom.js';
 import { tr } from '../lib/i18n.js';
 import { cls } from './boards.js';
 import { keepFocus } from './keys.js';
-import { slide } from './motion.js';
-import { wlLegend } from './pileTable.js';
+import { pairTable } from './pairTable.js';
 import { mountPlay } from './play.js';
 
 /** @template S, M @typedef {import('./play.js').Board<S, M>} Board */
@@ -58,47 +56,6 @@ export const divisorBoard = {
 };
 
 /**
- * Bảng thắng/thua của mọi cặp số từ 1 đến N. Bấm nút thì hàng và cột xếp lại theo luỹ thừa của 2,
- * các thế thua dồn thành những ô vuông trên đường chéo.
- * @param {number} N @param {readonly (readonly number[])[]} exam
- */
-function pairTable(N, exam) {
-  const plain = [0, ...range(1, N)];
-  const byTwo = [...plain].sort((a, b) => twoPart(a) - twoPart(b) || a - b);
-  /** Ô ở hàng a, cột b; hàng 0 và cột 0 ghi số. @param {number} a @param {number} b */
-  const cell = (a, b) => (a && b ? h('span', { class: cls('pair', divisorGame.oracle?.([a, b]) ? 'win' : 'lose') }) : h('span', { class: 'pair-no' }, a || b || ''));
-  const cells = new Map(plain.flatMap((a) => plain.map((b) => [`${a},${b}`, cell(a, b)])));
-  const grid = h('div', { class: 'pairs', role: 'img', 'aria-label': tr('Bảng thắng thua của hai số từ 1 đến {N}', { N }), vars: { '--cols': N + 1 } });
-  /** @param {number[]} order */
-  const lay = (order) => clear(grid, ...order.flatMap((a) => order.map((b) => cells.get(`${a},${b}`))));
-  lay(plain);
-
-  const rule = h(
-    'div',
-    { class: 'rule', hidden: true },
-    h('p', {}, h('strong', {}, tr('Thế thua là khi hai số chia hết cho cùng một luỹ thừa cao nhất của 2.')), ' ', tr('Bảng đã xếp lại: các số lẻ đứng trước, rồi tới các số chia hết cho 2 mà không chia hết cho 4, và cứ thế tiếp.')),
-    ...exam.map(([a, b]) =>
-      h('p', {}, tr('Cặp {a} và {b}: {a} = {p} × {u}, còn {b} = {q} × {v}. Hai luỹ thừa {p} và {q} khác nhau nên người đi trước thắng.', { a, b, p: twoPart(a), u: a / twoPart(a), q: twoPart(b), v: b / twoPart(b) })),
-    ),
-  );
-  const reveal = btn(tr('Hiện quy luật'), () => {
-    rule.hidden = !rule.hidden;
-    press(reveal, !rule.hidden);
-    slide([...cells.values()], () => lay(rule.hidden ? plain : byTwo));
-  }, 'ghost');
-  press(reveal, false);
-  return h(
-    'div',
-    { class: 'table-view' },
-    h('p', {}, tr('Hàng là số thứ nhất, cột là số thứ hai, từ 1 đến {N}. Ô có chấm là thế thua của người đến lượt. Bạn thấy quy luật gì không?', { N })),
-    grid,
-    wlLegend(),
-    h('p', { class: 'actions' }, reveal),
-    rule,
-  );
-}
-
-/**
  * Trò bớt đi một ước: chơi với máy, rồi bảng thắng/thua của mọi cặp số nhỏ.
  * @param {HTMLElement} root @param {{ pair: readonly number[], exam: readonly (readonly number[])[], max: number, table: number }} opt
  */
@@ -106,7 +63,28 @@ export function mountDivisor(root, opt) {
   let pair = [...opt.pair];
   const settings = h('div', { class: 'field-row' });
   const playBox = h('div', {});
-  clear(root, playBox, h('section', { class: 'explore' }, h('h2', {}, tr('Bảng thắng/thua')), pairTable(opt.table, opt.exam)));
+  clear(
+    root,
+    playBox,
+    h(
+      'section',
+      { class: 'explore' },
+      h('h2', {}, tr('Bảng thắng/thua')),
+      pairTable({
+        N: opt.table,
+        wins: (a, b) => divisorGame.oracle?.([a, b]) ?? false,
+        rank: twoPart,
+        intro: tr('Hàng là số thứ nhất, cột là số thứ hai, từ 1 đến {N}. Ô có chấm là thế thua của người đến lượt. Bạn thấy quy luật gì không?', { N: opt.table }),
+        label: tr('Bảng thắng thua của hai số từ 1 đến {N}', { N: opt.table }),
+        rule: [
+          h('p', {}, h('strong', {}, tr('Thế thua là khi hai số chia hết cho cùng một luỹ thừa cao nhất của 2.')), ' ', tr('Bảng đã xếp lại: các số lẻ đứng trước, rồi tới các số chia hết cho 2 mà không chia hết cho 4, và cứ thế tiếp.')),
+          ...opt.exam.map(([a, b]) =>
+            h('p', {}, tr('Cặp {a} và {b}: {a} = {p} × {u}, còn {b} = {q} × {v}. Hai luỹ thừa {p} và {q} khác nhau nên người đi trước thắng.', { a, b, p: twoPart(a), u: a / twoPart(a), q: twoPart(b), v: b / twoPart(b) })),
+          ),
+        ],
+      }),
+    ),
+  );
   const play = mountPlay(playBox, {
     game: divisorGame,
     board: divisorBoard,

@@ -38,6 +38,13 @@ async function pickUp(v) {
   await tap(v, '.board .tcard.on.drop');
 }
 
+/** Các chồng vở: tách chồng đầu tiên tách được theo cách đầu tiên, bỏ một chồng khác, chưa bấm đi. @param {Visitor} v */
+async function stackMove(v) {
+  await tap(v, '.board [data-k^="cut-"]:not(:disabled)');
+  await tap(v, '.board .stack-ways .take-btn');
+  await tap(v, '.board .stack:not(.on) [data-k^="drop-"][aria-pressed="false"]:not(:disabled)');
+}
+
 /** Điền số theo bậc: rows là các hàng của bảng, dấu chấm là để trống, ô cho sẵn thì bỏ qua. @param {Visitor} v @param {string} rows */
 async function fillIn(v, rows) {
   for (const [i, x] of [...rows.replaceAll(' ', '')].entries()) {
@@ -105,6 +112,25 @@ const STATES = [
     await v.press('Đổi cài đặt');
     await v.press('Đề thi: {a} và {b}', { a: 2022, b: 2023 });
     await v.press('Gợi ý');
+    await v.press('Hiện quy luật');
+  }],
+  ['dang-choi', 'ts10-hue-2026-c5', async (v) => {
+    await v.press('Gợi ý');
+    await stackMove(v);
+  }],
+  ['het-van', 'ts10-hue-2026-c5', async (v) => {
+    await until(async () => {
+      if (await v.page.run(() => Boolean(document.querySelector('.verdict')))) return true;
+      if (await v.page.run(() => Boolean(document.querySelector('.board .role:not(:disabled)')))) {
+        await stackMove(v);
+        await tap(v, '.board [data-k="go"]:not(:disabled)');
+      }
+      return false;
+    }, 'ván kết thúc', 30_000);
+  }],
+  ['sau-chong', 'ts10-hue-2026-c5', async (v) => {
+    await v.press('Đổi cài đặt');
+    await tap(v, '.setup .seg button', 2);
     await v.press('Hiện quy luật');
   }],
   ['hai-nguoi', 'chomp', async (v) => {

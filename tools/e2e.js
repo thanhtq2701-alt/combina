@@ -7,6 +7,7 @@ import { Solver } from '../web/js/core/solver.js';
 import { makeCandyGame } from '../web/js/games/candy.js';
 import { cards, cardsStart, partner } from '../web/js/games/cards.js';
 import { divisorGame } from '../web/js/games/divisor.js';
+import { notebooks } from '../web/js/games/notebooks.js';
 import { matches } from '../web/js/lib/filter.js';
 import { START as GIA_LAI } from '../web/js/problems/hsg9-gia-lai-2026-c5.js';
 import { PROBLEMS } from '../web/js/problems/index.js';
@@ -732,6 +733,66 @@ const CASES = [
     assert.deepEqual(await lost(), [0, 7, 14, 21], 'đổi luật thì bảng về lại lúc chưa có số bị cấm');
     await v.press('Hiện quy luật');
     assert.ok((await text(v, '.rule')).startsWith('Bảng lặp lại với chu kì 7.'));
+  }],
+
+  ['các chồng vở: bỏ và tách phải bằng nhau mới đi được, đi đúng hết thì được điểm 10, chơi được ý a của đề', async (open) => {
+    const v = await open({ path: '#/bai/ts10-hue-2026-c5' });
+    const solver = new Solver(notebooks);
+    const now = () => v.page.run(() => [...document.querySelectorAll('.board .stack > b')].map((e) => Number(e.textContent)));
+    const locked = () => v.page.run(() => /** @type {HTMLButtonElement} */ (document.querySelector('[data-k="go"]')).disabled);
+    const pressed = () => v.page.run(() => [...document.querySelectorAll('.board [aria-pressed="true"]')].map((e) => e.getAttribute('data-k')));
+    assert.deepEqual(await now(), [6, 5, 4, 3]);
+    assert.equal(await locked(), true);
+
+    await v.page.click('.board [data-k="cut-0"]');
+    await v.page.click('.board [data-k="drop-1"]');
+    assert.equal(await text(v, '.deck-say'), 'Chọn cách tách chồng 6 quyển.');
+    assert.equal(await locked(), true, 'chưa chọn cách tách');
+    await v.page.click('.board [data-k="way-0-2"]');
+    assert.equal(await text(v, '.deck-say'), 'Sẵn sàng: bỏ chồng 5; tách 6\u00a0=\u00a02\u00a0+\u00a04.');
+    assert.equal(await locked(), false);
+    await v.page.click('.board [data-k="drop-2"]');
+    assert.equal(await text(v, '.deck-say'), 'Số chồng bỏ: 2. Số chồng tách: 1. Hai số này phải bằng nhau.');
+    assert.equal(await locked(), true, 'bỏ nhiều hơn tách');
+    await v.page.click('.board [data-k="drop-0"]');
+    assert.deepEqual(await pressed(), ['drop-0', 'drop-1', 'drop-2'], 'một chồng chỉ nhận một việc');
+    for (const i of [0, 1, 2]) await v.page.click(`.board [data-k="drop-${i}"]`);
+    assert.deepEqual(await pressed(), [], 'bấm lại thì thôi chọn');
+
+    while (!(await count(v, '.verdict'))) {
+      const s = await now();
+      const m = solver.winningMoves(s)[0];
+      /** @type {Set<number>} */
+      const used = new Set();
+      const at = (/** @type {number} */ x) => {
+        const i = s.findIndex((y, j) => y === x && !used.has(j));
+        used.add(i);
+        return i;
+      };
+      for (const [x, a] of m.split) {
+        const i = at(x);
+        await v.page.click(`.board [data-k="cut-${i}"]`);
+        if (x > 3) await v.page.click(`.board [data-k="way-${i}-${a}"]`);
+      }
+      for (const x of m.remove) await v.page.click(`.board [data-k="drop-${at(x)}"]`);
+      await v.page.click('.board [data-k="go"]');
+      await appears(v, '.verdict, .board .role:not(:disabled)');
+    }
+    assert.equal(await text(v, '.outcome'), 'Bạn thắng. Chúc mừng!');
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    await v.press('Đổi cài đặt');
+    await v.press('Đề thi: {a} và {b}', { a: 5, b: 5 });
+    assert.deepEqual(await now(), [5, 5]);
+    await v.page.click('.board [data-k="cut-0"]');
+    assert.deepEqual(await pressed(), ['cut-0', 'drop-1'], 'chỉ có hai chồng thì chồng kia tự nhận việc còn lại');
+    await v.press('Gợi ý');
+    assert.match((await text(v, '.play .note')) ?? '', /^Thế này thua cho người đến lượt/);
+
+    await v.press('Hiện quy luật');
+    assert.equal(await count(v, '.pair.lose'), 25);
+    const order = await v.page.run(() => [...document.querySelectorAll('.pairs .pair-no')].slice(1, 10).map((e) => Number(e.textContent)));
+    assert.deepEqual(order, [1, 3, 5, 7, 9, 2, 4, 6, 8]);
   }],
 
   ['bớt đi một ước: đi đúng hết thì được điểm 10, chơi được cặp số của đề, bảng xếp lại theo quy luật', async (open) => {

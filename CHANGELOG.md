@@ -3,6 +3,7 @@
 Thay đổi người chơi thấy được, mới nhất ở trên. Nhóm theo ngày lên `main`.
 
 ## 25/12/2026
+- Bài mới từ đề thi: các chồng vở (tuyển sinh lớp 10 chuyên Toán, Huế 2026–2027, Câu 5). Mỗi lượt bỏ đi vài chồng vở rồi tách bấy nhiêu chồng khác làm đôi, ai không đi được nữa thì thua. Đấu với máy bằng 2, 4 hoặc 6 chồng, hoặc chơi đúng hai chồng 5 quyển của đề; bảng thắng/thua khi có hai chồng tự xếp lại khi bạn bấm hiện quy luật.
 - Bài mới từ đề thi: hàng xóm nguyên tố cùng nhau (HSG tỉnh Lạng Sơn 2024–2025, lớp 9, Câu 5). Điền các số từ 1 đến 8 sao cho hai ô chạm nhau, kể cả chạm góc, luôn nguyên tố cùng nhau, và không số nào lặp quá nhiều. Máy khoanh đỏ số đầu tiên điền sai đường; điền được cách ít lặp nhất thì được điểm 10.
 - Bài mới từ đề thi: mười chữ số trên bảng 10×10 (lập đội tuyển dự thi HSG quốc gia, Tiền Giang 2024–2025, Bài 4). Viết mỗi số đủ số lần sao cho hàng nào, cột nào cũng có thật ít số khác nhau. Có bảng từ 4×4 đến 7×7; máy khoanh đỏ số đầu tiên điền sai đường, và đạt mức tốt nhất thì được điểm 10.
 - Bài mới từ đề thi: đổi chỗ bi đen, bi trắng (chọn đội tuyển dự thi HSG quốc gia, Hà Tĩnh 2022–2023, Bài 4). Mỗi bước đẩy một bi đen sang phải và một bi trắng sang trái cho tới khi hai màu đổi chỗ hết. Kẹt thì máy khoanh đỏ bước sai đầu tiên và cho bạn đi lại từ đó; có cặp số không cách nào đổi được, bạn thử tìm xem là cặp nào.

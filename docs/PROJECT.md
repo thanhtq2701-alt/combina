@@ -43,6 +43,7 @@ Một web nhiều trò, gắn vào Thanh's City, gom các bài tổ hợp cuối
 | Đổi chỗ bi đen, bi trắng | Chọn đội tuyển dự thi HSG quốc gia THPT Hà Tĩnh 2022–2023 (ngày thi thứ nhất 22/9/2022), Bài 4 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Cặp (m; n) tốt đúng khi m hoặc n chẵn; máy xét hết mọi cách đi với m, n nhỏ, và chạy đúng cách đi của lời giải |
 | Mười chữ số trên bảng 10×10 | Lập đội tuyển dự thi HSG quốc gia THPT Tiền Giang 2024–2025 (thi 17/9/2024), Bài 4 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Câu a: có, bảng `TEN` trong `web/js/puzzles/digits.js`. Bảng nhỏ n×n tốt nhất là ⌈(r + c nhỏ nhất với r · c ≥ n) / 2⌉ số khác nhau; máy tìm được bảng đạt mức đó với n từ 4 đến 7 và n = 10 |
 | Hàng xóm nguyên tố cùng nhau | HSG cấp tỉnh lớp 9 Lạng Sơn 2024–2025, Câu 5 | Ảnh scan đề chính thức · đã duyệt 25/12/2026. Đề hỏi ít nhất 11 lần; đáp số chặt nhất là 12: 16 khối 2×2 mỗi khối nhiều nhất một số chẵn, còn 48 ô cho 1, 3, 5, 7; bảng `EIGHT` trong `web/js/puzzles/coprime.js` đạt đúng 12. Bảng 6×6 có vài thế hiếm phải xét quá lâu, máy nói "chưa chắc" |
+| Các chồng vở | Tuyển sinh 10 chuyên Huế 2026–2027, chuyên Toán, Câu 5 | Ảnh scan đề chính thức (trang 1) · đã duyệt 25/12/2026. Thế thua đúng khi mọi chồng đều lẻ, vét cạn 2, 4 và 6 chồng trong `tests/notebooks.test.js` |
 | 2012 viên sỏi, bốc 1–30 | Tuyển sinh 10 chuyên Thái Nguyên 2012–2013, đề chuyên Tin, Câu 3b | Nháp. Bản đánh máy (VnDoc); tìm bản scan ngày 19/12/2026 chưa thấy |
 | Lấy 4, 5 hoặc 7 viên | Tuyển sinh 10 chuyên Hải Phòng 2017–2018, Toán chuyên | Nháp. Bản đánh máy, chỉ có ý b; chưa rõ số bài; tìm bản scan ngày 19/12/2026 chưa thấy (thử tìm theo "chuyên Trần Phú 2017") |
 
@@ -53,7 +54,7 @@ Hai đề tuyển sinh lớp 10 chuyên dưới đây đã xem ảnh trang đề
 - Hà Nội 2024–2025, chuyên Toán (10/6/2024), Câu V (1,0 điểm): bảng 6×6, tô trước k ô, ô kề ít nhất hai ô đỏ thì đỏ theo; tìm k nhỏ nhất. Gần giống bài lan màu Cần Thơ và Gia Lai. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-ha-noi.html
 - Sóc Trăng 2024–2025 (chuyên), Bài 7 (0,5 điểm): 2024 viên kẹo, mỗi lượt lấy 1 đến 4 viên. Bộ máy một đống làm được ngay, nhưng quá giống bài đã có. https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-chuyen-nam-2024-2025-so-gddt-soc-trang.html
 
-Chưa thấy tờ đề, cần tìm: Hà Nội 2023–2024 (hai túi kẹo 18 và 21 viên; ảnh trên trang là đề chuyên Toán, không có bài này, có lẽ thuộc đề chuyên Tin) và Huế 2026–2027 (2n chồng vở, bỏ k chồng rồi tách k chồng).
+Chưa thấy tờ đề, cần tìm: Hà Nội 2023–2024 (hai túi kẹo 18 và 21 viên; ảnh trên trang là đề chuyên Toán, không có bài này, có lẽ thuộc đề chuyên Tin).
 
 - Tuyển sinh 10 chuyên Lam Sơn (Thanh Hóa) 2024–2025, Câu V: hai người gạch số từ 1 đến 47, mỗi lượt 5 số, người kia trả số bi bằng hiệu hai số còn lại (n = 27 và n = 26). Cần bộ máy trò chơi có điểm. Mới thấy bản đánh máy trên tuyensinh247, có chỗ sai chính tả nên phải tìm bản scan.
 - HSG cấp tỉnh lớp 9 Phú Thọ 2024–2025, Phần III Câu 4: 2035 viên bi, bốc 11–19, ai bốc cuối thì thua (bộ máy một đống làm được ngay). Đã đọc PDF có chữ "Đề chính thức", nhưng là file chữ, chưa thấy ảnh scan.
