@@ -92,7 +92,7 @@ This uses up the portions exactly. Then share them out over the 4 times so that 
 
 On this page: press "Count all marbles" to compare your total with the totals that are possible at the goal. Press "Check my work" at any time: if the fastest way is already lost, the computer circles the first mistake in red. Press "Show me this step" when you are stuck. The puzzles with 4 and 6 boxes are easier and good for practice.`,
     source: {
-      exam: 'Entrance exam for grade 10, 2022 (school year 2022–2023), High School for Gifted Students of the University of Science, Vietnam National University, Hà Nội, Mathematics (paper for all candidates)',
+      exam: 'Entrance exam for grade 10, 2022 (school year 2022–2023), High School for Gifted Students, VNU University of Science, Hanoi, Mathematics (paper for all candidates)',
       item: 'Question II, part 2 (whole question: 2 points)',
       note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above. The paper was set by the University of Science, not by a provincial Department of Education.',
     },

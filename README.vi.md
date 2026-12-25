@@ -30,7 +30,56 @@ Bài cuối trong đề thi Toán thường là bài tổ hợp: bốc sỏi, t�
 
 Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên điện thoại, bằng bàn phím, ở cả bản sáng và bản tối.
 
+## Nên thử ba bài này trước
+
+- **[Bốc kẹo, không lặp số vừa bốc](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2021-c5)**: trò chơi hai người. Đấu với máy, thua, rồi xem bút đỏ khoanh nước nào.
+- **[Truy tìm tàu ngầm](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2025-c5)**: tìm một chiếc tàu bạn không nhìn thấy, do máy giấu và luôn giấu khéo nhất có thể.
+- **[Bảy lục giác đổi màu](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2023-b4)**: làm cho cả bảy ô trắng, rồi thử hình trong đề và tìm xem vì sao không ai tới được.
+
+## Đi xa hơn đề thi
+
+Thử hết mọi trường hợp trên bảng nhỏ thì biết con số trong đề đã là tốt nhất chưa. Ở ba bài, trang chứng minh một kết quả mạnh hơn và chỉ ra rằng không thể tốt hơn nữa:
+
+| Bài | Đề yêu cầu | Tốt nhất có thể |
+|---|---|---|
+| [Số lặp lại trên bảng 20×20](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-bac-ninh-2026-c5-2) | Có số lặp ít nhất 11 lần | Ít nhất **20** lần |
+| [Hàng xóm nguyên tố cùng nhau](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg9-lang-son-2025-c5) | Có số lặp ít nhất 11 lần | Ít nhất **12** lần |
+| [Truy tìm tàu ngầm](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2025-c5) | Hỏi 4 ô mỗi lượt thì bắt được trong 8 lượt | Trong **6** lượt |
+
+Trang cũng chỉ ra chỗ đề cần nói rõ hơn. Ở bài [Bật sáng cả tòa nhà](https://combina-m17o.onrender.com/?lang=vi#/bai/hsg12-gia-lai-2021-c5), đề không nói dây nối giữa các phòng có hai chiều. Với dây một chiều, khẳng định có thể sai, và chỉ cần ba phòng nối vòng tròn là thấy.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/map-dark.png">
+  <img src="docs/images/map-light.png" alt="Một bảng số 20×20 tô màu như bản đồ độ cao. Số 7, màu vàng, có mặt ở mọi hàng.">
+</picture>
+<br><b>Vì sao có số lặp 20 lần.</b> Hai ô kề nhau hơn kém không quá 1, nên không số nào bị nhảy qua. Trong bảng này, số 7 có mặt ở mọi hàng.
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hunt-dark.png">
+  <img src="docs/images/hunt-light.png" alt="Bắt được tàu sau 5 lượt trong khi chỉ cần 4 (giao diện tiếng Anh). Bên dưới, ba ô đã hỏi ở lượt 1 được khoanh đỏ.">
+</picture>
+<br><b>Câu đố cũng được chấm.</b> Bắt được tàu nhưng chậm một lượt. Bút đỏ quay về câu hỏi đầu tiên không giúp được gì.
+</td>
+</tr>
+</table>
+
+## Người làm
+
+Combina do **Thanh Tran** làm, học sinh lớp 12 (năm học 2026–2027) Trường THPT chuyên Hà Nội – Amsterdam. Mục đích là giúp các bài toán tổ hợp dễ tiếp cận và sinh động hơn, đồng thời mô hình hoá cách giải để dễ học, dễ nhớ.
+
+Thanh lên ý tưởng, chọn lọc các bài, chọn độ khó và duyệt hướng giải của từng bài. Sau đó một trợ lý AI viết mã và soạn bản nháp phần chữ. Phần toán không phải chỉ tin lời: đáp số và các khẳng định trên trang đều có test kiểm lại.
+
 ## Các bài
+
+Cả 26 bài từ đề thi đều chơi được, thêm ba bài kinh điển.
+
+<details>
+<summary><b>Xem 26 bài từ đề thi, kèm nguồn</b></summary>
+<br>
 
 | Bài | Nguồn | Câu hỏi |
 |---|---|---|
@@ -61,9 +110,11 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Ma phương 3×3](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2026-c5) | TP Hồ Chí Minh, 2026–2027, Câu 5 | Điền chín số khác nhau sao cho mọi hàng, cột và đường chéo có cùng một tổng. Tổng nào làm được, tổng nào không bao giờ làm được? |
 | [Bảy lục giác đổi màu](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2023-b4) | Hà Nội, 2023–2024, Bài 4 | Bấm một lục giác thì nó và mọi ô chung cạnh đổi màu. Hình nào tới được, hình nào không bao giờ tới được? |
 
-Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
+</details>
 
-Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội, Huế, TP Hồ Chí Minh), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang, Nghệ An). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải tự viết.
+Ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
+
+Các bài trên lấy từ đề thi học sinh giỏi THCS (lớp 9) cấp tỉnh, thành phố, từ đề tuyển sinh lớp 10 chuyên (Hà Nội, Huế, TP Hồ Chí Minh), từ đề học sinh giỏi lớp 12 cấp tỉnh (Gia Lai), và từ các đề THPT chọn đội tuyển dự thi học sinh giỏi quốc gia (Lâm Đồng, Cần Thơ, Bình Phước, Hà Tĩnh, Tiền Giang, Nghệ An). Tất cả đã đối chiếu với bản scan đề chính thức. Đề được viết lại và ghi nguồn; lời giải viết riêng cho trang này, không chép lại.
 
 ## Chạy trên máy nhà
 

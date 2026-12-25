@@ -119,7 +119,7 @@ The two possibilities give two stretches, of L and M turns. Let T be the number 
 
 On this page: the game opens on a 2×5 grid with 3 squares per turn. Press "Chessboard colours" to see the two colours, or "Show me this turn" when you are stuck. The two exam buttons set up the 2×9 grid. Press "Show the fewest turns" to see the computer's results for every grid with 3 to 9 columns.`,
     source: {
-      exam: 'Entrance exam for grade 10, 2025 (school year 2025–2026), High School for the Gifted, Vietnam National University, TP Hồ Chí Minh (Ho Chi Minh City), Mathematics (specialised paper)',
+      exam: 'Entrance exam for grade 10, 2025 (school year 2025–2026), High School for the Gifted, Vietnam National University Ho Chi Minh City, Mathematics (specialised paper)',
       item: 'Question 5 (1.5 points)',
       note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above. The paper was set by the national university, not by a provincial Department of Education.',
     },

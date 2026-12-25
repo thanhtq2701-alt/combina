@@ -62,9 +62,9 @@ A number cannot be both even and odd, so the coins can never all show tails.
 
 On this page: choose an odd number of coins and an even number of flips per turn, then press "Ask the computer". The computer checks every possible number of tails and confirms it cannot be done. Change either number and parity no longer stands in the way; the computer then shows the fastest way.`,
     source: {
-      exam: 'Lai Châu provincial gifted-student contest, school year 2024–2025 (held 15 April 2025), Mathematics for grade 9',
+      exam: 'Lai Chau provincial gifted-student contest for grade 9, school year 2024–2025 (held 15 April 2025), Mathematics',
       item: 'Question 5, part b (2.0 points for the whole question)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => coinSvg([false, true, false, false, true, true, false, true, false, false, true, false], { picked: new Set([1, 6]), perRow: 4 }),

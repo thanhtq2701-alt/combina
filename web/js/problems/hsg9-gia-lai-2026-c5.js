@@ -86,7 +86,7 @@ On this page: choose the starting squares, then press "Run" to watch red spread.
     source: {
       exam: 'Gia Lai provincial gifted-student contest for lower secondary, school year 2025–2026 (held 24 March 2026), Mathematics',
       item: 'Question 5 (2.0 points)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => numberGridSvg([7, 2, 9, 5, 4, 8, 6, 1, 3], [0], 1),

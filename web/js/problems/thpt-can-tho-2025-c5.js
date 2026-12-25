@@ -106,7 +106,7 @@ So there are 265 + 200 + 151 = **616** colourings.
 
 On this page: a row of 5 squares has 7 colourings. Press "Sort by the last squares" to see the three cases: 3 + 2 + 2 = 7. Press "Count up to 21 squares" to see the numbers for 1 to 21 squares.`,
     source: {
-      exam: 'Cần Thơ City selection exam for the high-school team going to the national olympiad, school year 2025–2026 (held 22 August 2025), Mathematics',
+      exam: 'Can Tho City selection exam for the high-school team going to the national olympiad, school year 2025–2026 (held 22 August 2025), Mathematics',
       item: 'Question 5 (3.0 points)',
       note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },

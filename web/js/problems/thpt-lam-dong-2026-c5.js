@@ -121,7 +121,7 @@ So the smallest n is 29.
 
 On this page: press "Check my work" to have the computer point out the first number that went wrong. Press "Let the computer continue" to see a colouring up to 28. The computer has tried every way: if two colourings that differ only in the names of the colours count as one, there are exactly 7 colourings up to 28.`,
     source: {
-      exam: 'Lâm Đồng selection exam for the provincial team preparing for the national olympiad, school year 2026–2027 (held 15 September 2026), Mathematics',
+      exam: 'Lam Dong Province selection exam for the team preparing for the national olympiad, school year 2026–2027 (held 15 September 2026), Mathematics',
       item: 'Question 5 (4.0 points)',
       note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },

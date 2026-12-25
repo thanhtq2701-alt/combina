@@ -66,9 +66,9 @@ At the start all four sums are 0, so the four rows always have equal remainders.
 
 On this page: press "Show row and column remainders" to see that the numbers on the edges are always equal. Press "Ask the computer" to get the fewest presses. The computer has checked every way and confirms that part a cannot be done in fewer than 4 presses.`,
     source: {
-      exam: 'Huế city gifted-student contest for lower secondary, school year 2025–2026, Mathematics',
+      exam: 'Hue City gifted-student contest for lower secondary, school year 2025–2026, Mathematics',
       item: 'Question 6 (2.0 points)',
-      note: 'Checked against the scan of the paper marked "official exam" in the page\'s PDF.',
+      note: 'Checked against the scan of the paper marked "official paper" in the page\'s PDF.',
     },
   },
   thumb: () => lampSvg(press(press(lampGrid(), 1, 1), 2, 3)),

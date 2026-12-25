@@ -111,9 +111,9 @@ After the two steps both white balls have moved one box left, so they are still 
 
 On this page: press "Count balls in odd boxes" to see that D stays the same while the balls move. Balls never move back, so a hasty step can leave you stuck; the computer then circles the first wrong step in red. Press "Show me the next step" if you need help. Try 3 black and 3 white balls to meet a bad pair.`,
     source: {
-      exam: 'Hà Tĩnh Province selection exam for the high-school team going to the national olympiad, school year 2022–2023 (first day, 22 September 2022), Mathematics',
+      exam: 'Ha Tinh Province selection exam for the high-school team going to the national olympiad, school year 2022–2023 (first day, 22 September 2022), Mathematics',
       item: 'Problem 4 (5 points)',
-      note: 'Checked against the scan of the paper (one page, marked "official exam") shown on the page above.',
+      note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above.',
     },
   },
   thumb: () => ballSvg({ black: [2, 3], white: [2, 3, 5, 6] }, ballPuzzle(2, 4).goal),

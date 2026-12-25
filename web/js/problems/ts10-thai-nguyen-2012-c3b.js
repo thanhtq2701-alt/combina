@@ -58,9 +58,9 @@ We have 2012 = 31 · 64 + 28. The first player takes 28, leaving 1984 = 31 · 64
 
 On this page: play with a small number of stones, see the win/lose table repeat with period 31, then apply it to n = 2012.`,
     source: {
-      exam: 'Thái Nguyên province gifted high school entrance exam, school year 2012–2013, Mathematics (paper for the informatics class)',
+      exam: 'Thai Nguyen entrance exam for specialised high schools, school year 2012–2013, Mathematics (paper for the informatics class)',
       item: 'Question 3, part b',
-      note: 'Checked only against a retyped copy on VnDoc (with the department\'s "official exam" heading). The scanned paper has not been found yet.',
+      note: 'Checked only against a retyped copy on VnDoc (with the department\'s "official paper" heading). The scanned paper has not been found yet.',
     },
   },
   thumb: () => stonesSvg(78, 78, triangle),

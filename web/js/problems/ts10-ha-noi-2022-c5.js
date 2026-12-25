@@ -100,7 +100,7 @@ So a player who faces two different even parts, or exactly one 0, can always han
 
 On this page: the game opens with 12 and 7. Open "Change settings" to play the two pairs from the exam, or enter any two numbers up to 3000. Press "Hint" to see the right move in the current position. In the table of winning and losing positions, press "Show the pattern" to rearrange the rows and columns by even part.`,
     source: {
-      exam: 'Hà Nội entrance exam for grade 10 of upper secondary school, school year 2022–2023, Mathematics (paper for the informatics class)',
+      exam: 'Hanoi entrance exam for grade 10, school year 2022–2023, Mathematics (paper for the specialised informatics class)',
       item: 'Problem V (1.0 point)',
       note: 'Checked against the scan of the paper (one page, marked "official paper", exam date 20 June 2022) shown on the page above.',
     },

@@ -103,9 +103,9 @@ The computer has found grids that reach exactly these values.
 
 On this page: press "Cut into 2×2 blocks" to see the blocks and the even squares. Press "Check my work" to see which number was the first to go wrong, or "Let the computer continue" to have the rest filled in. On the 6×6 grid, a few very rare positions take too long to settle; the computer then says that it is not sure, rather than guess.`,
     source: {
-      exam: 'Lạng Sơn provincial gifted-student contest for grade 9, school year 2024–2025, Mathematics',
+      exam: 'Lang Son provincial gifted-student contest for grade 9, school year 2024–2025, Mathematics',
       item: 'Question 5 (2.0 points)',
-      note: 'Checked against the scan of the one-page paper, marked "official exam", published on the page linked above.',
+      note: 'Checked against the scan of the one-page paper, marked "official paper", published on the page linked above.',
     },
   },
   thumb: () => plainSvg(PIECE),

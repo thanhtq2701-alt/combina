@@ -119,9 +119,9 @@ If every row and every column had at most three different digits, then S ≤ 20 
 
 On this page: the number at the end of each row and column tells you how many different numbers it contains. Press "Count rows and columns for each number" to see the two ways of counting give the same total. Press "Check my work" to see which number was the first to go wrong, or "Let the computer continue" to have the rest filled in.`,
     source: {
-      exam: 'Tiền Giang team selection exam for the national high-school olympiad, school year 2024–2025 (17 September 2024), Mathematics',
+      exam: 'Tien Giang Province selection exam for the high-school team going to the national olympiad, school year 2024–2025 (held 17 September 2024), Mathematics',
       item: 'Problem 4 (5.0 points)',
-      note: 'Checked against the scan of the one-page paper, marked "official exam", published on the page linked above.',
+      note: 'Checked against the scan of the one-page paper, marked "official paper", published on the page linked above.',
     },
   },
   thumb: () => patchSvg(MIXED),

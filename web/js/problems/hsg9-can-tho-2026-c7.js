@@ -53,7 +53,7 @@ Let k be the number of steps needed for the whole grid to turn red (not counting
 
 On this page: pick squares and press Run to watch red spread; press "Check every case" to let the computer try all 36 ways to pick two squares. Try bigger grids or more starting squares too.`,
     source: {
-      exam: 'Cần Thơ city gifted-student contest for lower secondary, school year 2025–2026 (held 3 March 2026), Mathematics',
+      exam: 'Can Tho City gifted-student contest for lower secondary, school year 2025–2026 (held 3 March 2026), Mathematics',
       item: 'Question 7 (1.0 point)',
       note: "Checked against the scan of the official paper in the PDF linked from the page.",
     },

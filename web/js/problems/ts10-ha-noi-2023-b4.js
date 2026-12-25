@@ -89,7 +89,7 @@ So Figure 2 can never be reached from Figure 1.
 
 On this page: turn all seven hexagons white, then all seven black. After that choose "Figure 2 of the exam", or "Paint your own" to set your own goal. Press "Three opposite pairs" for a clue. Press "Check my work" and the computer finds the first wasted press, or tells you that the goal cannot be reached.`,
     source: {
-      exam: 'Entrance exam for grade 10, 2023 (school year 2023–2024), High School for Gifted Students of Hà Nội National University of Education, Mathematics (paper for the specialised mathematics and informatics classes)',
+      exam: 'Entrance exam for grade 10, 2023 (school year 2023–2024), High School for Gifted Students, Hanoi National University of Education, Mathematics (paper for the specialised mathematics and informatics classes)',
       item: 'Problem 4 (1.0 point)',
       note: 'Checked against the scan of the paper (one page, marked "official paper") shown on the page above. The paper was set by the university, not by a provincial Department of Education.',
     },

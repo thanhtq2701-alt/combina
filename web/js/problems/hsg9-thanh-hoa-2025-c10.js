@@ -67,9 +67,9 @@ The grid has only 12 · 11 : 2 = 66 pairs of rows. With 72 > 66 red pairs in col
 
 On this page: the same argument also forces an 11×11 grid (some colour has at least 41 squares, giving at least 57 pairs, while there are only 55 pairs of rows), but it is not enough for 10×10. On a 10×10 grid such a rectangle really can be avoided: press "Let the computer colour it" to see one way. Every larger grid contains an 11×11 grid, so 10×10 is the largest square grid that can avoid a one-colour rectangle.`,
     source: {
-      exam: 'Thanh Hóa provincial gifted-student contest, school year 2025–2026, Mathematics (lower secondary)',
+      exam: 'Thanh Hoa provincial gifted-student contest for lower secondary, school year 2025–2026, Mathematics',
       item: 'Question 10 (1.5 points)',
-      note: 'Checked against the scan of the official paper (marked "official exam") in the page\'s PDF.',
+      note: 'Checked against the scan of the official paper (marked "official paper") in the page\'s PDF.',
     },
   },
   thumb: () => {

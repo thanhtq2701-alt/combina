@@ -35,7 +35,7 @@ Toán tổ hợp chơi được: trò chơi và câu đố lấy từ bài cuố
 
 ## Nội dung đề thi
 - Mỗi bài là một file trong `web/js/problems/` theo kiểu `Problem` (mô tả trong `web/js/problems/index.js`), rồi thêm một dòng import vào `index.js`. Id: `<ts10|hsg9|hsg10|hsg11|hsg12|thpt>-<tỉnh>-<năm>-<câu>`.
-- `source.place` là tỉnh/thành hiện trên thẻ bài, viết y như trong `source.exam`.
+- `source.place` là tỉnh/thành hiện trên thẻ bài, viết y như trong `source.exam`. Bản tiếng Anh viết địa danh theo tiếng Anh, không dấu (Hanoi, Hue, Ho Chi Minh City): `placeInEnglish()` đổi trên thẻ bài, còn `en.source.exam` và `README.md` tự viết. `tests/i18n.test.js` báo chữ có dấu còn sót.
 - Chỉ ghi nguồn (kì thi, Sở/trường, năm học, số câu) cho bài **đã đọc trong tờ đề**. `checked: 'ban-scan'` khi đã xem ảnh scan đề chính thức; `'ban-danh-may'` khi mới thấy bản đánh máy lại. Ghi sai nguồn còn tệ hơn không ghi.
 - Đề viết lại bằng lời của mình, không chép nguyên văn. Lời giải tự viết, không chép từ sách hay trang giải đề.
 - Bài mới luôn `status: 'nhap'`: chỉ hiện trên localhost. Chỉ chủ dự án đổi sang `'da-duyet'` sau khi kiểm đề, nguồn và lời giải.
