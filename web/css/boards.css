@@ -333,9 +333,29 @@ button.tcard.free:hover { box-shadow: 0 0 0 2px var(--accent); }
 @keyframes roll-right { from { transform: translateX(-64px); } }
 @keyframes roll-left { from { transform: translateX(64px); } }
 .balls text { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--muted); }
-.ball-review, .hunt-review, .marble-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.ball-review:empty, .hunt-review:empty, .marble-review:empty { display: none; }
-.ball-review .pic, .hunt-review .pic, .marble-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+.ball-review, .hunt-review, .marble-review, .hex-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ball-review:empty, .hunt-review:empty, .marble-review:empty, .hex-review:empty { display: none; }
+.ball-review .pic, .hunt-review .pic, .marble-review .pic, .hex-review .pic { display: grid; justify-items: center; padding: 16px; border-radius: 12px; background: var(--well); }
+
+/* ── Bảy lục giác ── */
+.hex polygon { fill: var(--white); stroke: var(--edge); stroke-width: 3; stroke-linejoin: round; }
+.hex.black polygon { fill: var(--black); }
+.hex text { text-anchor: middle; font-size: 26px; font-weight: 700; fill: var(--black); pointer-events: none; user-select: none; }
+.hex.black text { fill: var(--white); }
+.hex.hit { cursor: pointer; outline: none; }
+.hex.hit:hover polygon { stroke: var(--accent); }
+.hex.changed polygon { transform-box: fill-box; transform-origin: center; animation: hex-turn .3s var(--ease) backwards; }
+.hex.good polygon { stroke: var(--sun-edge); stroke-width: 9; }
+.hex.hit:focus-visible polygon { stroke: var(--accent); stroke-width: 9; }
+.hexes .pen { pointer-events: none; stroke-width: 5; }
+.hexes .pen.halo { stroke: var(--sheet); stroke-width: 11; }
+@keyframes hex-turn { from { transform: scale(.1, 1); } }
+.hex-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.hex-goal { display: grid; align-content: center; justify-items: center; gap: 8px; padding: 12px 16px; border: 1.5px dashed var(--edge); border-radius: 12px; }
+@media (max-width: 640px) {
+  .hex-pair { grid-template-columns: minmax(0, 1fr); }
+  .hex-goal { order: -1; grid-auto-flow: column; align-items: center; justify-content: center; gap: 20px; }
+}
 
 /* ── Ma phương ── */
 .magic { --h: 0; }

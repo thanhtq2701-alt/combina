@@ -59,6 +59,7 @@ Mọi thứ có đủ tiếng Việt và tiếng Anh, chơi được trên đi�
 | [Ô đen cần ba ô trắng](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2024-c4) | Hà Nội, 2024–2025, Câu IV | Ô đen nào cũng phải chung cạnh với ít nhất ba ô trắng. Bảng 2023×2023 có nhiều nhất bao nhiêu ô đen? Phần chơi dùng bảng từ 3×3 đến 7×7. |
 | [32 quân cờ và luật chẵn](https://combina-m17o.onrender.com/?lang=vi#/bai/thpt-nghe-an-2026-b7) | Nghệ An, 2026–2027, Bài 7 | Chỉ được đặt quân vào ô mà cùng hàng, cùng cột có tổng cộng một số chẵn quân. Bàn 8×8 luôn đủ chỗ cho 32 quân. Còn ở bàn 7×7, có thể bị kẹt sớm tới mức nào? |
 | [Ma phương 3×3](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-tp-ho-chi-minh-2026-c5) | TP Hồ Chí Minh, 2026–2027, Câu 5 | Điền chín số khác nhau sao cho mọi hàng, cột và đường chéo có cùng một tổng. Tổng nào làm được, tổng nào không bao giờ làm được? |
+| [Bảy lục giác đổi màu](https://combina-m17o.onrender.com/?lang=vi#/bai/ts10-ha-noi-2023-b4) | Hà Nội, 2023–2024, Bài 4 | Bấm một lục giác thì nó và mọi ô chung cạnh đổi màu. Hình nào tới được, hình nào không bao giờ tới được? |
 
 Và ba bài kinh điển: [bốc sỏi một đống](https://combina-m17o.onrender.com/?lang=vi#/bai/mot-dong), [Nim](https://combina-m17o.onrender.com/?lang=vi#/bai/nim), [Chomp](https://combina-m17o.onrender.com/?lang=vi#/bai/chomp).
 

@@ -206,7 +206,7 @@ const CASES = [
 
   ['bàn nhiều ô: một điểm dừng Tab, mũi tên đi giữa các ô', async (open) => {
     const v = await open();
-    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4', 'thpt-nghe-an-2026-b7', 'ts10-tp-ho-chi-minh-2026-c5']) {
+    for (const id of ['nim', 'chomp', 'hsg9-hue-2026-c6', 'hsg9-can-tho-2026-c7', 'hsg9-gia-lai-2026-c5', 'hsg9-thanh-hoa-2025-c10', 'hsg9-lai-chau-2025-c5b', 'thpt-binh-phuoc-2023-c4', 'hsg9-bac-ninh-2026-c5-2', 'hsg12-gia-lai-2021-c5', 'thpt-ha-tinh-2022-b4', 'thpt-tien-giang-2024-b4', 'hsg9-lang-son-2025-c5', 'ts10-tp-ho-chi-minh-2025-c5', 'ts10-ha-noi-2022-c2-2', 'ts10-ha-noi-2024-c4', 'thpt-nghe-an-2026-b7', 'ts10-tp-ho-chi-minh-2026-c5', 'ts10-ha-noi-2023-b4']) {
       await v.walk(`#/bai/${id}`);
       assert.equal(await count(v, '.board [tabindex="0"]:not([role=radio])'), 1, id);
       await tabTo(v, (at) => at.key !== '' || at.cls.includes('gcell'));
@@ -611,6 +611,48 @@ const CASES = [
     assert.ok((await text(v, '.play')).includes('hiệu là 1. Ở đích, hiệu phải là −1.'));
     await v.press('Máy chỉ bước tiếp');
     assert.ok((await text(v, '.note')).startsWith('Bạn không đi sai bước nào.'));
+  }],
+
+  ['Bảy lục giác: tới đích nhanh nhất thì được điểm 10, bấm thừa thì bị khoanh, Hình 2 của đề thì không trách ai', async (open) => {
+    const v = await open({ path: '#/bai/ts10-ha-noi-2023-b4' });
+    const say = () => text(v, '.status strong');
+    /** @param {number[]} cells */
+    const tapAll = async (cells) => {
+      for (const i of cells) await v.page.click(`.board [data-k="h${i}"]`);
+    };
+    /** @param {number} i */
+    const goal = (i) => v.page.click(`.controls .seg button:nth-child(${i})`);
+    await tapAll([1, 3, 5, 6]);
+    assert.equal(await say(), 'Tới đích! Số lần bấm: 4.');
+    assert.equal(await count(v, '.board .hex.white'), 7);
+    assert.equal(await count(v, '.top-mark'), 1);
+
+    // Bấm thừa ngay từ đầu, rồi đi lại.
+    await v.press('Làm lại');
+    await tapAll([0, 0, 1, 3, 5, 6]);
+    assert.equal(await count(v, '.top-mark'), 0);
+    assert.match(await text(v, '.hex-review'), /^Lần bấm thừa đầu tiên là lần \d\./);
+    assert.equal(await count(v, '.hex-review .pen:not(.halo)'), 1);
+    const k = Number((await text(v, '.hex-review')).match(/lần (\d)/)?.[1]);
+    await v.press('Đi lại từ lần {k}', { k });
+    assert.equal(await say(), `Số lần bấm: ${k - 1}.`);
+    assert.equal((await focused(v)).key[0], 'h', 'tiêu điểm về lại bàn');
+    await v.press('Máy chỉ bước tiếp');
+    assert.equal(await count(v, '.board .good'), 1);
+
+    await goal(3);
+    await tapAll([0]);
+    await v.press('Nhờ máy chấm');
+    assert.match(await text(v, '.note'), /^Bạn không bấm sai lần nào: máy đã thử cả 128 cách/);
+    await v.press('Ba cặp đối diện');
+    assert.match(await text(v, '.play'), /đang là 0, 2, 2; ở hình đích là 1, 0, 1\./);
+
+    // Tự tô: thêm ô trên bên phải vào Hình 2 thì ba cặp cùng lẻ, nên tới được.
+    await goal(4);
+    await v.page.click('.hex-goal [data-k="t1"]');
+    assert.equal(await count(v, '.hex-goal .black'), 3);
+    await v.press('Máy chỉ bước tiếp');
+    assert.equal(await count(v, '.board .good'), 1);
   }],
 
   ['Ma phương: tự điền thì được điểm 10, cộng 1 vào mọi ô thì sang tổng 18, số sai bị khoanh, tổng 16 thì không trách ai', async (open) => {
